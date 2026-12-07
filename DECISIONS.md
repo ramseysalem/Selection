@@ -40,3 +40,28 @@ Bug fix during tuning: color pair-weight keys weren't sorted, so the top|bottom 
 ### Known disagreements with the rulebook (left alone)
 - Triadic hue pairs (~120°) score as harmonious in v2; the rulebook calls 40–150° saturated pairs a clash.
 - End-to-end "occasion fit" for the *full* outfit is lower than legacy's, because v2 adds shoes and a coat (more chances to fall outside a narrow range such as athletic [1, 2]); like-for-like (top + bottom) v2 is higher. Both are reported.
+
+### API / data
+- **Every shown outfit is logged** to `recommendation_events` (one row per outfit, grouped by `request_id`) so feedback, personalization and online metrics share one source of truth. Logging failures never fail the request.
+- **Items still being analyzed are excluded** from recommendations (their attributes are placeholders).
+- **Display score is capped at 1**; ranking uses the uncapped total (personalization can exceed 1).
+- **Vision**: kept `detail: 'auto'` rather than `low` (cheaper but unvalidated accuracy change); images downscaled to 1024px first. The numeric `formality_score` from the model is now stored (v1 collapsed it to 1/3/7/9).
+- **Backfill defaults to features-only** (never overwrites user-corrected category/colors). `--fix-categories` exists because v1's upload route ignored the AI category and defaulted to `tops` — the local DB has pants/shorts stored as tops.
+- **Migrations**: plain SQL + a ~60-line runner with an advisory lock, instead of a migration framework; `000_baseline.sql` reproduces the live users/clothing_items schema for fresh databases (no PostGIS — the `location` column is unused).
+
+## Phase 2 — Infrastructure
+- **ioredis everywhere** (not the existing `redis` package): BullMQ requires ioredis; one client library is simpler. The command client fails fast (no offline queue) so each caller can apply its failure policy; BullMQ gets its own connections (`maxRetriesPerRequest: null`).
+- **Limiters key by JWT user via `attachUser`** (an app-level middleware that verifies the token if present but never rejects) rather than moving every limiter inside every router after `verifyToken`. Same security (signature-verified), far smaller diff. Credential endpoints (login/register/verify/forgot/reset) are keyed by real IP.
+- **`authLimiter` scoped to credential endpoints only**: applying it to all of `/api/auth` meant `/me` and `/refresh` (called on every page load) burned the 10/15min login budget.
+- **Abuse blocks keyed by the limiter key** (user id or IP), not always IP: one abusive user no longer blocks everyone behind the same NAT/Wi-Fi.
+- **Failure policy**: Redis down ⇒ fail open (normal routes), fail closed with 503 (upload + AI routes, which cost money). Implemented with express-rate-limit v8's `passOnStoreError`.
+- **express-rate-limit upgraded 6 → 8** (required by current rate-limit-redis; v8 also brings `ipKeyGenerator` IPv6 /56 bucketing).
+- **Public image/thumbnail redirects get their own generous IP-keyed limiter** (they're `<img src>` requests without an Authorization header).
+- **Upload counts against the AI budget before the S3 upload** and refunds on storage failure; over budget ⇒ 429 with a clear message, nothing stored.
+- **Inline fallback when Redis is unreachable**: enqueue has a 2s timeout and then runs the analysis in-process. Edge case: if the enqueue actually succeeded after the timeout, the item is analyzed twice (idempotent overwrite, costs one extra call).
+- **OpenAI 429 ⇒ `worker.rateLimit()` + `RateLimitError`**: pauses the whole queue for Retry-After without burning a retry attempt; quota/billing 429s are non-retryable.
+- **Default demo user (`demo@example.com` / `password123`) is no longer created in production** — the old server created it on every boot in every environment.
+- **`uuid` (ESM-only v13) replaced with `crypto.randomUUID`** — broke Jest and requires `require(esm)` support.
+- **pnpm per package** (`server/`, `web/` each have their own lockfile); the root npm workspace is stale (`ai/` uses `workspace:*`, which npm can't install). Dockerfiles rewritten as standalone pnpm/Node 22 builds; Render build uses `corepack enable && pnpm install --frozen-lockfile`.
+- **Render migrations via `preDeployCommand`**; `RUN_MIGRATIONS_ON_START=true` is the fallback for plans without pre-deploy hooks (advisory lock makes concurrent runs safe).
+- **Not done (timebox)**: structured logging with pino + request ids (stretch); online logistic weight nudges; Docker images were not built locally (Docker daemon not running).
