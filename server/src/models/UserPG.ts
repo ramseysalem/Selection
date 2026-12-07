@@ -56,7 +56,7 @@ class UserStore {
     return result.rows.length > 0 ? result.rows[0] : null;
   }
 
-  async updateProfile(id: string, updates: { name?: string; email?: string }): Promise<User | null> {
+  async updateProfile(id: string, updates: { name?: string; email?: string; email_verified?: boolean }): Promise<User | null> {
     const setParts: string[] = [];
     const values: any[] = [];
     let paramCount = 1;

@@ -5,11 +5,7 @@ import { weatherService } from '../services/weatherService';
 
 const router = express.Router();
 
-// Debug middleware to see all requests
-router.use((req, res, next) => {
-  console.log(`🌐 [WEATHER_DEBUG] Incoming request: ${req.method} ${req.path} with query:`, req.query);
-  next();
-});
+router.use(verifyToken);
 
 // Validation schemas
 const coordinatesSchema = z.object({
@@ -45,16 +41,13 @@ router.get('/coordinates', async (req: AuthRequest, res) => {
     }
 
     console.error('Weather coordinates error:', error);
-    res.status(500).json({ 
-      error: error instanceof Error ? error.message : 'Weather service unavailable'
-    });
+    res.status(500).json({ error: 'Weather service unavailable' });
   }
 });
 
 // Get weather by city name
 router.get('/city', async (req: AuthRequest, res) => {
   try {
-    console.log(`🔍 [WEATHER_REQUEST] User requested weather for: "${req.query.city}"`);
     const { city } = citySchema.parse(req.query);
 
     const weather = await weatherService.getWeatherByCity(city);
@@ -75,16 +68,16 @@ router.get('/city', async (req: AuthRequest, res) => {
     }
 
     console.error('Weather city error:', error);
-    res.status(500).json({ 
-      error: error instanceof Error ? error.message : 'Weather service unavailable'
-    });
+    res.status(500).json({ error: 'Weather service unavailable' });
   }
 });
 
-// Clear weather cache (admin endpoint)
-router.delete('/cache', (req: AuthRequest, res) => {
-  weatherService.clearCache();
-  res.json({ message: 'Weather cache cleared' });
-});
+// Clear weather cache (development only)
+if (process.env.NODE_ENV !== 'production') {
+  router.delete('/cache', (_req: AuthRequest, res) => {
+    weatherService.clearCache();
+    res.json({ message: 'Weather cache cleared' });
+  });
+}
 
 export default router;

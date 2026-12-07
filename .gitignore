@@ -53,3 +53,6 @@ GoogleService-Info.plist
 # Logs
 logs/
 *.log
+
+# Local Claude Code settings
+.claude/settings.local.json

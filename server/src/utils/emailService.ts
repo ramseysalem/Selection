@@ -75,7 +75,7 @@ class SMTPProvider implements EmailProvider {
       // Dynamic import to handle optional dependency
       const nodemailer = await this.loadNodemailer();
       
-      const transporter = nodemailer.createTransporter(this.config);
+      const transporter = nodemailer.createTransport(this.config);
       
       await transporter.sendMail({
         from: this.fromEmail,

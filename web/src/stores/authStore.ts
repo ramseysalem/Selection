@@ -24,7 +24,7 @@ interface AuthState {
   clearError: () => void;
   setTokens: (accessToken: string, refreshToken: string) => void;
   refreshAccessToken: () => Promise<boolean>;
-  updateProfile: (updates: { name?: string; email?: string }) => Promise<void>;
+  updateProfile: (updates: { name?: string; email?: string; currentPassword?: string }) => Promise<void>;
 }
 
 const API_BASE = apiUrl('/api');
@@ -178,7 +178,7 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
-      updateProfile: async (updates: { name?: string; email?: string }) => {
+      updateProfile: async (updates: { name?: string; email?: string; currentPassword?: string }) => {
         set({ isLoading: true, error: null });
         
         try {

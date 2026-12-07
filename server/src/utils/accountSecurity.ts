@@ -19,6 +19,9 @@ interface SecurityEvent {
   timestamp: Date;
 }
 
+// Lockout is keyed by the (email, IP) pair. Keying by "email OR ip" let anyone lock a victim out by failing
+// logins for their email, and let an attacker reset their own counter by logging into a second account from
+// the same IP. Distributed guessing across many IPs is bounded by the per-IP authLimiter.
 class AccountSecurityManager {
   private readonly MAX_LOGIN_ATTEMPTS = 5;
   private readonly LOCKOUT_DURATION_MINUTES = 30;
@@ -44,7 +47,7 @@ class AccountSecurityManager {
         // Reset attempts on successful login
         await client.query(`
           DELETE FROM login_attempts 
-          WHERE email = $1 OR ip_address = $2
+          WHERE email = $1 AND ip_address = $2
         `, [email, ip]);
         
         await client.query('COMMIT');
@@ -58,7 +61,7 @@ class AccountSecurityManager {
       const existingAttempt = await client.query(`
         SELECT attempts, locked_until, last_attempt 
         FROM login_attempts 
-        WHERE (email = $1 OR ip_address = $2) AND last_attempt > $3
+        WHERE email = $1 AND ip_address = $2 AND last_attempt > $3
       `, [email, ip, attemptWindow]);
 
       let attempts = 1;
@@ -128,7 +131,7 @@ class AccountSecurityManager {
     const result = await pool.query(`
       SELECT attempts, locked_until 
       FROM login_attempts 
-      WHERE (email = $1 OR ip_address = $2) AND last_attempt > $3
+      WHERE email = $1 AND ip_address = $2 AND last_attempt > $3
     `, [email, ip, attemptWindow]);
 
     if (result.rows.length === 0) {

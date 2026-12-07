@@ -7,15 +7,19 @@ export default function Settings() {
     name: user?.name || '',
     email: user?.email || ''
   });
+  const [currentPassword, setCurrentPassword] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const emailChanged = formData.email.trim().toLowerCase() !== (user?.email || '').toLowerCase();
 
   const handleSave = async () => {
     try {
       setSuccessMessage('');
       await updateProfile({
         name: formData.name.trim() || undefined,
-        email: formData.email.trim() || undefined
+        email: formData.email.trim() || undefined,
+        currentPassword: emailChanged ? currentPassword : undefined
       });
+      setCurrentPassword('');
       setSuccessMessage('Profile updated successfully!');
       setTimeout(() => setSuccessMessage(''), 3000);
     } catch (error) {
@@ -87,6 +91,21 @@ export default function Settings() {
                   />
                 </div>
               </div>
+
+              {emailChanged && (
+                <div className="mt-6 max-w-md">
+                  <label className="block text-sm font-medium text-gray-800 mb-2">
+                    🔒 Current password (required to change your email)
+                  </label>
+                  <input
+                    type="password"
+                    autoComplete="current-password"
+                    value={currentPassword}
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    className="w-full px-4 py-3 bg-white border border-stone-300 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  />
+                </div>
+              )}
               
               <div className="mt-6">
                 <button 

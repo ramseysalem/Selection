@@ -13,6 +13,19 @@ import { emailService, validateEmailConfiguration } from './utils/emailService';
 import { closeRedis, getRedis } from './lib/redis';
 import { closeQueue } from './lib/queue';
 
+// Refuse to start without strong, distinct JWT secrets (a missing/weak secret means forgeable tokens).
+for (const name of ['JWT_SECRET', 'JWT_SECRET_REFRESH']) {
+  const v = process.env[name] || '';
+  if (!v || (process.env.NODE_ENV === 'production' && v.length < 32)) {
+    console.error(`❌ ${name} is missing${v ? ' or shorter than 32 characters' : ''}; refusing to start`);
+    process.exit(1);
+  }
+}
+if (process.env.JWT_SECRET === process.env.JWT_SECRET_REFRESH) {
+  console.error('❌ JWT_SECRET and JWT_SECRET_REFRESH must differ (otherwise refresh tokens work as access tokens)');
+  process.exit(1);
+}
+
 const app = createApp();
 const PORT = Number(process.env.PORT || 3000);
 let cleanupTimer: NodeJS.Timeout | undefined;

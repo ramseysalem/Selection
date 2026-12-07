@@ -250,14 +250,36 @@ router.get('/me', verifyToken, async (req: AuthRequest, res) => {
 
 // Update user profile endpoint
 const updateProfileSchema = z.object({
-  name: z.string().optional(),
-  email: z.string().email().optional()
+  name: z.string().max(100).optional(),
+  email: z.string().email().optional(),
+  currentPassword: z.string().optional()
 });
 
 router.put('/profile', verifyToken, async (req: AuthRequest, res) => {
   try {
-    const updates = updateProfileSchema.parse(req.body);
-    
+    const { currentPassword, ...input } = updateProfileSchema.parse(req.body);
+    const current = await userStore.findById(req.user!.id);
+    if (!current) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+
+    const updates: { name?: string; email?: string; email_verified?: boolean } = {};
+    if (input.name !== undefined) updates.name = inputSanitizer.sanitizeName(input.name) || undefined;
+
+    // Changing the login email is an account-takeover vector (stolen token → change email → password reset),
+    // so it requires the current password and resets verification.
+    const newEmail = input.email ? inputSanitizer.sanitizeEmail(input.email) : undefined;
+    if (newEmail && newEmail !== current.email) {
+      if (!currentPassword || !(await userStore.validatePassword(currentPassword, current.password))) {
+        return res.status(403).json({ error: 'Enter your current password to change your email' });
+      }
+      if (await userStore.findByEmail(newEmail)) {
+        return res.status(409).json({ error: 'That email is already in use' });
+      }
+      updates.email = newEmail;
+      updates.email_verified = false;
+    }
+
     const updatedUser = await userStore.updateProfile(req.user!.id, updates);
     if (!updatedUser) {
       return res.status(404).json({ error: 'User not found' });
