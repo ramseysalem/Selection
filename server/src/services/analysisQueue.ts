@@ -1,10 +1,13 @@
 /**
  * Enqueue AI analysis for an uploaded item.
  *
- * Inline mode (no Redis / local dev): the job runs in this process in the background, with a small
- * concurrency limit, so the upload request can still return 202 immediately.
- * Queue mode (BullMQ) is wired in Phase 2 — see lib/queue.ts.
+ *   Redis configured + reachable → BullMQ job (processed by `npm run worker`, retries with backoff)
+ *   otherwise                     → inline: runs in this process in the background (bounded concurrency)
+ *
+ * Either way the upload request returns 202 immediately. Budget is consumed at enqueue time.
  */
+import { consumeAnalysisBudget } from '../lib/budget';
+import { addAnalysisJob } from '../lib/queue';
 import { aiVisionService } from './aiVisionService';
 import { analyzeStoredItem, AnalyzeJobData, markFailed, setAnalysisStatus } from './ingestion';
 
@@ -25,12 +28,23 @@ async function withSlot<T>(fn: () => Promise<T>): Promise<T> {
 
 export type EnqueueMode = 'queued' | 'inline' | 'unavailable';
 
-export async function enqueueAnalysis(job: AnalyzeJobData, image?: { buffer: Buffer; mimeType: string }): Promise<EnqueueMode> {
+/** Throws AnalysisBudgetError when the user's daily cap is reached (callers map it to HTTP 429). */
+export async function checkBudget(userId: string, n = 1) {
+  return consumeAnalysisBudget(userId, n);
+}
+
+export async function enqueueAnalysis(
+  job: AnalyzeJobData,
+  image?: { buffer: Buffer; mimeType: string },
+  opts: { budgetAlreadyConsumed?: boolean } = {},
+): Promise<EnqueueMode> {
   if (!aiVisionService.available) {
     await setAnalysisStatus(job.itemId, 'failed', 'AI analysis unavailable (no OpenAI key configured)');
     return 'unavailable';
   }
+  if (!opts.budgetAlreadyConsumed) await consumeAnalysisBudget(job.userId);
   await setAnalysisStatus(job.itemId, 'pending');
+  if (await addAnalysisJob(job)) return 'queued';
   runInline(job, image);
   return 'inline';
 }

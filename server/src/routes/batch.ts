@@ -9,7 +9,10 @@ router.use(verifyToken);
 router.post('/process-wardrobe', async (req: AuthRequest, res) => {
   try {
     const result = await wardrobeBatchProcessor.enqueueUnanalyzedItems(req.user!.id);
-    res.status(202).json({ success: true, message: `${result.enqueued} item(s) queued for analysis`, ...result });
+    const message = result.budget_exhausted
+      ? `${result.enqueued} item(s) queued; daily AI limit reached — ${result.remaining} more will need another day`
+      : `${result.enqueued} item(s) queued for analysis`;
+    res.status(202).json({ success: true, message, ...result });
   } catch (error) {
     if (error instanceof Error && error.name === 'AnalysisBudgetError') {
       return res.status(429).json({ error: error.message });

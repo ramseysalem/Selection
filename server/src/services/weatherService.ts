@@ -1,3 +1,7 @@
+import { cacheGet, cacheSet } from '../lib/cache';
+
+const WEATHER_TTL_S = 15 * 60;
+
 interface WeatherData {
   temperature: number;
   feelsLike: number;
@@ -37,8 +41,14 @@ class WeatherService {
     
     // Return cached data if still valid (15 minutes)
     if (cached && cached.expires > new Date()) {
-      console.log(`🌤️ [WEATHER] Using cached data for ${lat.toFixed(2)}, ${lon.toFixed(2)}`);
       return cached.data;
+    }
+    // Shared Redis cache (all API instances), keyed by coordinates rounded to ~1 km.
+    const redisKey = `weather:v1:coord:${lat.toFixed(2)}:${lon.toFixed(2)}`;
+    const shared = await cacheGet<WeatherData>(redisKey);
+    if (shared) {
+      this.cache.set(cacheKey, { data: shared, expires: new Date(Date.now() + 5 * 60 * 1000) });
+      return shared;
     }
 
     try {
@@ -79,11 +89,12 @@ class WeatherService {
           
           const weatherData = this.parseOpenMeteoResponse(data);
 
-          // Cache for 15 minutes
+          // Cache for 15 minutes (local + shared)
           this.cache.set(cacheKey, {
             data: weatherData,
             expires: new Date(Date.now() + 15 * 60 * 1000)
           });
+          await cacheSet(redisKey, weatherData, WEATHER_TTL_S);
 
           console.log(`✅ [WEATHER] Successfully fetched: ${weatherData.temperature}°F, ${weatherData.description}`);
           return weatherData;
@@ -114,8 +125,13 @@ class WeatherService {
     const cached = this.cache.get(cacheKey);
     
     if (cached && cached.expires > new Date()) {
-      console.log(`🌤️ [WEATHER] Using cached data for city: ${cityName}`);
       return cached.data;
+    }
+    const redisCityKey = `weather:v1:city:${cityName.trim().toLowerCase()}`;
+    const sharedCity = await cacheGet<WeatherData>(redisCityKey);
+    if (sharedCity) {
+      this.cache.set(cacheKey, { data: sharedCity, expires: new Date(Date.now() + 5 * 60 * 1000) });
+      return sharedCity;
     }
 
     try {
@@ -134,6 +150,7 @@ class WeatherService {
         data: weatherData,
         expires: new Date(Date.now() + 15 * 60 * 1000)
       });
+      await cacheSet(redisCityKey, weatherData, WEATHER_TTL_S);
 
       console.log(`✅ [WEATHER] Successfully fetched for ${cityName}: ${weatherData.temperature}°F, ${weatherData.description}`);
       return weatherData;

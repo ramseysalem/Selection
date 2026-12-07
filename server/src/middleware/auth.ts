@@ -41,6 +41,24 @@ export const verifyToken = (req: AuthRequest, res: Response, next: NextFunction)
   }
 };
 
+/**
+ * Decode a valid access token if present and set req.user, but never reject the request.
+ * Runs app-wide BEFORE rate limiters so authenticated traffic is keyed by user id (routes still enforce
+ * verifyToken themselves). Signature-verified, so the key can't be spoofed with a forged token.
+ */
+export const attachUser = (req: AuthRequest, _res: Response, next: NextFunction) => {
+  const authHeader = req.headers.authorization;
+  const token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
+  if (token && process.env.JWT_SECRET) {
+    try {
+      req.user = jwt.verify(token, process.env.JWT_SECRET) as { id: string; email: string };
+    } catch {
+      /* invalid/expired: treat as anonymous; the route's verifyToken will reject if auth is required */
+    }
+  }
+  next();
+};
+
 export const verifyRefreshToken = (refreshToken: string) => {
   try {
     return jwt.verify(refreshToken, process.env.JWT_SECRET_REFRESH!) as { id: string; email: string };

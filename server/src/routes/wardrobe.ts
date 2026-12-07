@@ -4,7 +4,9 @@ import { z } from 'zod';
 import { verifyToken, AuthRequest } from '../middleware/auth';
 import { wardrobeStore, ClothingCategory, ClothingSubcategory, Season, Occasion } from '../models/WardrobeItemPG';
 import { imageStorageService } from '../services/imageStorageService';
-import { enqueueAnalysis } from '../services/analysisQueue';
+import { checkBudget, enqueueAnalysis } from '../services/analysisQueue';
+import { aiVisionService } from '../services/aiVisionService';
+import { refundAnalysisBudget } from '../lib/budget';
 import { getRecommendations, recommendationRequestSchema } from '../services/recommendationService';
 
 const router = express.Router();
@@ -170,7 +172,17 @@ router.post('/items', upload.single('image'), async (req: AuthRequest, res) => {
       tags,
     });
 
-    const imageResult = await imageStorageService.uploadImage(req.file.buffer, req.file.originalname, req.file.mimetype, req.user!.id);
+    // Reserve today's AI budget before storing anything (429 if the daily cap is reached).
+    const budgetReserved = aiVisionService.available;
+    if (budgetReserved) await checkBudget(req.user!.id);
+
+    let imageResult;
+    try {
+      imageResult = await imageStorageService.uploadImage(req.file.buffer, req.file.originalname, req.file.mimetype, req.user!.id);
+    } catch (err) {
+      if (budgetReserved) await refundAnalysisBudget(req.user!.id);
+      throw err;
+    }
 
     // Placeholder attributes until analysis completes (items in pending/processing are excluded from recommendations).
     const newItem = await wardrobeStore.create({
@@ -192,6 +204,7 @@ router.post('/items', upload.single('image'), async (req: AuthRequest, res) => {
     const mode = await enqueueAnalysis(
       { itemId: newItem.id, userId: req.user!.id, userCategory, mode: 'full' },
       { buffer: req.file.buffer, mimeType: req.file.mimetype },
+      { budgetAlreadyConsumed: budgetReserved },
     );
 
     const { image_data, ...itemResponse } = newItem;

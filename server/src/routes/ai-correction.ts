@@ -101,6 +101,13 @@ router.post('/reanalyze-item/:itemId', verifyToken, async (req: AuthRequest, res
     }
     const { analyzeStoredItem, markFailed } = await import('../services/ingestion');
     const { VisionError } = await import('../services/aiVisionService');
+    const { consumeAnalysisBudget, AnalysisBudgetError } = await import('../lib/budget');
+    try {
+      await consumeAnalysisBudget(req.user!.id);
+    } catch (err) {
+      if (err instanceof AnalysisBudgetError) return res.status(429).json({ error: err.message });
+      throw err;
+    }
     try {
       // Keep the user's category; refresh colors/material/tags and all AI feature columns.
       await analyzeStoredItem({ itemId, userId: req.user!.id, userCategory: item.category, mode: 'full' });

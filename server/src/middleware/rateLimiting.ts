@@ -1,193 +1,225 @@
-import rateLimit from 'express-rate-limit';
-import { Request, Response } from 'express';
+/**
+ * Rate limiting v2.
+ *
+ * BEFORE: every bucket keyed by IP (+ a User-Agent hash), in-process memory store, no `trust proxy`
+ *   ⇒ behind Render's proxy every user shared the proxy's IP; users on one Wi-Fi shared a bucket;
+ *     limits reset on deploy and weren't shared across instances; uploadLimiter also throttled
+ *     thumbnail GETs; repeat offenders were blocked per IP in a Map cleaned by setInterval.
+ * AFTER:
+ *   - `trust proxy` = TRUST_PROXY hops (Render: 1) so req.ip is the real client IP (see index.ts).
+ *   - Authenticated routes are keyed by the JWT user id (attachUser runs before the limiters);
+ *     /api/auth (login/register/forgot/reset) is keyed by real IP.
+ *   - Redis store (rate-limit-redis) shared by all instances; in-memory fallback when REDIS_URL is unset.
+ *   - Failure policy when Redis is down: FAIL OPEN for normal routes, FAIL CLOSED (503) for AI/upload routes.
+ *   - Abuse blocking (repeated 429s ⇒ temporary block) keyed by the same key as the limiter, stored as Redis
+ *     keys with TTLs (no setInterval). A single abusive user no longer blocks everyone behind their NAT.
+ */
+import { NextFunction, Request, Response, RequestHandler } from 'express';
+import rateLimit, { ipKeyGenerator, Options } from 'express-rate-limit';
+import { RedisStore } from 'rate-limit-redis';
+import { getRedis } from '../lib/redis';
+import type { AuthRequest } from './auth';
 
-// Store for tracking IP addresses with repeated violations
-const suspiciousIPs = new Map<string, { violations: number; blockedUntil?: Date }>();
+type KeyMode = 'user' | 'ip';
+type FailMode = 'open' | 'closed';
 
-// Custom key generator to handle different user scenarios
-const createKeyGenerator = (prefix: string) => {
-  return (req: Request): string => {
-    const ip = req.ip || req.connection.remoteAddress || 'unknown';
-    const userAgent = req.get('User-Agent') || 'unknown';
-    
-    // Create a unique key combining IP and user agent hash
-    const userAgentHash = Buffer.from(userAgent).toString('base64').slice(0, 10);
-    return `${prefix}:${ip}:${userAgentHash}`;
-  };
+const WINDOW_15M = 15 * 60 * 1000;
+const env = (name: string, dflt: number) => {
+  const v = Number(process.env[name]);
+  return Number.isFinite(v) && v > 0 ? v : dflt;
 };
 
-// Custom handler for rate limit exceeded
-const createRateLimitHandler = (limitType: string) => {
-  return (req: Request, res: Response) => {
-    const ip = req.ip || req.connection.remoteAddress || 'unknown';
-    
-    // Track violations
-    const current = suspiciousIPs.get(ip) || { violations: 0 };
-    current.violations += 1;
-    
-    // Block IP if too many violations (progressive blocking)
-    if (current.violations >= 5) {
-      const blockDuration = Math.min(current.violations * 5, 60); // Max 60 minutes
-      current.blockedUntil = new Date(Date.now() + blockDuration * 60 * 1000);
-      console.warn(`🚨 [SECURITY] Blocking IP ${ip} for ${blockDuration} minutes due to repeated rate limit violations`);
-    }
-    
-    suspiciousIPs.set(ip, current);
-    
-    console.warn(`⚠️ [RATE_LIMIT] ${limitType} limit exceeded for IP: ${ip}`);
-    
-    res.status(429).json({
-      error: 'Rate limit exceeded',
-      type: limitType,
-      message: 'Please wait before making more requests',
-      retryAfter: Math.ceil((res.getHeader('Retry-After') as number) || 60)
-    });
-  };
-};
+/** Real client IP, normalized; IPv6 addresses are bucketed by /56 subnet (express-rate-limit guidance). */
+export function clientIp(req: Request): string {
+  return ipKeyGenerator(req.ip || req.socket.remoteAddress || 'unknown');
+}
 
-// Check if IP is currently blocked
-export const checkBlockedIP = (req: Request, res: Response, next: any) => {
-  const ip = req.ip || req.connection.remoteAddress || 'unknown';
-  const blocked = suspiciousIPs.get(ip);
-  
-  if (blocked?.blockedUntil && blocked.blockedUntil > new Date()) {
-    const remainingTime = Math.ceil((blocked.blockedUntil.getTime() - Date.now()) / 60000);
-    console.warn(`🚨 [SECURITY] Blocked IP ${ip} attempted access (${remainingTime}m remaining)`);
-    
-    return res.status(429).json({
-      error: 'IP temporarily blocked',
-      message: `Your IP has been temporarily blocked due to suspicious activity. Please try again in ${remainingTime} minutes.`,
-      blockedUntil: blocked.blockedUntil
-    });
-  }
-  
-  next();
-};
+export function rateLimitKey(req: Request, mode: KeyMode): string {
+  const userId = (req as AuthRequest).user?.id;
+  if (mode === 'user' && userId) return `u:${userId}`;
+  return `ip:${clientIp(req)}`;
+}
 
-// Authentication endpoints (login, register) - very strict
-export const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 5, // 5 attempts per 15 minutes
-  keyGenerator: createKeyGenerator('auth'),
-  handler: createRateLimitHandler('authentication'),
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: {
-    error: 'Too many authentication attempts',
-    message: 'Please wait 15 minutes before trying again'
-  }
-});
+// ── Abuse blocking (progressive temporary blocks after repeated violations) ─────────────────────────────
+const BLOCK_AFTER_VIOLATIONS = 5;
+const VIOLATION_WINDOW_S = 60 * 60;
+const memoryBlocks = new Map<string, { violations: number; firstAt: number; blockedUntil?: number }>();
 
-// Password reset - even stricter
-export const passwordResetLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000, // 1 hour
-  max: 3, // 3 attempts per hour
-  keyGenerator: createKeyGenerator('password_reset'),
-  handler: createRateLimitHandler('password reset'),
-  standardHeaders: true,
-  legacyHeaders: false
-});
-
-// File uploads - moderate (prevent abuse)
-export const uploadLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 20, // 20 uploads per 15 minutes
-  keyGenerator: createKeyGenerator('upload'),
-  handler: createRateLimitHandler('file upload'),
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: {
-    error: 'Upload limit exceeded',
-    message: 'Please wait before uploading more files'
-  }
-});
-
-// API endpoints - reasonable for normal usage
-export const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // 100 requests per 15 minutes
-  keyGenerator: createKeyGenerator('api'),
-  handler: createRateLimitHandler('API'),
-  standardHeaders: true,
-  legacyHeaders: false
-});
-
-// AI-powered endpoints - more expensive, limit more
-export const aiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 30, // 30 AI requests per 15 minutes
-  keyGenerator: createKeyGenerator('ai'),
-  handler: createRateLimitHandler('AI processing'),
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: {
-    error: 'AI processing limit exceeded',
-    message: 'AI features are rate limited. Please wait before making more requests.'
-  }
-});
-
-// Weather API - external service, be conservative
-export const weatherLimiter = rateLimit({
-  windowMs: 10 * 60 * 1000, // 10 minutes
-  max: 20, // 20 weather requests per 10 minutes
-  keyGenerator: createKeyGenerator('weather'),
-  handler: createRateLimitHandler('weather API'),
-  standardHeaders: true,
-  legacyHeaders: false
-});
-
-// Cleanup blocked IPs periodically (remove expired blocks)
-setInterval(() => {
-  const now = new Date();
-  for (const [ip, data] of suspiciousIPs.entries()) {
-    if (data.blockedUntil && data.blockedUntil <= now) {
-      // Reset violations but keep some history
-      data.violations = Math.max(0, data.violations - 2);
-      data.blockedUntil = undefined;
-      
-      if (data.violations === 0) {
-        suspiciousIPs.delete(ip);
-      } else {
-        suspiciousIPs.set(ip, data);
+async function recordViolation(key: string): Promise<void> {
+  const r = getRedis();
+  if (r) {
+    try {
+      const v = await r.incr(`abuse:viol:${key}`);
+      if (v === 1) await r.expire(`abuse:viol:${key}`, VIOLATION_WINDOW_S);
+      if (v >= BLOCK_AFTER_VIOLATIONS) {
+        const minutes = Math.min(v * 5, 60);
+        await r.set(`abuse:block:${key}`, '1', 'EX', minutes * 60);
+        console.warn(`[rate-limit] blocking ${key} for ${minutes}m after ${v} violations`);
       }
+      return;
+    } catch {
+      /* fall through to memory */
     }
   }
-}, 5 * 60 * 1000); // Every 5 minutes
+  const now = Date.now();
+  const cur = memoryBlocks.get(key);
+  const entry = cur && now - cur.firstAt < VIOLATION_WINDOW_S * 1000 ? cur : { violations: 0, firstAt: now };
+  entry.violations++;
+  if (entry.violations >= BLOCK_AFTER_VIOLATIONS) entry.blockedUntil = now + Math.min(entry.violations * 5, 60) * 60_000;
+  memoryBlocks.set(key, entry);
+}
 
-// Debug function to inspect current violations
-export const getViolationsDebugInfo = () => {
-  const now = new Date();
-  const debugInfo: any[] = [];
-  
-  for (const [ip, data] of suspiciousIPs.entries()) {
-    debugInfo.push({
-      ip,
-      violations: data.violations,
-      blocked: data.blockedUntil ? data.blockedUntil > now : false,
-      blockedUntil: data.blockedUntil?.toISOString(),
-      timeUntilUnblock: data.blockedUntil ? Math.max(0, Math.ceil((data.blockedUntil.getTime() - now.getTime()) / 60000)) : 0
+/** Remaining block in ms, or 0. Lazily expires memory entries (no cleanup interval needed). */
+async function blockedFor(key: string): Promise<number> {
+  const r = getRedis();
+  if (r) {
+    try {
+      const ttl = await r.pttl(`abuse:block:${key}`);
+      return ttl > 0 ? ttl : 0;
+    } catch {
+      return 0; // fail open for the block check itself
+    }
+  }
+  const e = memoryBlocks.get(key);
+  if (!e?.blockedUntil) return 0;
+  const left = e.blockedUntil - Date.now();
+  if (left <= 0) {
+    memoryBlocks.delete(key);
+    return 0;
+  }
+  return left;
+}
+
+// ── Limiter factory ──────────────────────────────────────────────────────────────────────────────────────
+interface LimiterSpec {
+  name: string;
+  windowMs: number;
+  max: number;
+  key: KeyMode;
+  fail: FailMode;
+  message: string;
+}
+
+function makeStore(name: string): Options['store'] | undefined {
+  const r = getRedis();
+  if (!r) return undefined; // express-rate-limit's MemoryStore
+  return new RedisStore({
+    prefix: `rl:${name}:`,
+    // ioredis: forward raw commands
+    sendCommand: (command: string, ...args: string[]) => r.call(command, ...args) as Promise<any>,
+  });
+}
+
+export function createLimiter(spec: LimiterSpec): RequestHandler {
+  const limiter = rateLimit({
+    windowMs: spec.windowMs,
+    limit: spec.max,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    store: makeStore(spec.name),
+    passOnStoreError: spec.fail === 'open',
+    keyGenerator: req => rateLimitKey(req, spec.key),
+    // We already normalize IPv6 in clientIp(); silence the v8 validation that expects ipKeyGenerator inline.
+    validate: { keyGeneratorIpFallback: false },
+    handler: (req, res, _next, options) => {
+      void recordViolation(rateLimitKey(req, spec.key));
+      res.status(options.statusCode).json({
+        error: 'Rate limit exceeded',
+        type: spec.name,
+        message: spec.message,
+        retryAfter: Math.ceil(spec.windowMs / 1000),
+      });
+    },
+  });
+
+  return async (req: Request, res: Response, next: NextFunction) => {
+    const key = rateLimitKey(req, spec.key);
+    const blocked = await blockedFor(key);
+    if (blocked > 0) {
+      const minutes = Math.ceil(blocked / 60000);
+      res.setHeader('Retry-After', String(Math.ceil(blocked / 1000)));
+      return res.status(429).json({
+        error: 'Temporarily blocked',
+        message: `Too many rate-limit violations. Try again in ${minutes} minute(s).`,
+      });
+    }
+    limiter(req, res, (err?: unknown) => {
+      if (err) {
+        // Only reachable when passOnStoreError = false (fail closed) and the store errored.
+        console.error(`[rate-limit] ${spec.name} store unavailable — failing closed`);
+        return res.status(503).json({ error: 'Service temporarily unavailable', message: 'Please try again shortly.' });
+      }
+      next();
     });
-  }
-  
-  return {
-    totalTrackedIPs: suspiciousIPs.size,
-    violations: debugInfo,
-    currentTime: now.toISOString()
   };
-};
+}
 
-// Clear blocks for a specific IP or all IPs (development/debug only)
-export const clearIPBlock = (ip?: string) => {
-  if (ip) {
-    const removed = suspiciousIPs.delete(ip);
-    console.log(`🔓 [DEBUG] ${removed ? 'Cleared' : 'No'} blocks for IP: ${ip}`);
-    return removed;
-  } else {
-    const count = suspiciousIPs.size;
-    suspiciousIPs.clear();
-    console.log(`🔓 [DEBUG] Cleared all ${count} IP blocks`);
-    return count;
+// ── Limiters ─────────────────────────────────────────────────────────────────────────────────────────────
+// Limits are env-overridable (RATE_LIMIT_<NAME>_MAX) for tuning in production and small values in tests.
+
+/** Login / register / refresh — by real IP (no user yet). */
+export const authLimiter = createLimiter({
+  name: 'auth', windowMs: WINDOW_15M, max: env('RATE_LIMIT_AUTH_MAX', 10), key: 'ip', fail: 'open',
+  message: 'Too many authentication attempts. Please wait 15 minutes.',
+});
+
+/** Forgot / reset password — by real IP, stricter. */
+export const passwordResetLimiter = createLimiter({
+  name: 'password_reset', windowMs: 60 * 60 * 1000, max: env('RATE_LIMIT_PASSWORD_RESET_MAX', 5), key: 'ip', fail: 'open',
+  message: 'Too many password reset attempts. Please wait an hour.',
+});
+
+/** Photo uploads (each triggers a paid AI analysis) — per user; fail closed. */
+export const uploadLimiter = createLimiter({
+  name: 'upload', windowMs: WINDOW_15M, max: env('RATE_LIMIT_UPLOAD_MAX', 40), key: 'user', fail: 'closed',
+  message: 'Upload limit reached. Please wait before uploading more photos.',
+});
+
+/** General API — per user. */
+export const apiLimiter = createLimiter({
+  name: 'api', windowMs: WINDOW_15M, max: env('RATE_LIMIT_API_MAX', 300), key: 'user', fail: 'open',
+  message: 'Too many requests. Please slow down.',
+});
+
+/** Public image/thumbnail redirects (used as <img src>, no auth header) — by IP, generous. */
+export const imageLimiter = createLimiter({
+  name: 'images', windowMs: WINDOW_15M, max: env('RATE_LIMIT_IMAGES_MAX', 2000), key: 'ip', fail: 'open',
+  message: 'Too many image requests.',
+});
+
+/** AI endpoints (re-analysis, batch, diagnostics) — per user; fail closed. */
+export const aiLimiter = createLimiter({
+  name: 'ai', windowMs: WINDOW_15M, max: env('RATE_LIMIT_AI_MAX', 30), key: 'user', fail: 'closed',
+  message: 'AI features are rate limited. Please wait before trying again.',
+});
+
+/** Weather lookups (external API) — per user. */
+export const weatherLimiter = createLimiter({
+  name: 'weather', windowMs: 10 * 60 * 1000, max: env('RATE_LIMIT_WEATHER_MAX', 60), key: 'user', fail: 'open',
+  message: 'Too many weather requests.',
+});
+
+// ── Debug helpers (development only; routes are not mounted in production) ──────────────────────────────
+export async function getViolationsDebugInfo() {
+  const r = getRedis();
+  if (r) {
+    const keys = await r.keys('abuse:*').catch(() => [] as string[]);
+    return { store: 'redis', keys: keys.slice(0, 200) };
   }
-};
+  return {
+    store: 'memory',
+    entries: [...memoryBlocks.entries()].map(([key, v]) => ({ key, ...v })),
+  };
+}
 
-export { suspiciousIPs };
+export async function clearBlocks(key?: string): Promise<number> {
+  const r = getRedis();
+  if (r) {
+    const keys = key ? [`abuse:viol:${key}`, `abuse:block:${key}`] : await r.keys('abuse:*');
+    return keys.length ? r.del(...keys) : 0;
+  }
+  if (key) return memoryBlocks.delete(key) ? 1 : 0;
+  const n = memoryBlocks.size;
+  memoryBlocks.clear();
+  return n;
+}

@@ -5,6 +5,7 @@
 import pool from '../db/connection';
 import { wardrobeStore } from '../models/WardrobeItemPG';
 import { enqueueAnalysis } from './analysisQueue';
+import { AnalysisBudgetError } from '../lib/budget';
 
 export interface BatchStatus {
   pending: number;
@@ -15,16 +16,26 @@ export interface BatchStatus {
 
 class WardrobeBatchProcessor {
   /** Enqueue every unanalyzed (or previously failed) item. Returns how many were enqueued. */
-  async enqueueUnanalyzedItems(userId: string): Promise<{ enqueued: number; mode: string }> {
+  async enqueueUnanalyzedItems(userId: string): Promise<{ enqueued: number; mode: string; budget_exhausted: boolean; remaining: number }> {
     const items = await wardrobeStore.findUnanalyzedByUserId(userId);
     let mode = 'none';
     let enqueued = 0;
-    for (const item of items) {
-      if (item.analysis_status === 'pending' || item.analysis_status === 'processing') continue;
-      mode = await enqueueAnalysis({ itemId: item.id, userId, userCategory: item.category, mode: 'full' });
-      if (mode !== 'unavailable') enqueued++;
+    let budgetExhausted = false;
+    const eligible = items.filter(i => i.analysis_status !== 'pending' && i.analysis_status !== 'processing');
+    for (const item of eligible) {
+      try {
+        mode = await enqueueAnalysis({ itemId: item.id, userId, userCategory: item.category, mode: 'full' });
+      } catch (err) {
+        if (err instanceof AnalysisBudgetError) {
+          budgetExhausted = true;
+          break;
+        }
+        throw err;
+      }
+      if (mode === 'unavailable') break;
+      enqueued++;
     }
-    return { enqueued, mode };
+    return { enqueued, mode, budget_exhausted: budgetExhausted, remaining: eligible.length - enqueued };
   }
 
   async getStatus(userId: string): Promise<BatchStatus> {
