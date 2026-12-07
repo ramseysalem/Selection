@@ -105,7 +105,7 @@ This requires AWS CLI to be configured (`aws configure`).
 If you prefer to configure CORS manually:
 
 1. Go to AWS S3 Console
-2. Select bucket: `outfit-creation-uploads`
+2. Select your bucket (AWS_S3_BUCKET_NAME)
 3. Go to Permissions → CORS configuration
 4. Add:
 ```json

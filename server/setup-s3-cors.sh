@@ -3,7 +3,7 @@
 # Script to configure S3 bucket CORS for outfit-matcher app
 # This allows the frontend to load images directly from S3
 
-BUCKET_NAME="${AWS_S3_BUCKET_NAME:-outfit-creation-uploads}"
+BUCKET_NAME="${AWS_S3_BUCKET_NAME:?Set AWS_S3_BUCKET_NAME to your bucket name}"
 FRONTEND_URL="${FRONTEND_URL:-http://localhost:5173}"
 
 echo "🪣 Configuring CORS for S3 bucket: $BUCKET_NAME"
