@@ -4,13 +4,13 @@ An AI-powered wardrobe management and outfit suggestion system that helps users 
 
 ## Features
 
-- 📸 Easy wardrobe building through photos
-- 🤖 AI-powered clothing analysis
-- 🌤️ Weather-aware outfit suggestions
-- 👔 Occasion-specific recommendations
-- 📊 Style learning system
-- 🔒 Privacy-focused design
-- 📱 Cross-platform (Web + Mobile)
+- Easy wardrobe building through photos
+- AI-powered clothing analysis
+- Weather-aware outfit suggestions
+- Occasion-specific recommendations
+- Style learning system
+- Privacy-focused design
+- Cross-platform (Web + Mobile) - COMING SOON 
 
 ## Tech Stack
 
