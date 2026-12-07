@@ -116,12 +116,13 @@ class WardrobeStore {
   async create(item: Omit<WardrobeItem, 'id' | 'created_at' | 'updated_at'>): Promise<WardrobeItem> {
     const query = `
       INSERT INTO clothing_items (
-        user_id, name, category, subcategory, color_primary, color_secondary, 
-        brand, size, material, season, occasion, image_data, image_mime_type, 
-        image_filename, tags, is_favorite, purchase_date, purchase_price, 
+        user_id, name, category, subcategory, color_primary, color_secondary,
+        brand, size, material, season, occasion, image_data, image_mime_type,
+        image_filename, image_url, image_s3_key, thumbnail_url, image_optimized_size,
+        storage_type, tags, is_favorite, purchase_date, purchase_price,
         care_instructions, notes
       ) VALUES (
-        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20
+        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25
       ) RETURNING *
     `;
 
@@ -137,9 +138,14 @@ class WardrobeStore {
       item.material || null,
       item.season,
       item.occasion,
-      item.image_data,
-      item.image_mime_type,
-      item.image_filename,
+      item.image_data || null,
+      item.image_mime_type || null,
+      item.image_filename || null,
+      item.image_url || null,
+      item.image_s3_key || null,
+      item.thumbnail_url || null,
+      item.image_optimized_size || null,
+      item.storage_type || null,
       item.tags,
       item.is_favorite || false,
       item.purchase_date || null,
@@ -246,9 +252,16 @@ class WardrobeStore {
       material: row.material,
       season: row.season || [],
       occasion: row.occasion || [],
+      // Legacy database storage
       image_data: row.image_data,
       image_mime_type: row.image_mime_type,
       image_filename: row.image_filename,
+      // S3 storage
+      image_url: row.image_url,
+      image_s3_key: row.image_s3_key,
+      thumbnail_url: row.thumbnail_url,
+      image_optimized_size: row.image_optimized_size,
+      storage_type: row.storage_type,
       tags: row.tags || [],
       is_favorite: row.is_favorite || false,
       purchase_date: row.purchase_date,

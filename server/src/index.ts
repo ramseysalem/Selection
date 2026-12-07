@@ -90,9 +90,25 @@ app.get('/api/debug/rate-limits', (req, res) => {
   if (process.env.NODE_ENV === 'production') {
     return res.status(404).json({ error: 'Not found' });
   }
-  
+
   const violations = getViolationsDebugInfo();
   res.json(violations);
+});
+
+app.post('/api/debug/clear-rate-limits', (req, res) => {
+  if (process.env.NODE_ENV === 'production') {
+    return res.status(404).json({ error: 'Not found' });
+  }
+
+  const { clearIPBlock } = require('./middleware/rateLimiting');
+  const { ip } = req.body;
+
+  const cleared = clearIPBlock(ip);
+  res.json({
+    success: true,
+    message: ip ? `Cleared blocks for IP: ${ip}` : `Cleared all IP blocks`,
+    cleared
+  });
 });
 
 // Import image storage service for debug endpoints

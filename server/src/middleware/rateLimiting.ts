@@ -176,4 +176,18 @@ export const getViolationsDebugInfo = () => {
   };
 };
 
+// Clear blocks for a specific IP or all IPs (development/debug only)
+export const clearIPBlock = (ip?: string) => {
+  if (ip) {
+    const removed = suspiciousIPs.delete(ip);
+    console.log(`🔓 [DEBUG] ${removed ? 'Cleared' : 'No'} blocks for IP: ${ip}`);
+    return removed;
+  } else {
+    const count = suspiciousIPs.size;
+    suspiciousIPs.clear();
+    console.log(`🔓 [DEBUG] Cleared all ${count} IP blocks`);
+    return count;
+  }
+};
+
 export { suspiciousIPs };

@@ -408,11 +408,17 @@ export default function Home() {
                 onClick={generateOutfit}
                 disabled={isGenerating || wardrobeItems.length === 0}
                 className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-xl font-medium transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center space-x-2"
+                title={wardrobeItems.length === 0 ? 'Add items to your wardrobe first' : 'Generate outfit suggestion'}
               >
                 {isGenerating ? (
                   <>
                     <span className="animate-spin">⏳</span>
                     <span>Generating...</span>
+                  </>
+                ) : wardrobeItems.length === 0 ? (
+                  <>
+                    <span>📦</span>
+                    <span>Add Wardrobe Items First</span>
                   </>
                 ) : (
                   <>

@@ -66,6 +66,37 @@ router.get('/:id/image', async (req, res) => {
   }
 });
 
+// Get wardrobe item thumbnail (public endpoint - redirects to S3)
+router.get('/:id/thumbnail', async (req, res) => {
+  try {
+    console.log(`📸 [THUMBNAIL] Request for item: ${req.params.id}`);
+    const item = await wardrobeStore.findById(req.params.id);
+
+    if (!item) {
+      console.log(`❌ [THUMBNAIL] Item not found: ${req.params.id}`);
+      return res.status(404).json({ error: 'Wardrobe item not found' });
+    }
+
+    console.log(`✅ [THUMBNAIL] Item found. thumbnail_url: ${item.thumbnail_url}, image_url: ${item.image_url}`);
+
+    // Prefer thumbnail, fallback to main image
+    const imageUrl = item.thumbnail_url || item.image_url;
+
+    if (imageUrl) {
+      console.log(`🔗 [THUMBNAIL] Redirecting to S3: ${imageUrl}`);
+      return res.redirect(imageUrl);
+    }
+
+    // No image found
+    console.log(`❌ [THUMBNAIL] No image URL found for item: ${req.params.id}`);
+    return res.status(404).json({ error: 'Image not found' });
+
+  } catch (error) {
+    console.error('Get wardrobe item thumbnail error:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
 // Apply authentication to all other routes
 router.use(verifyToken);
 

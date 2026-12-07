@@ -34,6 +34,9 @@ export default function WardrobeItemCard({
   };
 
   const handleToggleFavorite = async () => {
+    // Optimistically update UI first
+    onToggleFavorite(item.id);
+
     try {
       // Send as JSON directly (not FormData) for non-file updates
       const response = await fetch(`/api/wardrobe/${item.id}`, {
@@ -49,12 +52,15 @@ export default function WardrobeItemCard({
 
       if (response.ok) {
         console.log(`✅ Favorite toggled for ${item.id}`);
-        onToggleFavorite(item.id);
       } else {
         console.error('Failed to toggle favorite:', await response.json());
+        // Revert optimistic update on failure
+        onToggleFavorite(item.id);
       }
     } catch (error) {
       console.error('Failed to toggle favorite:', error);
+      // Revert optimistic update on error
+      onToggleFavorite(item.id);
     }
   };
 
@@ -76,7 +82,7 @@ export default function WardrobeItemCard({
         
         {!imageError ? (
           <img
-            src={item.thumbnail_url || `/api/wardrobe/${item.id}/image`}
+            src={item.thumbnail_url || `/api/wardrobe/${item.id}/thumbnail`}
             alt={item.name}
             className={`w-full h-full object-cover transition-opacity duration-300 ${
               imageLoaded ? 'opacity-100' : 'opacity-0'

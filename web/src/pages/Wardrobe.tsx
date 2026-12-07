@@ -29,8 +29,9 @@ export default function Wardrobe() {
 
   const fetchWardrobeData = async () => {
     if (!accessToken) return;
-    
+
     setIsLoading(true);
+    setError(undefined); // Clear previous errors
     try {
       const [itemsResponse, statsResponse] = await Promise.all([
         fetch('/api/wardrobe', {
@@ -41,17 +42,26 @@ export default function Wardrobe() {
         })
       ]);
 
-      if (!itemsResponse.ok || !statsResponse.ok) {
-        throw new Error('Failed to fetch wardrobe data');
+      // Handle items response
+      if (itemsResponse.ok) {
+        const itemsData = await itemsResponse.json();
+        setItems(itemsData.items || []);
+      } else {
+        console.error('Failed to fetch items:', itemsResponse.status);
+        setError('Failed to load wardrobe items');
       }
 
-      const itemsData = await itemsResponse.json();
-      const statsData = await statsResponse.json();
-
-      setItems(itemsData.items || []);
-      setStats(statsData.stats || stats);
+      // Handle stats response
+      if (statsResponse.ok) {
+        const statsData = await statsResponse.json();
+        setStats(statsData.stats || stats);
+      } else {
+        console.error('Failed to fetch stats:', statsResponse.status);
+        // Don't show error for stats - items are more important
+      }
     } catch (error) {
-      setError((error as Error).message);
+      console.error('Fetch wardrobe data error:', error);
+      setError('Network error. Please check your connection.');
     } finally {
       setIsLoading(false);
     }
