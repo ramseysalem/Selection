@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../stores/authStore';
+import { apiUrl } from '../config';
 
 interface PasswordRequirement {
   met: boolean;
@@ -64,7 +65,7 @@ export default function ResetPassword() {
     setIsLoading(true);
     
     try {
-      const response = await fetch('/api/auth/reset-password', {
+      const response = await fetch(apiUrl('/api/auth/reset-password'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

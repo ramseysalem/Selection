@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, DragEvent } from 'react';
 import { useAuthStore } from '../stores/authStore';
+import { apiUrl } from '../config';
 
 interface UploadFile {
   id: string;
@@ -164,7 +165,7 @@ export default function BulkUpload({ onUploadComplete, onClose }: BulkUploadProp
           reject(new Error('Network error'));
         };
 
-        xhr.open('POST', '/api/wardrobe/items');
+        xhr.open('POST', apiUrl('/api/wardrobe/items'));
         xhr.setRequestHeader('Authorization', `Bearer ${accessToken}`);
         xhr.send(formData);
       });

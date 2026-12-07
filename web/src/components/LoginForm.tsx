@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useAuthStore } from '../stores/authStore';
+import { apiUrl } from '../config';
 
 interface LoginFormProps {
   onSuccess?: () => void;
@@ -41,7 +42,7 @@ export default function LoginForm({ onSuccess, onSwitchToRegister }: LoginFormPr
     setResetMessage('');
     
     try {
-      const response = await fetch('/api/auth/forgot-password', {
+      const response = await fetch(apiUrl('/api/auth/forgot-password'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: resetEmail })

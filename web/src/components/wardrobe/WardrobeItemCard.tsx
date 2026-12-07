@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { WardrobeItem, CLOTHING_CATEGORIES } from '../../types/wardrobe';
 import { useAuthStore } from '../../stores/authStore';
+import { apiUrl } from '../../config';
 
 interface WardrobeItemCardProps {
   item: WardrobeItem;
@@ -39,7 +40,7 @@ export default function WardrobeItemCard({
 
     try {
       // Send as JSON directly (not FormData) for non-file updates
-      const response = await fetch(`/api/wardrobe/${item.id}`, {
+      const response = await fetch(apiUrl(`/api/wardrobe/${item.id}`), {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${accessToken}`,
@@ -82,7 +83,7 @@ export default function WardrobeItemCard({
         
         {!imageError ? (
           <img
-            src={item.thumbnail_url || `/api/wardrobe/${item.id}/thumbnail`}
+            src={item.thumbnail_url || apiUrl(`/api/wardrobe/${item.id}/thumbnail`)}
             alt={item.name}
             className={`w-full h-full object-cover transition-opacity duration-300 ${
               imageLoaded ? 'opacity-100' : 'opacity-0'

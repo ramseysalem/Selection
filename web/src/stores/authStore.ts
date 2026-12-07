@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { apiUrl } from '../config';
 
 interface User {
   id: string;
@@ -26,7 +27,7 @@ interface AuthState {
   updateProfile: (updates: { name?: string; email?: string }) => Promise<void>;
 }
 
-const API_BASE = '/api';
+const API_BASE = apiUrl('/api');
 
 export const useAuthStore = create<AuthState>()(
   persist(

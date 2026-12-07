@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { WardrobeItem } from '../../types/wardrobe';
 import { useAuthStore } from '../../stores/authStore';
+import { apiUrl } from '../../config';
 
 interface AddItemModalProps {
   isOpen: boolean;
@@ -90,7 +91,7 @@ export default function AddItemModal({ isOpen, onClose, onSuccess, editingItem }
         name: itemName.trim()
       }));
 
-      const url = editingItem ? `/api/wardrobe/${editingItem.id}` : '/api/wardrobe/items';
+      const url = editingItem ? apiUrl(`/api/wardrobe/${editingItem.id}`) : apiUrl('/api/wardrobe/items');
       const method = editingItem ? 'PUT' : 'POST';
 
       const response = await fetch(url, {

@@ -1,0 +1,122 @@
+# Render Blueprint — API + AI worker + Key Value (Redis) + Postgres.
+# Deploy: Render Dashboard → New → Blueprint → pick this repo. See docs/DEPLOY.md for every manual step.
+# Secrets are `sync: false`: Render prompts for them on first deploy; they are never stored in this file.
+
+databases:
+  - name: outfit-matcher-db
+    databaseName: outfit_matcher
+    plan: basic-256mb
+    region: oregon
+    postgresMajorVersion: "16"
+    ipAllowList: []            # internal connections only
+
+services:
+  # Redis for rate limits, caches, AI budget and the BullMQ queue.
+  - type: keyvalue
+    name: outfit-matcher-redis
+    plan: starter
+    region: oregon
+    maxmemoryPolicy: noeviction  # REQUIRED by BullMQ: evicting queue keys silently loses jobs
+    ipAllowList: []              # internal connections only
+
+  # HTTP API
+  - type: web
+    name: outfit-matcher-api
+    runtime: node
+    plan: starter
+    region: oregon
+    rootDir: server
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    preDeployCommand: node dist/db/migrate.js
+    startCommand: node dist/index.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"               # exactly one proxy (Render's load balancer) in front of the app
+      - key: DATABASE_URL
+        fromDatabase:
+          name: outfit-matcher-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: outfit-matcher-redis
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_SECRET_REFRESH
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false              # e.g. https://outfit-matcher.vercel.app
+      - key: FRONTEND_URL
+        sync: false              # used in password-reset / verification emails
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_VISION_MODEL
+        value: gpt-4o
+      - key: AI_DAILY_ANALYSIS_LIMIT
+        value: "60"
+      - key: STORAGE_TYPE
+        value: s3
+      - key: AWS_REGION
+        sync: false
+      - key: AWS_S3_BUCKET_NAME
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: EMAIL_PROVIDER
+        value: sendgrid
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: SENDGRID_FROM_EMAIL
+        sync: false
+
+  # AI ingestion worker (BullMQ consumer). Same code, different entry point.
+  - type: worker
+    name: outfit-matcher-worker
+    runtime: node
+    plan: starter
+    region: oregon
+    rootDir: server
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    startCommand: node dist/worker.js
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: outfit-matcher-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: outfit-matcher-redis
+          property: connectionString
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_VISION_MODEL
+        value: gpt-4o
+      - key: AI_WORKER_CONCURRENCY
+        value: "2"
+      - key: AI_WORKER_RATE_MAX
+        value: "30"
+      - key: STORAGE_TYPE
+        value: s3
+      - key: AWS_REGION
+        sync: false
+      - key: AWS_S3_BUCKET_NAME
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false

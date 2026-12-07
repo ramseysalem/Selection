@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuthStore } from '../stores/authStore';
+import { apiUrl } from '../config';
 
 interface SavedOutfit {
   id: string;
@@ -38,8 +39,7 @@ export default function Outfits() {
     setIsLoading(true);
     try {
       const endpoint = selectedOccasion 
-        ? `/api/outfits/occasion/${selectedOccasion}`
-        : '/api/outfits';
+        ? apiUrl(`/api/outfits/occasion/${selectedOccasion}`) : apiUrl('/api/outfits');
         
       const response = await fetch(endpoint, {
         headers: { 'Authorization': `Bearer ${accessToken}` }
@@ -66,7 +66,7 @@ export default function Outfits() {
     if (!window.confirm('Are you sure you want to delete this outfit?')) return;
 
     try {
-      const response = await fetch(`/api/outfits/${outfitId}`, {
+      const response = await fetch(apiUrl(`/api/outfits/${outfitId}`), {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${accessToken}` }
       });
@@ -171,14 +171,14 @@ export default function Outfits() {
                       <div className="grid grid-cols-2 gap-4 mb-4">
                         <div className="aspect-square bg-gray-900 rounded-lg overflow-hidden">
                           <img
-                            src={`/api/wardrobe/${outfit.top_item_id}/image`}
+                            src={apiUrl(`/api/wardrobe/${outfit.top_item_id}/image`)}
                             alt="Top"
                             className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="aspect-square bg-gray-900 rounded-lg overflow-hidden">
                           <img
-                            src={`/api/wardrobe/${outfit.bottom_item_id}/image`}
+                            src={apiUrl(`/api/wardrobe/${outfit.bottom_item_id}/image`)}
                             alt="Bottom"
                             className="w-full h-full object-cover"
                           />

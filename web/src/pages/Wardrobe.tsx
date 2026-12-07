@@ -4,6 +4,7 @@ import { WardrobeItem, ClothingCategory, CLOTHING_CATEGORIES } from '../types/wa
 import AddItemModal from '../components/wardrobe/AddItemModal';
 import WardrobeItemCard from '../components/wardrobe/WardrobeItemCard';
 import BulkUpload from '../components/BulkUpload';
+import { apiUrl } from '../config';
 
 export default function Wardrobe() {
   const [items, setItems] = useState<WardrobeItem[]>([]);
@@ -34,10 +35,10 @@ export default function Wardrobe() {
     setError(undefined); // Clear previous errors
     try {
       const [itemsResponse, statsResponse] = await Promise.all([
-        fetch('/api/wardrobe', {
+        fetch(apiUrl('/api/wardrobe'), {
           headers: { 'Authorization': `Bearer ${accessToken}` }
         }),
-        fetch('/api/wardrobe/stats', {
+        fetch(apiUrl('/api/wardrobe/stats'), {
           headers: { 'Authorization': `Bearer ${accessToken}` }
         })
       ]);
@@ -82,7 +83,7 @@ export default function Wardrobe() {
     if (!pendingKey || !accessToken) return;
     const timer = setInterval(async () => {
       try {
-        const res = await fetch(`/api/wardrobe/items/status?ids=${pendingKey}`, {
+        const res = await fetch(apiUrl(`/api/wardrobe/items/status?ids=${pendingKey}`), {
           headers: { Authorization: `Bearer ${accessToken}` }
         });
         if (!res.ok) return;
@@ -117,7 +118,7 @@ export default function Wardrobe() {
     if (!deletedItem) return;
 
     try {
-      const response = await fetch(`/api/wardrobe/${itemId}`, {
+      const response = await fetch(apiUrl(`/api/wardrobe/${itemId}`), {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${accessToken}`
@@ -163,7 +164,7 @@ export default function Wardrobe() {
     setError(undefined);
     
     try {
-      const response = await fetch('/api/batch/process-wardrobe', {
+      const response = await fetch(apiUrl('/api/batch/process-wardrobe'), {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${accessToken}`,
