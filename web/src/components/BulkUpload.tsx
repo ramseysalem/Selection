@@ -31,7 +31,7 @@ const CATEGORIES = [
 export default function BulkUpload({ onUploadComplete, onClose }: BulkUploadProps) {
   const [files, setFiles] = useState<UploadFile[]>([]);
   const [isUploading, setIsUploading] = useState(false);
-  const [completedUploads, setCompletedUploads] = useState(0);
+  const [, setCompletedUploads] = useState(0);
   const [isDragActive, setIsDragActive] = useState(false);
   const { accessToken } = useAuthStore();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -171,7 +171,7 @@ export default function BulkUpload({ onUploadComplete, onClose }: BulkUploadProp
     } catch (error) {
       updateFile(uploadFile.id, { 
         status: 'error', 
-        error: error.message || 'Upload failed' 
+        error: (error as Error).message || 'Upload failed' 
       });
       throw error;
     }

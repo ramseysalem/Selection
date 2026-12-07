@@ -23,6 +23,14 @@ export interface WardrobeItem {
   notes?: string;
   wear_count?: number;
   last_worn_date?: string;
+  // AI features (v2) and async analysis status
+  ai_formality_score?: number;
+  ai_color_palette?: string[];
+  warmth?: number | null;
+  pattern?: string | null;
+  layering_role?: string | null;
+  analysis_status?: 'pending' | 'processing' | 'done' | 'failed' | null;
+  analysis_error?: string | null;
   created_at: string;
   updated_at: string;
 }

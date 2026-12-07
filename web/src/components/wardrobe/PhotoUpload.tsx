@@ -7,7 +7,7 @@ interface PhotoUploadProps {
   existingImageUrl?: string;
 }
 
-export default function PhotoUpload({ onPhotoSelect, selectedPhoto, existingImageUrl }: PhotoUploadProps) {
+export default function PhotoUpload({ onPhotoSelect, existingImageUrl }: PhotoUploadProps) {
   const [preview, setPreview] = useState<string | null>(existingImageUrl || null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 

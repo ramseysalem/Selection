@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useAuthStore } from '../stores/authStore';
 import { WardrobeItem, ClothingCategory, CLOTHING_CATEGORIES } from '../types/wardrobe';
 import AddItemModal from '../components/wardrobe/AddItemModal';
@@ -21,7 +21,7 @@ export default function Wardrobe() {
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [batchProcessing, setBatchProcessing] = useState(false);
-  const [batchStats, setBatchStats] = useState<any>(null);
+  const [notice, setNotice] = useState<string>();
   const [error, setError] = useState<string>();
   const [isBulkUploadOpen, setIsBulkUploadOpen] = useState(false);
   
@@ -70,6 +70,37 @@ export default function Wardrobe() {
   useEffect(() => {
     fetchWardrobeData();
   }, [accessToken]);
+
+  // Poll analysis status for items still being analyzed (uploads return 202 and analyze asynchronously).
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
+  const pendingKey = items
+    .filter(i => i.analysis_status === 'pending' || i.analysis_status === 'processing')
+    .map(i => i.id)
+    .join(',');
+  useEffect(() => {
+    if (!pendingKey || !accessToken) return;
+    const timer = setInterval(async () => {
+      try {
+        const res = await fetch(`/api/wardrobe/items/status?ids=${pendingKey}`, {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        });
+        if (!res.ok) return;
+        const { items: statuses } = (await res.json()) as { items: Array<{ id: string; analysis_status: string }> };
+        const finished = statuses.some(s => s.analysis_status === 'done' || s.analysis_status === 'failed');
+        if (finished) {
+          fetchWardrobeData(); // pick up the AI-derived category/colors
+        } else {
+          const byId = new Map(statuses.map(s => [s.id, s.analysis_status]));
+          setItems(itemsRef.current.map(i => (byId.has(i.id) ? { ...i, analysis_status: byId.get(i.id) as WardrobeItem['analysis_status'] } : i)));
+        }
+      } catch {
+        // transient network error: try again next tick
+      }
+    }, 3000);
+    return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingKey, accessToken]);
 
   const handleAddSuccess = () => {
     fetchWardrobeData();
@@ -132,23 +163,21 @@ export default function Wardrobe() {
     setError(undefined);
     
     try {
-      console.log('🚀 Starting batch processing...');
-      
       const response = await fetch('/api/batch/process-wardrobe', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${accessToken}`,
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ batchSize: 3 })
+        body: JSON.stringify({})
       });
       
       const data = await response.json();
-      
-      if (data.success) {
-        setBatchStats(data.stats);
-        console.log('✅ Batch processing completed:', data.stats);
-        await fetchWardrobeData(); // Refresh items to show AI analysis
+
+      if (response.ok && data.success) {
+        setNotice(data.message);
+        setTimeout(() => setNotice(undefined), 4000);
+        await fetchWardrobeData(); // items flip to "Analyzing…" and are polled until done
       } else {
         throw new Error(data.error || 'Batch processing failed');
       }
@@ -158,51 +187,6 @@ export default function Wardrobe() {
     } finally {
       setBatchProcessing(false);
     }
-  };
-
-  const handleBulkUpload = async (event: Event) => {
-    const target = event.target as HTMLInputElement;
-    const files = target.files;
-    
-    if (!files || files.length === 0) return;
-
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-      
-      // Create a basic wardrobe item for each image
-      try {
-        const formData = new FormData();
-        formData.append('image', file);
-        formData.append('data', JSON.stringify({
-          name: file.name.replace(/\.[^/.]+$/, ""), // Remove file extension
-          category: ClothingCategory.TOPS, // Default category
-          color_primary: '#000000', // Default color
-          tags: ['bulk-upload'],
-          occasion: [],
-          season: []
-        }));
-
-        await fetch('/api/wardrobe', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${accessToken}`
-          },
-          body: formData
-        });
-      } catch (error) {
-        console.error(`Failed to upload ${file.name}:`, error);
-      }
-    }
-
-    // Refresh the wardrobe data
-    fetchWardrobeData();
-    
-    // Reset the input
-    target.value = '';
-  };
-
-  const getCategoryItems = (category: ClothingCategory) => {
-    return items.filter(item => item.category === category);
   };
 
   const getFilteredItems = () => {
@@ -268,6 +252,11 @@ export default function Wardrobe() {
           {error && (
             <div className="mb-8 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-center">
               <p className="text-red-700">{error}</p>
+            </div>
+          )}
+          {notice && (
+            <div className="mb-8 p-4 bg-green-500/10 border border-green-500/20 rounded-xl text-center">
+              <p className="text-green-700">{notice}</p>
             </div>
           )}
           

@@ -99,11 +99,25 @@ export default function WardrobeItemCard({
           </div>
         )}
 
+        {/* AI analysis status */}
+        {(item.analysis_status === 'pending' || item.analysis_status === 'processing') && (
+          <div className="absolute bottom-2 left-2 z-10 px-2 py-1 rounded-full bg-black/70 text-xs text-purple-200 flex items-center gap-1">
+            <span className="animate-spin">⏳</span> Analyzing…
+          </div>
+        )}
+        {item.analysis_status === 'failed' && (
+          <div
+            className="absolute bottom-2 left-2 z-10 px-2 py-1 rounded-full bg-black/70 text-xs text-amber-300"
+            title={item.analysis_error || 'AI analysis failed — edit the item to add details'}
+          >
+            ⚠ Needs details
+          </div>
+        )}
+
         {/* Favorite Button */}
         <button 
           onClick={(e) => {
             e.stopPropagation();
-            console.log('Favorite button clicked!'); // Add this for debugging
             handleToggleFavorite();
           }}
           className={`absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 z-10 ${
