@@ -93,85 +93,27 @@ router.patch('/correct-item/:itemId', verifyToken, async (req: AuthRequest, res)
 
 // Re-analyze an item with improved AI prompt
 router.post('/reanalyze-item/:itemId', verifyToken, async (req: AuthRequest, res) => {
-  console.log('🔄 [AI CORRECTION] Re-analysis request...');
-  
   try {
     const { itemId } = req.params;
-    
-    // Validate that the item belongs to the user
     const item = await wardrobeStore.findById(itemId);
     if (!item || item.user_id !== req.user!.id) {
       return res.status(404).json({ error: 'Item not found or access denied' });
     }
-    
-    console.log(`🤖 [AI CORRECTION] Re-analyzing item: ${item.name}`);
-    
-    // Import AI service here to avoid circular imports
-    const { aiVisionService } = await import('../services/aiVisionService');
-    
-    // Only re-analyze if we have image data (database storage)
-    if (!item.image_data || !item.image_mime_type) {
-      return res.status(400).json({ 
-        error: 'Cannot re-analyze item - no image data available (S3 items not supported yet)' 
-      });
+    const { analyzeStoredItem, markFailed } = await import('../services/ingestion');
+    const { VisionError } = await import('../services/aiVisionService');
+    try {
+      // Keep the user's category; refresh colors/material/tags and all AI feature columns.
+      await analyzeStoredItem({ itemId, userId: req.user!.id, userCategory: item.category, mode: 'full' });
+    } catch (err) {
+      await markFailed(itemId, err);
+      const status = err instanceof VisionError && err.status === 429 ? 429 : 502;
+      return res.status(status).json({ error: err instanceof Error ? err.message : 'Re-analysis failed' });
     }
-
-    // Re-analyze the image with improved prompt
-    const analysis = await aiVisionService.analyzeClothingImage(
-      item.image_data, 
-      item.image_mime_type
-    );
-    
-    // Update with new analysis
-    const aiUpdates = {
-      ai_analyzed: true,
-      ai_confidence: analysis.confidence,
-      ai_style_tags: extractStyleTags(analysis),
-      ai_formality_score: mapFormalityToScore(analysis.formality),
-      ai_color_palette: [analysis.color_primary, analysis.color_secondary].filter(Boolean) as string[],
-      ai_material_properties: extractMaterialProperties(analysis),
-      ai_description: analysis.description,
-      ai_analyzed_at: new Date()
-    };
-    
-    // Update main item attributes with new analysis
-    const itemUpdates = {
-      color_primary: analysis.color_primary,
-      color_secondary: analysis.color_secondary || undefined,
-      material: analysis.material || undefined,
-      season: analysis.season || [],
-      occasion: analysis.occasion || []
-    };
-    
-    // Apply updates
-    await wardrobeStore.updateAIAttributes(itemId, aiUpdates);
-    await wardrobeStore.update(itemId, itemUpdates);
-    
-    console.log(`✅ [AI CORRECTION] Re-analysis complete - confidence: ${Math.round(analysis.confidence * 100)}%`);
-    
-    // Return updated item
     const updatedItem = await wardrobeStore.findById(itemId);
-    
-    res.json({
-      success: true,
-      message: 'Item re-analyzed successfully',
-      analysis: {
-        confidence: analysis.confidence,
-        color_primary: analysis.color_primary,
-        formality: analysis.formality,
-        description: analysis.description
-      },
-      item: {
-        ...updatedItem,
-        image_data: undefined
-      }
-    });
-    
+    res.json({ success: true, message: 'Item re-analyzed successfully', item: { ...updatedItem, image_data: undefined } });
   } catch (error) {
-    console.error('❌ [AI CORRECTION] Re-analysis failed:', error);
-    res.status(500).json({ 
-      error: error instanceof Error ? error.message : 'Re-analysis failed'
-    });
+    console.error('[ai-correction] re-analysis failed:', error);
+    res.status(500).json({ error: 'Re-analysis failed' });
   }
 });
 
@@ -185,37 +127,6 @@ function mapFormalityToScore(formality: string): number {
   };
   
   return formalityMap[formality] || 5;
-}
-
-function extractStyleTags(analysis: any): string[] {
-  const tags = [];
-  
-  if (analysis.formality) tags.push(analysis.formality);
-  if (analysis.season) tags.push(...analysis.season);
-  if (analysis.occasion) tags.push(...analysis.occasion);
-  if (analysis.material) tags.push(analysis.material);
-  
-  return [...new Set(tags)];
-}
-
-function extractMaterialProperties(analysis: any): string[] {
-  const properties = [];
-  const material = analysis.material?.toLowerCase() || '';
-  const description = analysis.description?.toLowerCase() || '';
-  
-  if (material.includes('cotton') || material.includes('linen')) {
-    properties.push('breathable');
-  }
-  
-  if (material.includes('wool') || material.includes('fleece')) {
-    properties.push('warm');
-  }
-  
-  if (material.includes('denim') || description.includes('sturdy')) {
-    properties.push('durable');
-  }
-  
-  return properties;
 }
 
 export default router;

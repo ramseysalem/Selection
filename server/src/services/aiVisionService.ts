@@ -1,632 +1,319 @@
+/**
+ * Photo → structured clothing features with GPT-4o vision.
+ *
+ * This is the ONLY place an LLM is used: feature extraction at upload time. All outfit matching,
+ * scoring, ranking and selection is deterministic math in services/recommendation/.
+ *
+ * - Model from OPENAI_VISION_MODEL (default gpt-4o).
+ * - Structured Outputs (json_schema, strict) with enums that match the DB, so invalid values can't be produced.
+ *   The old free-text mapping layer is kept as a fallback for models/responses without structured output.
+ * - Images are downscaled (max 1024px JPEG) before upload to cut tokens and latency.
+ * - Errors are thrown as VisionError with a `retryable` flag so the queue worker can back off on 429/5xx.
+ */
 import OpenAI from 'openai';
-import { ClothingCategory, ClothingSubcategory, Season, Occasion } from '../models/WardrobeItemPG';
+import sharp from 'sharp';
+import { ClothingCategory, ClothingSubcategory, Occasion, Season, WardrobeItem } from '../models/WardrobeItemPG';
 
-interface ClothingAnalysis {
+export const PATTERNS = ['solid', 'striped', 'plaid', 'graphic', 'floral', 'other'] as const;
+export const LAYERING_ROLES = ['base', 'mid', 'outer'] as const;
+export const MATERIAL_PROPERTIES = [
+  'breathable', 'warm', 'waterproof', 'water_resistant', 'windproof', 'insulated', 'durable', 'stretchy', 'lightweight',
+] as const;
+const FORMALITY_LABELS = ['athletic', 'casual', 'business', 'formal'] as const;
+
+export interface ClothingAnalysis {
   category: ClothingCategory;
   subcategory?: ClothingSubcategory;
   color_primary: string;
   color_secondary?: string;
+  color_palette: string[];
   material?: string;
-  fabric_weight?: 'lightweight' | 'medium' | 'heavy';
-  texture?: 'smooth' | 'textured' | 'structured' | 'knit';
-  formality: 'casual' | 'business' | 'formal' | 'athletic';
-  formality_score?: number;
+  formality: (typeof FORMALITY_LABELS)[number];
+  formality_score: number;          // 1-10
   season: Season[];
   occasion: Occasion[];
-  style_details?: {
-    fit?: 'fitted' | 'regular' | 'relaxed' | 'oversized';
-    sleeve_type?: 'long' | 'short' | 'sleeveless' | 'three_quarter';
-    collar_type?: 'crew' | 'v_neck' | 'button_down' | 'polo' | 'no_collar';
-  };
+  warmth: number;                    // 1-5
+  pattern: (typeof PATTERNS)[number];
+  layering_role: (typeof LAYERING_ROLES)[number];
+  material_properties: string[];
   description: string;
   confidence: number;
 }
 
-class AIVisionService {
-  private openai: OpenAI;
-
-  constructor() {
-    this.openai = new OpenAI({
-      apiKey: process.env.OPENAI_API_KEY || ''
-    });
-    
-    if (!process.env.OPENAI_API_KEY) {
-      console.warn('⚠️ OpenAI API key not found. AI vision features will be limited.');
-    }
+export class VisionError extends Error {
+  constructor(
+    message: string,
+    public readonly retryable: boolean,
+    public readonly status?: number,
+    public readonly retryAfterMs?: number,
+  ) {
+    super(message);
+    this.name = 'VisionError';
   }
-
-  async analyzeClothingImage(imageBuffer: Buffer, mimeType: string): Promise<ClothingAnalysis> {
-    console.log('🤖 [AI VISION] Starting image analysis...');
-    console.log(`📊 [AI VISION] Image size: ${(imageBuffer.length / 1024).toFixed(2)}KB, type: ${mimeType}`);
-    
-    if (!process.env.OPENAI_API_KEY) {
-      console.log('❌ [AI VISION] OpenAI API key not configured');
-      throw new Error('OpenAI API key not configured');
-    }
-
-    const startTime = Date.now();
-    
-    try {
-      // Convert image to base64
-      const base64Image = imageBuffer.toString('base64');
-      const dataUrl = `data:${mimeType};base64,${base64Image}`;
-      
-      console.log('📤 [AI VISION] Sending request to OpenAI Vision API...');
-
-      const response = await this.openai.chat.completions.create({
-        model: "gpt-4o",
-        messages: [
-          {
-            role: "user",
-            content: [
-              {
-                type: "text",
-                text: `You are a MASTER FASHION STYLIST with expertise in garment construction, textile science, and style theory. Analyze this clothing item with EXPERT-LEVEL PRECISION.
-
-STEP 1: IDENTIFY THE GARMENT TYPE & FUNCTION
-Ask yourself: "What am I looking at and how is it worn?"
-- Upper body coverage (chest, shoulders, arms)? → TOPS
-- Lower body coverage (waist, hips, legs)? → BOTTOMS  
-- Outer layer for warmth/weather? → OUTERWEAR
-- Footwear? → FOOTWEAR
-- Add-on accessory? → ACCESSORIES
-
-STEP 2: SUBCATEGORY - USE EXACT ENUM VALUES
-OUTERWEAR: coats, jackets, blazers, hoodies, sweaters, cardigans
-TOPS: tee_shirts, button_ups, polo_shirts, tank_tops, sweatshirts, blouses
-BOTTOMS: jeans, pants, shorts, skirts, leggings, dress_pants
-FOOTWEAR: sneakers, dress_shoes, boots, sandals, heels, flats
-ACCESSORIES: belts, hats, bags, jewelry, scarves, watches
-
-STEP 3: FABRIC & TEXTURE ANALYSIS
-Study the material properties visible in the image:
-FABRIC WEIGHT: lightweight (chiffon, silk), medium (cotton, wool), heavy (denim, tweed)
-TEXTURE: smooth (silk, satin), textured (knit, corduroy), structured (blazer, suit)
-SHINE: matte, slight sheen, high shine/satin, metallic
-WEAVE: tight weave (dress shirt), loose weave (knit), no visible weave (leather)
-
-MATERIAL IDENTIFICATION:
-- COTTON: Crisp or soft, natural drape, visible weave
-- DENIM: Heavy cotton, visible diagonal weave, sturdy
-- WOOL: Soft texture, natural drape, may have visible fibers
-- SILK: Smooth, lustrous, fluid drape
-- POLYESTER: Smooth, sometimes shiny, holds shape
-- LINEN: Natural texture, wrinkle-prone, loose weave
-- LEATHER: Smooth or textured surface, structured
-- KNIT: Stretchy appearance, ribbed or smooth texture
-
-STEP 4: COLOR ANALYSIS - PRECISE HEX MATCHING
-Study the ACTUAL fabric color in the image:
-NEUTRALS: #FFFFFF (pure white), #F5F5DC (cream), #000000 (black), #696969 (charcoal), #D3D3D3 (light gray), #8B4513 (brown), #F5DEB3 (wheat/beige)
-BLUES: #000080 (navy), #4169E1 (royal blue), #ADD8E6 (light blue), #87CEEB (sky blue), #1E90FF (dodger blue)
-REDS: #FF0000 (red), #800020 (burgundy), #DC143C (crimson), #B22222 (firebrick)
-GREENS: #008000 (green), #006400 (dark green), #228B22 (forest), #90EE90 (light green)
-OTHERS: #FFFF00 (yellow), #FFC0CB (pink), #800080 (purple), #FFA500 (orange)
-
-STEP 5: ADVANCED FORMALITY SCORING (1-10 scale)
-ATHLETIC (1-2): Performance fabrics, logos, sporty cuts, technical details
-CASUAL (3-4): Relaxed fits, casual fabrics (t-shirt cotton, denim), everyday wear
-SMART CASUAL (5-6): Clean lines, quality fabrics, polished but relaxed (polo, chinos)
-BUSINESS (7-8): Structured, professional fabrics (dress shirt cotton, wool), office-appropriate
-FORMAL (9-10): Luxury fabrics, evening wear, suits, formal construction
-
-FORMALITY INDICATORS:
-- CASUAL: Distressed details, logos, oversized fits, athletic materials
-- BUSINESS: Collar, buttons, structured shoulders, crisp fabrics, tailored fit
-- FORMAL: Fine materials, elegant drape, evening-appropriate, luxury details
-
-STEP 6: SEASONAL APPROPRIATENESS
-FABRIC WEIGHT determines season:
-- SUMMER: Lightweight (linen, cotton gauze, silk), breathable
-- WINTER: Heavy (wool, fleece, thick knits), insulating
-- TRANSITIONAL: Medium weight (cotton, light wool)
-- ALL-SEASON: Versatile weight and material
-
-STEP 7: STYLE DETAILS & CONSTRUCTION
-Note specific design elements:
-- COLLAR TYPE: crew neck, V-neck, button-down, no collar
-- SLEEVE TYPE: long, short, sleeveless, three-quarter
-- FIT: fitted, regular, relaxed, oversized
-- CLOSURE: buttons, zipper, pullover, wrap
-- HEM: straight, curved, raw, finished
-- SPECIAL FEATURES: pockets, pleats, patterns, hardware
-
-Return JSON in this EXACT format:
-{
-  "category": "outerwear|tops|bottoms|footwear|accessories",
-  "subcategory": "EXACT ENUM: tee_shirts|button_ups|polo_shirts|tank_tops|sweatshirts|blouses|jeans|pants|shorts|skirts|leggings|dress_pants|coats|jackets|blazers|hoodies|sweaters|cardigans|sneakers|dress_shoes|boots|sandals|heels|flats|belts|hats|bags|jewelry|scarves|watches",
-  "color_primary": "exact hex code from expanded color list above",
-  "color_secondary": "hex code of secondary color or null",
-  "material": "cotton|denim|wool|polyester|silk|leather|nylon|spandex|linen|cashmere|knit|fleece",
-  "fabric_weight": "lightweight|medium|heavy",
-  "texture": "smooth|textured|structured|knit",
-  "formality": "athletic|casual|business|formal",
-  "formality_score": 1-10,
-  "season": ["spring", "summer", "fall", "winter", "all_seasons"],
-  "occasion": ["casual", "work", "formal", "party", "sports", "date"],
-  "style_details": {
-    "fit": "fitted|regular|relaxed|oversized",
-    "sleeve_type": "long|short|sleeveless|three_quarter",
-    "collar_type": "crew|v_neck|button_down|polo|no_collar"
-  },
-  "description": "detailed description including fabric texture, weight, and style details",
-  "confidence": 0.85
 }
 
-FASHION EXPERT EXAMPLES:
-• Crisp white button-up shirt = business formality (7), cotton material, structured texture, fitted/regular fit
-• Distressed blue jeans = casual formality (3), denim material, heavy weight, relaxed fit
-• Charcoal wool blazer = business/formal (8), wool material, structured texture, fitted
-• Athletic mesh shorts = athletic formality (1), polyester/nylon, lightweight, relaxed fit
-• Silk blouse = business formality (7), silk material, smooth texture, regular fit
+const HEX = /^#?([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/;
 
-CRITICAL ACCURACY REQUIREMENTS:
-✓ ANALYZE FABRIC TEXTURE visible in the image (knit vs woven vs structured)
-✓ ASSESS FABRIC WEIGHT from visual cues (drape, thickness, stiffness)
-✓ EVALUATE CONSTRUCTION QUALITY (cheap vs well-made affects formality)
-✓ CONSIDER FIT (oversized hoodie ≠ tailored blazer even if same material)
-✓ PANTS/TROUSERS/JEANS = "bottoms" category (NOT tops!)
-✓ SHIRTS/BLOUSES/TOPS = "tops" category (NOT bottoms!)
-✓ Look at ACTUAL color, texture, and construction details
-✓ Formality score must match visual evidence of quality and styling
+/** Strict JSON schema for Structured Outputs. Every property required; nullable via union types. */
+export const CLOTHING_SCHEMA = {
+  name: 'clothing_analysis',
+  strict: true,
+  schema: {
+    type: 'object',
+    additionalProperties: false,
+    required: [
+      'category', 'subcategory', 'color_primary', 'color_secondary', 'color_palette', 'material',
+      'formality', 'formality_score', 'season', 'occasion', 'warmth', 'pattern', 'layering_role',
+      'material_properties', 'description', 'confidence',
+    ],
+    properties: {
+      category: { type: 'string', enum: Object.values(ClothingCategory) },
+      subcategory: { type: 'string', enum: Object.values(ClothingSubcategory) },
+      color_primary: { type: 'string', description: 'Dominant garment color as #RRGGBB' },
+      color_secondary: { type: ['string', 'null'], description: 'Second color as #RRGGBB, or null' },
+      color_palette: { type: 'array', items: { type: 'string' }, description: 'Up to 4 visible colors as #RRGGBB, dominant first' },
+      material: { type: 'string' },
+      formality: { type: 'string', enum: [...FORMALITY_LABELS] },
+      formality_score: { type: 'integer', description: '1-10: athletic 1-2, casual 3-4, smart casual 5-6, business 7-8, formal 9-10' },
+      season: { type: 'array', items: { type: 'string', enum: Object.values(Season) } },
+      occasion: { type: 'array', items: { type: 'string', enum: Object.values(Occasion) } },
+      warmth: { type: 'integer', description: '1-5: 1 tank/shorts/sandals, 2 tee/shirt/light pants, 3 sweater/jeans/light jacket, 4 heavy knit/wool coat, 5 parka/down' },
+      pattern: { type: 'string', enum: [...PATTERNS] },
+      layering_role: { type: 'string', enum: [...LAYERING_ROLES] },
+      material_properties: { type: 'array', items: { type: 'string', enum: [...MATERIAL_PROPERTIES] } },
+      description: { type: 'string' },
+      confidence: { type: 'number', description: '0-1' },
+    },
+  },
+} as const;
 
-DOUBLE-CHECK FASHION LOGIC:
-- Does this look like it belongs in a gym? → athletic (1-2)
-- Would this work in a casual coffee shop? → casual (3-4) 
-- Could this work in a business office? → business (7-8)
-- Would this work at a formal dinner? → formal (9-10)`
-              },
-              {
-                type: "image_url",
-                image_url: {
-                  url: dataUrl
-                }
-              }
-            ]
-          }
-        ],
-        max_tokens: 500
-      });
+const PROMPT = `You are an expert fashion stylist and textile specialist. Analyze the single clothing item in this photo and fill every field of the schema precisely.
 
-      const content = response.choices[0]?.message?.content;
-      const duration = Date.now() - startTime;
-      
-      console.log(`⏱️ [AI VISION] OpenAI response received in ${duration}ms`);
-      console.log(`📝 [AI VISION] Raw response length: ${content?.length} characters`);
-      console.log(`🔍 [AI VISION] Full OpenAI Response:`);
-      console.log('='.repeat(50));
-      console.log(content);
-      console.log('='.repeat(50));
-      
-      if (!content) {
-        console.log('❌ [AI VISION] No response content from OpenAI');
-        throw new Error('No response from AI vision service');
-      }
+CATEGORY / SUBCATEGORY
+- Upper body → tops (tee_shirts, button_ups, polo_shirts, tank_tops, sweatshirts, blouses)
+- Lower body → bottoms (jeans, pants, shorts, skirts, leggings, dress_pants). Pants/trousers/jeans are NEVER tops.
+- Layers → outerwear (coats, jackets, blazers, hoodies, sweaters, cardigans)
+- footwear (sneakers, dress_shoes, boots, sandals, heels, flats); accessories (belts, hats, bags, jewelry, scarves, watches)
 
-      // Extract JSON from response (sometimes AI adds extra text)
-      const jsonMatch = content.match(/\{[\s\S]*\}/);
-      if (!jsonMatch) {
-        console.log('❌ [AI VISION] No valid JSON found in response');
-        console.log('🔍 [AI VISION] Full response:', content);
-        throw new Error('Invalid JSON response from AI vision service');
-      }
+COLORS: report the actual fabric color as #RRGGBB (e.g. navy #1F2A44, charcoal #36454F, camel #C19A6B, olive #556B2F,
+burgundy #800020, white #FFFFFF, black #111111). color_palette lists up to 4 visible colors, dominant first.
 
-      const analysis = JSON.parse(jsonMatch[0]) as ClothingAnalysis;
-      console.log('📋 [AI VISION] Parsed analysis:', {
-        category: analysis.category,
-        color_primary: analysis.color_primary,
-        confidence: analysis.confidence,
-        formality: analysis.formality
-      });
-      
-      // Validate and normalize the response
-      const validated = this.validateAndNormalizeAnalysis(analysis);
-      
-      console.log('✅ [AI VISION] Analysis complete!', {
-        final_category: validated.category,
-        final_color_primary: validated.color_primary,
-        final_confidence: validated.confidence,
-        processing_time: `${duration}ms`
-      });
-      
-      return validated;
+FORMALITY (formality_score 1-10): athletic 1-2 (performance fabric, gym wear), casual 3-4 (tees, hoodies, jeans),
+smart casual 5-6 (polos, chinos, knitwear), business 7-8 (dress shirts, trousers, blazers), formal 9-10 (suits, evening wear).
 
-    } catch (error) {
-      const duration = Date.now() - startTime;
-      console.error('❌ [AI VISION] Analysis failed after', duration + 'ms:', error);
-      
-      if (error instanceof Error) {
-        if (error.message.includes('API key')) {
-          console.log('🔑 [AI VISION] API key issue detected');
-        } else if (error.message.includes('quota') || error.message.includes('billing')) {
-          console.log('💳 [AI VISION] Quota/billing issue detected');
-        } else if (error.message.includes('rate limit')) {
-          console.log('⏳ [AI VISION] Rate limit hit');
-        }
-      }
-      
-      console.log('🔄 [AI VISION] Falling back to default analysis');
-      
-      // Fallback analysis if AI fails
-      return this.getFallbackAnalysis();
-    }
+WARMTH (1-5): 1 tank/shorts/sandals/linen; 2 tee, shirt, light trousers, sneakers; 3 sweater, hoodie, jeans, light jacket, blazer;
+4 heavy knit, wool coat, boots; 5 parka, down/puffer, shearling.
+
+PATTERN: solid, striped, plaid (incl. checks/tartan/houndstooth), graphic (logos/prints/text), floral, other.
+LAYERING_ROLE: base (worn against skin: shirts, tees, bottoms, shoes, accessories), mid (sweaters, cardigans, hoodies, vests),
+outer (coats, jackets, blazers, rain shells).
+MATERIAL_PROPERTIES: only what is visibly plausible (e.g. waterproof for rain shells, insulated for puffers).
+SEASON and OCCASION: all that genuinely apply. CONFIDENCE: your certainty 0-1.`;
+
+class AIVisionService {
+  private client: OpenAI | null = null;
+
+  get model(): string {
+    return process.env.OPENAI_VISION_MODEL || 'gpt-4o';
   }
 
-  private validateAndNormalizeAnalysis(analysis: any): ClothingAnalysis {
-    // Map string values to enum values
-    const categoryMap: Record<string, ClothingCategory> = {
-      'outerwear': ClothingCategory.OUTERWEAR,
-      'tops': ClothingCategory.TOPS,
-      'bottoms': ClothingCategory.BOTTOMS,
-      'footwear': ClothingCategory.FOOTWEAR,
-      'accessories': ClothingCategory.ACCESSORIES
-    };
-
-    const seasonMap: Record<string, Season> = {
-      'spring': Season.SPRING,
-      'summer': Season.SUMMER,
-      'fall': Season.FALL,
-      'winter': Season.WINTER,
-      'all_seasons': Season.ALL_SEASONS
-    };
-
-    const occasionMap: Record<string, Occasion> = {
-      'casual': Occasion.CASUAL,
-      'work': Occasion.BUSINESS,
-      'business': Occasion.BUSINESS,
-      'formal': Occasion.FORMAL,
-      'party': Occasion.PARTY,
-      'sports': Occasion.ATHLETIC,
-      'athletic': Occasion.ATHLETIC,
-      'date': Occasion.DATE,
-      'travel': Occasion.TRAVEL
-    };
-
-    // Subcategory mapping to handle AI's natural language output vs our enum values
-    const subcategoryMap: Record<string, ClothingSubcategory> = {
-      // AI output → Enum value
-      't-shirt': ClothingSubcategory.TEE_SHIRTS,
-      'tee shirt': ClothingSubcategory.TEE_SHIRTS,
-      'tee_shirts': ClothingSubcategory.TEE_SHIRTS,
-      'button-up shirt': ClothingSubcategory.BUTTON_UPS,
-      'button up shirt': ClothingSubcategory.BUTTON_UPS,
-      'button_ups': ClothingSubcategory.BUTTON_UPS,
-      'dress shirt': ClothingSubcategory.BUTTON_UPS,
-      'polo shirt': ClothingSubcategory.POLO_SHIRTS,
-      'polo_shirts': ClothingSubcategory.POLO_SHIRTS,
-      'tank top': ClothingSubcategory.TANK_TOPS,
-      'tank_tops': ClothingSubcategory.TANK_TOPS,
-      'sweatshirts': ClothingSubcategory.SWEATSHIRTS,
-      'hoodie': ClothingSubcategory.HOODIES,
-      'hoodies': ClothingSubcategory.HOODIES,
-      'blouses': ClothingSubcategory.BLOUSES,
-      'dress pants': ClothingSubcategory.DRESS_PANTS,
-      'dress_pants': ClothingSubcategory.DRESS_PANTS,
-      'pants': ClothingSubcategory.PANTS,
-      'jeans': ClothingSubcategory.JEANS,
-      'shorts': ClothingSubcategory.SHORTS,
-      'swim shorts': ClothingSubcategory.SHORTS,
-      'athletic shorts': ClothingSubcategory.SHORTS,
-      'skirts': ClothingSubcategory.SKIRTS,
-      'leggings': ClothingSubcategory.LEGGINGS,
-      'sneakers': ClothingSubcategory.SNEAKERS,
-      'dress shoes': ClothingSubcategory.DRESS_SHOES,
-      'dress_shoes': ClothingSubcategory.DRESS_SHOES,
-      'boots': ClothingSubcategory.BOOTS,
-      'sandals': ClothingSubcategory.SANDALS,
-      'heels': ClothingSubcategory.HEELS,
-      'flats': ClothingSubcategory.FLATS
-    };
-
-    // Normalize category
-    const category = categoryMap[analysis.category?.toLowerCase()] || ClothingCategory.TOPS;
-    
-    // Normalize subcategory with fallback mapping
-    const subcategory = subcategoryMap[analysis.subcategory?.toLowerCase()] || analysis.subcategory;
-
-    // Normalize seasons
-    const seasons = Array.isArray(analysis.season) 
-      ? analysis.season.map((s: string) => seasonMap[s?.toLowerCase()]).filter(Boolean)
-      : [Season.ALL_SEASONS];
-
-    // Normalize occasions  
-    const occasions = Array.isArray(analysis.occasion)
-      ? analysis.occasion.map((o: string) => occasionMap[o?.toLowerCase()]).filter(Boolean)
-      : [Occasion.CASUAL];
-
-    // Ensure color is valid hex
-    const color_primary = this.validateHexColor(analysis.color_primary) || '#000000';
-    const validatedSecondary = this.validateHexColor(analysis.color_secondary);
-    const color_secondary = validatedSecondary || undefined;
-
-    return {
-      category,
-      subcategory,
-      color_primary,
-      color_secondary,
-      material: analysis.material,
-      formality: analysis.formality || 'casual',
-      season: seasons.length > 0 ? seasons : [Season.ALL_SEASONS],
-      occasion: occasions.length > 0 ? occasions : [Occasion.CASUAL],
-      description: analysis.description || 'Clothing item',
-      confidence: Math.min(Math.max(analysis.confidence || 0.5, 0), 1)
-    };
+  get available(): boolean {
+    return !!process.env.OPENAI_API_KEY;
   }
 
-  private validateHexColor(color: string): string | null {
-    if (!color) return null;
-    
-    // Remove # if present
-    const hex = color.replace('#', '');
-    
-    // Check if valid hex color (3 or 6 characters)
-    if (/^([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(hex)) {
-      return '#' + hex.toUpperCase();
-    }
-    
-    // Try to convert color names to hex (basic mapping)
-    const colorNames: Record<string, string> = {
-      'black': '#000000',
-      'white': '#FFFFFF',
-      'red': '#FF0000',
-      'blue': '#0000FF',
-      'green': '#00FF00',
-      'yellow': '#FFFF00',
-      'purple': '#800080',
-      'pink': '#FFC0CB',
-      'brown': '#A52A2A',
-      'gray': '#808080',
-      'grey': '#808080',
-      'navy': '#000080',
-      'beige': '#F5F5DC'
-    };
-    
-    return colorNames[color.toLowerCase()] || null;
+  private openai(): OpenAI {
+    if (!this.client) this.client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY || '', maxRetries: 0, timeout: 60_000 });
+    return this.client;
   }
 
-  private getFallbackAnalysis(): ClothingAnalysis {
-    return {
-      category: ClothingCategory.TOPS,
-      color_primary: '#000000',
-      formality: 'casual',
-      season: [Season.ALL_SEASONS],
-      occasion: [Occasion.CASUAL],
-      description: 'Clothing item (auto-categorization failed)',
-      confidence: 0.1
-    };
-  }
-
-  async generateOutfitRecommendations(
-    availableItems: any[],
-    weather?: { temperature: number; description: string },
-    occasion?: Occasion,
-    userPreferences?: { favoriteColors?: string[]; avoidColors?: string[] }
-  ): Promise<{ top: any; bottom: any; confidence: number; reasoning: string }[]> {
-    console.log('🎯 [AI OUTFITS] Starting outfit recommendation generation...');
-    console.log(`👔 [AI OUTFITS] Available items: ${availableItems.length}`);
-    console.log(`🌤️ [AI OUTFITS] Weather: ${weather ? `${weather.temperature}°C, ${weather.description}` : 'None'}`);
-    console.log(`🎪 [AI OUTFITS] Occasion: ${occasion || 'None'}`);
-    
-    const tops = availableItems.filter(item => item.category === 'outerwear' || item.category === 'tops');
-    const bottoms = availableItems.filter(item => item.category === 'bottoms');
-    console.log(`👕 [AI OUTFITS] Tops available: ${tops.length}, Bottoms available: ${bottoms.length}`);
-    
-    if (!process.env.OPENAI_API_KEY) {
-      console.log('⚠️ [AI OUTFITS] No OpenAI API key, using basic matching');
-      return this.getBasicOutfitRecommendations(availableItems, weather, occasion);
-    }
-
-    const startTime = Date.now();
-    
+  /** Downscale to ≤1024px JPEG: fewer image tokens, faster responses. Falls back to the original on decode errors. */
+  async prepareImage(buffer: Buffer, mimeType: string): Promise<{ buffer: Buffer; mimeType: string }> {
     try {
-      const itemsDescription = availableItems.map(item => ({
-        id: item.id,
-        category: item.category,
-        color_primary: item.color_primary,
-        color_secondary: item.color_secondary,
-        formality: item.formality || 'casual',
-        season: item.season,
-        occasion: item.occasion,
-        description: item.description || item.name
-      }));
-
-      const prompt = `Given this wardrobe of ${availableItems.length} items, recommend 3 great outfit combinations.
-      
-Available items: ${JSON.stringify(itemsDescription, null, 2)}
-
-Context:
-- Weather: ${weather ? `${weather.temperature}°C, ${weather.description}` : 'Unknown'}
-- Target occasion: ${occasion || 'casual'}
-- User preferences: ${userPreferences ? JSON.stringify(userPreferences) : 'None specified'}
-
-Please return a JSON array of 3 outfit recommendations with this structure:
-[
-  {
-    "top_id": "item_id",
-    "bottom_id": "item_id", 
-    "confidence": 0.95,
-    "reasoning": "Why this combination works well - consider color harmony, style compatibility, weather appropriateness, and occasion suitability"
+      const out = await sharp(buffer)
+        .rotate()
+        .resize(1024, 1024, { fit: 'inside', withoutEnlargement: true })
+        .jpeg({ quality: 85 })
+        .toBuffer();
+      return { buffer: out, mimeType: 'image/jpeg' };
+    } catch {
+      return { buffer, mimeType };
+    }
   }
-]
 
-Focus on:
-1. Color coordination (complementary, analogous, or monochromatic schemes)
-2. Style consistency (don't mix formal with athletic)
-3. Weather appropriateness 
-4. Occasion suitability
-5. Seasonal considerations`;
+  /** Throws VisionError on failure — callers decide whether to retry, fall back, or mark the item failed. */
+  async analyzeClothingImage(imageBuffer: Buffer, mimeType: string): Promise<ClothingAnalysis> {
+    if (!this.available) throw new VisionError('OpenAI API key not configured', false);
 
-      const response = await this.openai.chat.completions.create({
-        model: "gpt-4",
-        messages: [{ role: "user", content: prompt }],
-        max_tokens: 800
+    const img = await this.prepareImage(imageBuffer, mimeType);
+    const dataUrl = `data:${img.mimeType};base64,${img.buffer.toString('base64')}`;
+    const started = Date.now();
+
+    let content: string | null | undefined;
+    try {
+      const response = await this.openai().chat.completions.create({
+        model: this.model,
+        messages: [
+          {
+            role: 'user',
+            content: [
+              { type: 'text', text: PROMPT },
+              { type: 'image_url', image_url: { url: dataUrl, detail: 'auto' } },
+            ],
+          },
+        ],
+        response_format: { type: 'json_schema', json_schema: CLOTHING_SCHEMA as any },
+        max_tokens: 600,
+        temperature: 0,
       });
-
-      const content = response.choices[0]?.message?.content;
-      const duration = Date.now() - startTime;
-      
-      console.log(`⏱️ [AI OUTFITS] OpenAI response received in ${duration}ms`);
-      console.log(`📝 [AI OUTFITS] Raw response length: ${content?.length} characters`);
-      console.log(`🔍 [AI OUTFITS] Full OpenAI Response:`);
-      console.log('='.repeat(50));
-      console.log(content);
-      console.log('='.repeat(50));
-      
-      if (!content) {
-        console.log('❌ [AI OUTFITS] No response content from OpenAI');
-        throw new Error('No response from AI outfit service');
-      }
-
-      const jsonMatch = content.match(/\[[\s\S]*\]/);
-      if (!jsonMatch) {
-        console.log('❌ [AI OUTFITS] No valid JSON array found in response');
-        console.log('🔍 [AI OUTFITS] Searching for any JSON in response...');
-        throw new Error('Invalid JSON response from AI outfit service');
-      }
-
-      const recommendations = JSON.parse(jsonMatch[0]);
-      
-      // Convert IDs back to actual items and validate
-      return recommendations.map((rec: any) => {
-        const top = availableItems.find(item => item.id === rec.top_id);
-        const bottom = availableItems.find(item => item.id === rec.bottom_id);
-        
-        if (top && bottom) {
-          return {
-            top,
-            bottom,
-            confidence: Math.min(Math.max(rec.confidence || 0.5, 0), 1),
-            reasoning: rec.reasoning || 'AI-generated recommendation'
-          };
-        }
-        return null;
-      }).filter(Boolean);
-
-    } catch (error) {
-      console.error('AI outfit recommendation error:', error);
-      return this.getBasicOutfitRecommendations(availableItems, weather, occasion);
+      content = response.choices[0]?.message?.content;
+    } catch (err) {
+      throw toVisionError(err);
     }
+
+    if (!content) throw new VisionError('Empty response from vision model', true);
+    let raw: unknown;
+    try {
+      raw = JSON.parse(content);
+    } catch {
+      const m = content.match(/\{[\s\S]*\}/);
+      if (!m) throw new VisionError('Vision model returned non-JSON output', true);
+      raw = JSON.parse(m[0]);
+    }
+    const analysis = normalizeAnalysis(raw);
+    console.log(`[vision] analyzed in ${Date.now() - started}ms: ${analysis.category}/${analysis.subcategory ?? '-'} f=${analysis.formality_score} w=${analysis.warmth}`);
+    return analysis;
   }
+}
 
-  private getBasicOutfitRecommendations(
-    availableItems: any[],
-    weather?: { temperature: number; description: string },
-    occasion?: Occasion
-  ): { top: any; bottom: any; confidence: number; reasoning: string }[] {
-    console.log('🔄 [AI FALLBACK] Using basic recommendations...');
-    console.log(`🎪 [AI FALLBACK] Target occasion: ${occasion || 'any'}`);
-    console.log(`🌤️ [AI FALLBACK] Weather context: ${weather ? `${weather.temperature}°C, ${weather.description}` : 'none'}`);
-
-    // Filter items by occasion if specified
-    let filteredItems = availableItems;
-    if (occasion) {
-      filteredItems = availableItems.filter(item => 
-        !item.occasion || item.occasion.length === 0 || item.occasion.includes(occasion)
-      );
-      console.log(`👔 [AI FALLBACK] Filtered ${filteredItems.length}/${availableItems.length} items for occasion`);
-    }
-
-    const tops = filteredItems.filter(item => 
-      item.category === ClothingCategory.TOPS || item.category === ClothingCategory.OUTERWEAR
-    );
-    const bottoms = filteredItems.filter(item => 
-      item.category === ClothingCategory.BOTTOMS
-    );
-
-    console.log(`👕 [AI FALLBACK] Context-filtered: ${tops.length} tops, ${bottoms.length} bottoms`);
-
-    if (tops.length === 0 || bottoms.length === 0) {
-      // If no items match occasion, fall back to any items
-      console.log('⚠️ [AI FALLBACK] No items match occasion, using all available items');
-      const allTops = availableItems.filter(item => 
-        item.category === ClothingCategory.TOPS || item.category === ClothingCategory.OUTERWEAR
-      );
-      const allBottoms = availableItems.filter(item => 
-        item.category === ClothingCategory.BOTTOMS
-      );
-      
-      if (allTops.length === 0 || allBottoms.length === 0) {
-        return [];
-      }
-      
-      return this.generateContextAwareRecommendations(allTops, allBottoms, weather, occasion, 0.3);
-    }
-
-    return this.generateContextAwareRecommendations(tops, bottoms, weather, occasion, 0.6);
+/** Classify OpenAI SDK errors: 429 / 5xx / network ⇒ retryable; 4xx auth/validation ⇒ not. */
+export function toVisionError(err: unknown): VisionError {
+  if (err instanceof VisionError) return err;
+  const e = err as { status?: number; message?: string; headers?: Record<string, string> };
+  const status = e?.status;
+  const retryAfterHeader = e?.headers?.['retry-after'];
+  const retryAfterMs = retryAfterHeader ? Number(retryAfterHeader) * 1000 : undefined;
+  if (status === 429) {
+    const quota = /quota|billing/i.test(e.message || '');
+    return new VisionError(e.message || 'OpenAI rate limited', !quota, 429, retryAfterMs);
   }
+  if (status && status >= 500) return new VisionError(e.message || 'OpenAI server error', true, status);
+  if (status && status >= 400) return new VisionError(e.message || 'OpenAI request rejected', false, status);
+  return new VisionError(e?.message || 'Vision request failed', true);
+}
 
-  private generateContextAwareRecommendations(
-    tops: any[], 
-    bottoms: any[], 
-    weather?: { temperature: number; description: string },
-    occasion?: Occasion,
-    confidence: number = 0.6
-  ): { top: any; bottom: any; confidence: number; reasoning: string }[] {
-    const recommendations = [];
-    
-    // Try to match colors and styles contextually
-    for (let i = 0; i < Math.min(3, tops.length); i++) {
-      const top = tops[i];
-      let bestBottom = bottoms[i % bottoms.length];
-      
-      // Try to find a better matching bottom based on color harmony
-      const betterBottoms = bottoms.filter(bottom => {
-        const topColor = top.color_primary?.toLowerCase() || '';
-        const bottomColor = bottom.color_primary?.toLowerCase() || '';
-        
-        // Basic color harmony rules
-        const neutralColors = ['black', 'white', 'gray', 'grey', 'beige', 'navy'];
-        const topIsNeutral = neutralColors.some(color => topColor.includes(color));
-        const bottomIsNeutral = neutralColors.some(color => bottomColor.includes(color));
-        
-        // Prefer neutral combinations or different colors (avoid same colors)
-        return topIsNeutral || bottomIsNeutral || topColor !== bottomColor;
-      });
-      
-      if (betterBottoms.length > 0) {
-        bestBottom = betterBottoms[0];
-      }
-      
-      // Generate context-aware reasoning
-      let reasoning = 'Basic matching';
-      const reasoningParts = [];
-      
-      if (occasion) {
-        reasoningParts.push(`suitable for ${occasion}`);
-      }
-      
-      if (weather) {
-        if (weather.temperature < 15) {
-          reasoningParts.push('warm layers for cool weather');
-        } else if (weather.temperature > 25) {
-          reasoningParts.push('breathable fabrics for warm weather');
-        } else {
-          reasoningParts.push('appropriate for current temperature');
-        }
-      }
-      
-      const topColor = top.color_primary || 'color';
-      const bottomColor = bestBottom.color_primary || 'color';
-      reasoningParts.push(`${topColor} top with ${bottomColor} bottom for color harmony`);
-      
-      if (reasoningParts.length > 0) {
-        reasoning = reasoningParts.join(', ') + ' (AI unavailable)';
-      } else {
-        reasoning = 'Basic color and style matching (AI unavailable)';
-      }
-      
-      recommendations.push({
-        top,
-        bottom: bestBottom,
-        confidence,
-        reasoning
-      });
-    }
+// ── Fallback mapping layer (kept from v1): tolerate free-text values from non-strict responses ──────────
 
-    console.log(`✅ [AI FALLBACK] Generated ${recommendations.length} context-aware recommendations`);
-    return recommendations;
+const SUBCATEGORY_ALIASES: Record<string, ClothingSubcategory> = {
+  't-shirt': ClothingSubcategory.TEE_SHIRTS, 'tee shirt': ClothingSubcategory.TEE_SHIRTS, tee: ClothingSubcategory.TEE_SHIRTS,
+  'button-up shirt': ClothingSubcategory.BUTTON_UPS, 'button up shirt': ClothingSubcategory.BUTTON_UPS, 'dress shirt': ClothingSubcategory.BUTTON_UPS,
+  'polo shirt': ClothingSubcategory.POLO_SHIRTS, 'tank top': ClothingSubcategory.TANK_TOPS, hoodie: ClothingSubcategory.HOODIES,
+  sweater: ClothingSubcategory.SWEATERS, cardigan: ClothingSubcategory.CARDIGANS, blazer: ClothingSubcategory.BLAZERS,
+  coat: ClothingSubcategory.COATS, jacket: ClothingSubcategory.JACKETS, 'dress pants': ClothingSubcategory.DRESS_PANTS,
+  trousers: ClothingSubcategory.PANTS, 'swim shorts': ClothingSubcategory.SHORTS, 'athletic shorts': ClothingSubcategory.SHORTS,
+  'dress shoes': ClothingSubcategory.DRESS_SHOES,
+};
+const OCCASION_ALIASES: Record<string, Occasion> = { work: Occasion.BUSINESS, sports: Occasion.ATHLETIC, gym: Occasion.ATHLETIC };
+const FORMALITY_DEFAULT_SCORE: Record<string, number> = { athletic: 1, casual: 3, business: 7, formal: 9 };
+const COLOR_NAMES: Record<string, string> = {
+  black: '#111111', white: '#FFFFFF', red: '#C0392B', blue: '#2E5EAA', navy: '#1F2A44', green: '#2E8B57', yellow: '#F1C40F',
+  purple: '#6A0DAD', pink: '#F4A7B9', brown: '#6F4E37', gray: '#808080', grey: '#808080', beige: '#E8DCC4', khaki: '#C3B091',
+};
+
+export function normalizeHex(c: unknown): string | null {
+  if (typeof c !== 'string') return null;
+  const t = c.trim();
+  if (HEX.test(t)) {
+    const h = t.replace('#', '');
+    return '#' + (h.length === 3 ? h.split('').map(x => x + x).join('') : h).toUpperCase();
   }
+  return COLOR_NAMES[t.toLowerCase()] ?? null;
+}
+
+const clampInt = (x: unknown, lo: number, hi: number, dflt: number) => {
+  const n = Math.round(Number(x));
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : dflt;
+};
+
+export function normalizeAnalysis(a: any): ClothingAnalysis {
+  const lower = (v: unknown) => (typeof v === 'string' ? v.toLowerCase().trim() : '');
+  const categories = Object.values(ClothingCategory) as string[];
+  const subs = Object.values(ClothingSubcategory) as string[];
+
+  const category = (categories.includes(lower(a?.category)) ? lower(a.category) : ClothingCategory.TOPS) as ClothingCategory;
+  const subRaw = lower(a?.subcategory);
+  const subcategory = (subs.includes(subRaw) ? subRaw : SUBCATEGORY_ALIASES[subRaw]) as ClothingSubcategory | undefined;
+
+  const color_primary = normalizeHex(a?.color_primary) ?? '#808080';
+  const color_secondary = normalizeHex(a?.color_secondary) ?? undefined;
+  const palette = Array.isArray(a?.color_palette) ? a.color_palette.map(normalizeHex).filter(Boolean) : [];
+  const color_palette = Array.from(new Set([color_primary, ...palette, ...(color_secondary ? [color_secondary] : [])])).slice(0, 4) as string[];
+
+  const formality = (FORMALITY_LABELS as readonly string[]).includes(lower(a?.formality)) ? (lower(a.formality) as ClothingAnalysis['formality']) : 'casual';
+  const formality_score = clampInt(a?.formality_score, 1, 10, FORMALITY_DEFAULT_SCORE[formality] ?? 5);
+
+  const seasonsAll = Object.values(Season) as string[];
+  const season = (Array.isArray(a?.season) ? a.season.map(lower).filter((s: string) => seasonsAll.includes(s)) : []) as Season[];
+  const occAll = Object.values(Occasion) as string[];
+  const occasion = (Array.isArray(a?.occasion)
+    ? a.occasion.map((o: unknown) => OCCASION_ALIASES[lower(o)] ?? lower(o)).filter((o: string) => occAll.includes(o))
+    : []) as Occasion[];
+
+  const pattern = (PATTERNS as readonly string[]).includes(lower(a?.pattern)) ? (lower(a.pattern) as ClothingAnalysis['pattern']) : 'solid';
+  const roleDefault: ClothingAnalysis['layering_role'] =
+    subcategory && ['coats', 'jackets', 'blazers'].includes(subcategory) ? 'outer'
+      : subcategory && ['sweaters', 'cardigans', 'hoodies'].includes(subcategory) ? 'mid' : 'base';
+  const layering_role = (LAYERING_ROLES as readonly string[]).includes(lower(a?.layering_role))
+    ? (lower(a.layering_role) as ClothingAnalysis['layering_role'])
+    : roleDefault;
+  const material_properties = Array.isArray(a?.material_properties)
+    ? a.material_properties.map(lower).filter((p: string) => (MATERIAL_PROPERTIES as readonly string[]).includes(p))
+    : [];
+
+  return {
+    category,
+    subcategory,
+    color_primary,
+    color_secondary,
+    color_palette,
+    material: typeof a?.material === 'string' && a.material.trim() ? a.material.trim().toLowerCase() : undefined,
+    formality,
+    formality_score,
+    season: season.length ? Array.from(new Set(season)) : [Season.ALL_SEASONS],
+    occasion: occasion.length ? Array.from(new Set(occasion)) : [Occasion.CASUAL],
+    warmth: clampInt(a?.warmth, 1, 5, 2),
+    pattern,
+    layering_role,
+    material_properties,
+    description: typeof a?.description === 'string' ? a.description : 'Clothing item',
+    confidence: Math.min(1, Math.max(0, Number(a?.confidence) || 0.5)),
+  };
+}
+
+/**
+ * Map an analysis to DB columns. `userCategory` (if the user picked one) wins over the model's guess.
+ * Note the model's numeric formality_score is stored (v1 collapsed it to 1/3/7/9).
+ */
+export function analysisToItemUpdate(a: ClothingAnalysis, userCategory?: string): Partial<WardrobeItem> {
+  return {
+    category: (userCategory && (Object.values(ClothingCategory) as string[]).includes(userCategory) ? userCategory : a.category) as ClothingCategory,
+    subcategory: a.subcategory,
+    color_primary: a.color_primary,
+    color_secondary: a.color_secondary,
+    material: a.material,
+    season: a.season,
+    occasion: a.occasion,
+    ai_analyzed: true,
+    ai_confidence: a.confidence,
+    ai_style_tags: Array.from(new Set([a.formality, a.pattern, ...a.season, ...a.occasion, ...(a.material ? [a.material] : [])])),
+    ai_formality_score: a.formality_score,
+    ai_color_palette: a.color_palette,
+    ai_material_properties: a.material_properties,
+    ai_description: a.description,
+    ai_analyzed_at: new Date(),
+    warmth: a.warmth,
+    pattern: a.pattern,
+    layering_role: a.layering_role,
+  };
 }
 
 export const aiVisionService = new AIVisionService();
-export { ClothingAnalysis };

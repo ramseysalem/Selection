@@ -74,13 +74,17 @@ import weatherRoutes from './routes/weather';
 import aiTestRoutes from './routes/ai-test';
 import batchRoutes from './routes/batch';
 import aiCorrectionRoutes from './routes/ai-correction';
+import { recommendationsRouter, metricsRouter } from './routes/recommendations';
 
 // Apply specific rate limits to different routes
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/wardrobe', uploadLimiter, wardrobeRoutes); // Has photo uploads
 app.use('/api/outfits', apiLimiter, outfitRoutes);
 app.use('/api/weather', weatherLimiter, weatherRoutes);
-app.use('/api/ai-test', aiLimiter, aiTestRoutes); // AI processing
+// Dev-only AI diagnostics (spends OpenAI credits; never exposed in production)
+if (process.env.NODE_ENV !== 'production') app.use('/api/ai-test', aiLimiter, aiTestRoutes);
+app.use('/api/recommendations', apiLimiter, recommendationsRouter); // feedback on shown outfits
+app.use('/api/metrics', apiLimiter, metricsRouter); // online recommendation metrics
 app.use('/api/batch', aiLimiter, batchRoutes); // Batch AI processing
 app.use('/api/ai-correction', aiLimiter, aiCorrectionRoutes); // AI processing
 app.use('/api/usage', apiLimiter, require('./routes/usage').default); // Usage tracking

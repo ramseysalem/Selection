@@ -131,6 +131,16 @@ export class S3Service {
   }
 
   /**
+   * Download an object's bytes (used by the AI worker / backfill to re-read uploaded images).
+   */
+  async downloadImage(key: string): Promise<{ buffer: Buffer; contentType: string }> {
+    const res = await this.s3Client.send(new GetObjectCommand({ Bucket: this.bucketName, Key: key }));
+    if (!res.Body) throw new Error(`S3 object has no body: ${key}`);
+    const bytes = await res.Body.transformToByteArray();
+    return { buffer: Buffer.from(bytes), contentType: res.ContentType || 'image/jpeg' };
+  }
+
+  /**
    * Delete image from S3
    * @param key S3 object key
    */

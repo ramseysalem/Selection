@@ -155,7 +155,8 @@ export function recommend(items: WardrobeItem[], req: RecommendRequest = {}): En
       key: s.key,
       items: toSlotItems(s.outfit, byId),
       item_ids: s.key.split('|').filter(id => id !== '-'),
-      score: round(s.total),
+      // Display score is capped at 1; ranking used the raw total (personalization can push it above 1).
+      score: round(Math.min(1, s.total)),
       base_score: round(s.base),
       personalization: round(s.personalization),
       sub_scores: subScoreValues(s),

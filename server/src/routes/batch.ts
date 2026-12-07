@@ -3,51 +3,31 @@ import { verifyToken, AuthRequest } from '../middleware/auth';
 import { wardrobeBatchProcessor } from '../services/wardrobeBatchProcessor';
 
 const router = express.Router();
+router.use(verifyToken);
 
-// Start batch processing of unanalyzed wardrobe items
-router.post('/process-wardrobe', verifyToken, async (req: AuthRequest, res) => {
-  console.log('🔄 [BATCH API] Processing wardrobe batch request...');
-  
+// Enqueue analysis for all unanalyzed / failed items (async; poll /status or item statuses)
+router.post('/process-wardrobe', async (req: AuthRequest, res) => {
   try {
-    if (wardrobeBatchProcessor.isCurrentlyProcessing()) {
-      return res.status(409).json({ 
-        error: 'Batch processing already in progress',
-        stats: wardrobeBatchProcessor.getStats()
-      });
-    }
-
-    const { batchSize = 5 } = req.body;
-    
-    console.log(`📊 [BATCH API] Starting batch processing for user ${req.user!.id}, batch size: ${batchSize}`);
-
-    // Start batch processing (this runs in background)
-    const stats = await wardrobeBatchProcessor.processUnanalyzedItems(req.user!.id, batchSize);
-
-    res.json({
-      success: true,
-      message: 'Batch processing completed',
-      stats: stats
-    });
-
+    const result = await wardrobeBatchProcessor.enqueueUnanalyzedItems(req.user!.id);
+    res.status(202).json({ success: true, message: `${result.enqueued} item(s) queued for analysis`, ...result });
   } catch (error) {
-    console.error('❌ [BATCH API] Batch processing failed:', error);
-    res.status(500).json({ 
-      error: error instanceof Error ? error.message : 'Batch processing failed',
-      stats: wardrobeBatchProcessor.getStats()
-    });
+    if (error instanceof Error && error.name === 'AnalysisBudgetError') {
+      return res.status(429).json({ error: error.message });
+    }
+    console.error('[batch] enqueue failed:', error);
+    res.status(500).json({ error: 'Failed to queue batch analysis' });
   }
 });
 
-// Get batch processing status
-router.get('/status', verifyToken, async (req: AuthRequest, res) => {
-  const stats = wardrobeBatchProcessor.getStats();
-  const isProcessing = wardrobeBatchProcessor.isCurrentlyProcessing();
-  
-  res.json({
-    isProcessing,
-    stats,
-    message: isProcessing ? 'Batch processing in progress' : 'No active batch processing'
-  });
+// Analysis status counts for the user's wardrobe
+router.get('/status', async (req: AuthRequest, res) => {
+  try {
+    const stats = await wardrobeBatchProcessor.getStatus(req.user!.id);
+    res.json({ isProcessing: stats.pending + stats.processing > 0, stats });
+  } catch (error) {
+    console.error('[batch] status failed:', error);
+    res.status(500).json({ error: 'Failed to load batch status' });
+  }
 });
 
 export default router;

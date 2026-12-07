@@ -3,9 +3,9 @@ import multer from 'multer';
 import { z } from 'zod';
 import { verifyToken, AuthRequest } from '../middleware/auth';
 import { wardrobeStore, ClothingCategory, ClothingSubcategory, Season, Occasion } from '../models/WardrobeItemPG';
-import { aiVisionService } from '../services/aiVisionService';
-import { hybridOutfitMatcher } from '../services/hybridOutfitMatcher';
 import { imageStorageService } from '../services/imageStorageService';
+import { enqueueAnalysis } from '../services/analysisQueue';
+import { getRecommendations, recommendationRequestSchema } from '../services/recommendationService';
 
 const router = express.Router();
 
@@ -146,197 +146,83 @@ router.get('/stats', async (req: AuthRequest, res) => {
   }
 });
 
-// Add new wardrobe item with photo upload and AI analysis
+// Add new wardrobe item. Stores the image, creates the row with analysis_status = 'pending' and returns 202;
+// AI feature extraction runs asynchronously (queue worker, or in-process when Redis is unavailable).
 router.post('/items', upload.single('image'), async (req: AuthRequest, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ error: 'Image file is required' });
     }
 
-    console.log('📤 [UPLOAD] Processing item upload:', {
-      filename: req.file.originalname,
-      size: req.file.size,
-      mimetype: req.file.mimetype
+    let tags: string[] = [];
+    try {
+      tags = req.body.tags ? JSON.parse(req.body.tags) : [];
+    } catch {
+      return res.status(400).json({ error: 'tags must be a JSON array' });
+    }
+    const userCategory = Object.values(ClothingCategory).includes(req.body.category) ? (req.body.category as ClothingCategory) : undefined;
+
+    const validated = createWardrobeItemSchema.parse({
+      name: req.body.name || req.file.originalname.replace(/\.[^/.]+$/, '') || 'New item',
+      category: userCategory,
+      brand: req.body.brand || undefined,
+      size: req.body.size || undefined,
+      tags,
     });
 
-    // Parse user input with enhanced metadata
-    const userInput = {
-      name: req.body.name || req.file.originalname.replace(/\.[^/.]+$/, ""),
-      category: req.body.category || 'tops',
-      brand: req.body.brand,
-      size: req.body.size,
-      cost: req.body.cost ? parseFloat(req.body.cost) : undefined,
-      purchaseDate: req.body.purchaseDate,
-      tags: req.body.tags ? JSON.parse(req.body.tags) : []
-    };
-    
-    try {
-      // Use AI to analyze the image
-      console.log('🤖 Analyzing image with AI...');
-      const aiAnalysis = await aiVisionService.analyzeClothingImage(req.file.buffer, req.file.mimetype);
-      
-      // Combine AI analysis with user input (user input takes precedence if provided)
-      const itemData = {
-        name: userInput.name,
-        category: userInput.category,
-        color_primary: aiAnalysis?.color_primary || '#000000',
-        color_secondary: aiAnalysis?.color_secondary,
-        material: aiAnalysis?.material,
-        season: aiAnalysis?.season || [Season.ALL_SEASONS],
-        occasion: aiAnalysis?.occasion || [Occasion.CASUAL],
-        tags: [
-          ...userInput.tags,
-          ...(aiAnalysis ? [`ai-analyzed`, `confidence-${Math.round(aiAnalysis.confidence * 100)}%`] : []),
-          ...(aiAnalysis ? [aiAnalysis.formality] : [])
-        ],
-        is_favorite: false,
-        brand: userInput.brand,
-        size: userInput.size,
-        cost: userInput.cost,
-        purchase_date: userInput.purchaseDate ? new Date(userInput.purchaseDate) : null,
-        notes: aiAnalysis ? 
-          `AI Analysis: ${aiAnalysis.description} (Formality: ${aiAnalysis.formality}, Confidence: ${Math.round(aiAnalysis.confidence * 100)}%)` 
-          : 'Added via bulk upload'
-      };
+    const imageResult = await imageStorageService.uploadImage(req.file.buffer, req.file.originalname, req.file.mimetype, req.user!.id);
 
-      console.log('✅ AI Analysis complete:', {
-        confidence: aiAnalysis.confidence,
-        category: aiAnalysis.category,
-        colors: { primary: aiAnalysis.color_primary, secondary: aiAnalysis.color_secondary }
-      });
+    // Placeholder attributes until analysis completes (items in pending/processing are excluded from recommendations).
+    const newItem = await wardrobeStore.create({
+      ...validated,
+      category: userCategory ?? ClothingCategory.TOPS,
+      color_primary: '#808080',
+      season: [Season.ALL_SEASONS],
+      occasion: [Occasion.CASUAL],
+      user_id: req.user!.id,
+      image_url: imageResult.url,
+      image_s3_key: imageResult.s3Key,
+      thumbnail_url: imageResult.thumbnailUrl,
+      image_optimized_size: imageResult.size,
+      storage_type: imageResult.storageType,
+      ai_analyzed: false,
+      analysis_status: 'pending',
+    });
 
-      // Ensure required fields are present after AI analysis
-      if (!itemData.category) {
-        itemData.category = ClothingCategory.TOPS; // Default fallback
-        console.warn('⚠️ AI did not provide category, using default: TOPS');
-      }
-      if (!itemData.color_primary) {
-        itemData.color_primary = '#000000'; // Default fallback
-        console.warn('⚠️ AI did not provide color_primary, using default: #000000');
-      }
+    const mode = await enqueueAnalysis(
+      { itemId: newItem.id, userId: req.user!.id, userCategory, mode: 'full' },
+      { buffer: req.file.buffer, mimeType: req.file.mimetype },
+    );
 
-      // Validate the combined data
-      const validatedData = createWardrobeItemSchema.parse(itemData);
-
-      // Upload image using the storage service
-      console.log('📁 [STORAGE] Uploading image...');
-      const imageResult = await imageStorageService.uploadImage(
-        req.file.buffer,
-        req.file.originalname,
-        req.file.mimetype,
-        req.user!.id
-      );
-
-      console.log(`✅ [STORAGE] Image uploaded via ${imageResult.storageType}`);
-
-      const newItem = await wardrobeStore.create({
-        ...validatedData,
-        category: validatedData.category!, // TypeScript assertion - we ensured this exists above
-        color_primary: validatedData.color_primary!, // TypeScript assertion - we ensured this exists above
-        user_id: req.user!.id,
-        // S3 storage only (no database storage)
-        image_url: imageResult.url,
-        image_s3_key: imageResult.s3Key,
-        thumbnail_url: imageResult.thumbnailUrl,
-        image_optimized_size: imageResult.size,
-        storage_type: 's3',
-        // Initialize AI fields (will be populated by batch processing)
-        ai_analyzed: false,
-        ai_confidence: undefined,
-        ai_style_tags: [],
-        ai_formality_score: undefined,
-        ai_color_palette: [],
-        ai_material_properties: [],
-        ai_description: undefined,
-        ai_analyzed_at: undefined
-      });
-
-      // Return item without image data for response
-      const { image_data, ...itemResponse } = newItem;
-      
-      res.status(201).json({ 
-        message: 'Wardrobe item created successfully with AI analysis', 
-        item: itemResponse,
-        ai_analysis: {
-          confidence: aiAnalysis.confidence,
-          auto_detected: {
-            category: aiAnalysis.category,
-            color_primary: aiAnalysis.color_primary,
-            color_secondary: aiAnalysis.color_secondary,
-            formality: aiAnalysis.formality
-          }
-        }
-      });
-
-    } catch (aiError) {
-      console.warn('⚠️ AI analysis failed, falling back to manual input:', aiError);
-
-      // Create fallback data structure when AI fails
-      const fallbackData = {
-        ...userInput,
-        color_primary: '#000000', // Default fallback color
-        season: [Season.ALL_SEASONS],
-        occasion: [Occasion.CASUAL]
-      };
-
-      // Ensure required fields are present for bulk uploads when AI fails
-      if (!fallbackData.category) {
-        fallbackData.category = ClothingCategory.TOPS; // Default fallback
-        console.warn('⚠️ No category provided in manual input, using default: TOPS');
-      }
-
-      // Fallback to manual input if AI fails
-      const validatedData = createWardrobeItemSchema.parse(fallbackData);
-
-      // Still upload image to S3 even if AI fails
-      console.log('📁 [STORAGE] Uploading image to S3 (AI failed)...');
-      const imageResult = await imageStorageService.uploadImage(
-        req.file.buffer,
-        req.file.originalname,
-        req.file.mimetype,
-        req.user!.id
-      );
-
-      const newItem = await wardrobeStore.create({
-        ...validatedData,
-        category: validatedData.category!, // TypeScript assertion - we ensured this exists above
-        color_primary: validatedData.color_primary!, // TypeScript assertion - we ensured this exists above
-        user_id: req.user!.id,
-        // S3 storage only
-        image_url: imageResult.url,
-        image_s3_key: imageResult.s3Key,
-        thumbnail_url: imageResult.thumbnailUrl,
-        image_optimized_size: imageResult.size,
-        storage_type: 's3',
-        // Initialize AI fields (will be populated by batch processing)
-        ai_analyzed: false,
-        ai_confidence: undefined,
-        ai_style_tags: [],
-        ai_formality_score: undefined,
-        ai_color_palette: [],
-        ai_material_properties: [],
-        ai_description: undefined,
-        ai_analyzed_at: undefined
-      });
-
-      // Return item without image data for response
-      const { image_data, ...itemResponse } = newItem;
-
-      res.status(201).json({
-        message: 'Wardrobe item created successfully (manual input)',
-        item: itemResponse,
-        ai_analysis: {
-          error: 'AI analysis unavailable',
-          used_manual_input: true
-        }
-      });
-    }
+    const { image_data, ...itemResponse } = newItem;
+    res.status(202).json({
+      message: mode === 'unavailable' ? 'Item saved; AI analysis is unavailable — please add details manually' : 'Item saved; analysis in progress',
+      item: { ...itemResponse, analysis_status: mode === 'unavailable' ? 'failed' : 'pending' },
+      analysis: { status: mode === 'unavailable' ? 'failed' : 'pending', mode },
+    });
   } catch (error) {
     if (error instanceof z.ZodError) {
       return res.status(400).json({ error: 'Invalid input', details: error.errors });
     }
-
+    if (error instanceof Error && error.name === 'AnalysisBudgetError') {
+      return res.status(429).json({ error: error.message });
+    }
     console.error('Create wardrobe item error:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// Analysis status for polling ("Analyzing…" badges)
+router.get('/items/status', async (req: AuthRequest, res) => {
+  try {
+    const ids = String(req.query.ids || '').split(',').filter(Boolean).slice(0, 100);
+    if (ids.length === 0 || !ids.every(id => /^[0-9a-f-]{36}$/i.test(id))) {
+      return res.status(400).json({ error: 'ids must be a comma-separated list of item ids' });
+    }
+    const items = await wardrobeStore.findStatusByIds(req.user!.id, ids);
+    res.json({ items });
+  } catch (error) {
+    console.error('Item status error:', error);
     res.status(500).json({ error: 'Internal server error' });
   }
 });
@@ -472,156 +358,19 @@ router.delete('/:id', async (req: AuthRequest, res) => {
   }
 });
 
-// AI-powered outfit recommendations
+// Outfit recommendations — Recommendation Engine v2 (deterministic math + seeded randomness; no LLM).
 router.post('/recommendations', async (req: AuthRequest, res) => {
   try {
-    const { weather, occasion, userPreferences, location } = req.body;
-    
-    console.log('🎯 [RECOMMENDATIONS] Request received:', { weather, occasion, location });
-    
-    // Get all user's wardrobe items
-    const items = await wardrobeStore.findByUserId(req.user!.id);
-    
-    if (items.length === 0) {
-      return res.json({ 
-        recommendations: [],
-        message: 'No wardrobe items available for recommendations'
-      });
-    }
-
-    // If location is provided but no weather, try to fetch current weather
-    let weatherData = weather;
-    if (!weatherData && location) {
-      try {
-        const { weatherService } = await import('../services/weatherService');
-        if (location.lat && location.lon) {
-          console.log('🌤️ [RECOMMENDATIONS] Fetching weather by coordinates');
-          const currentWeather = await weatherService.getWeatherByCoordinates(location.lat, location.lon);
-          weatherData = {
-            temperature: currentWeather.temperature,
-            description: currentWeather.description,
-            humidity: currentWeather.humidity,
-            windSpeed: currentWeather.windSpeed
-          };
-          console.log(`🌤️ [RECOMMENDATIONS] Current weather: ${weatherData.temperature}°C, ${weatherData.description}`);
-        } else if (location.city) {
-          console.log(`🌤️ [RECOMMENDATIONS] Fetching weather for city: ${location.city}`);
-          const currentWeather = await weatherService.getWeatherByCity(location.city);
-          weatherData = {
-            temperature: currentWeather.temperature,
-            description: currentWeather.description,
-            humidity: currentWeather.humidity,
-            windSpeed: currentWeather.windSpeed
-          };
-          console.log(`🌤️ [RECOMMENDATIONS] Current weather: ${weatherData.temperature}°C, ${weatherData.description}`);
-        }
-      } catch (weatherError) {
-        console.warn('⚠️ [RECOMMENDATIONS] Failed to fetch weather, proceeding without:', weatherError instanceof Error ? weatherError.message : String(weatherError));
-      }
-    }
-
-    console.log('⚡ Generating hybrid outfit recommendations...');
-    
-    // Check if we have both tops and bottoms for complete outfits
-    const tops = items.filter(item => item.category === 'outerwear' || item.category === 'tops');
-    const bottoms = items.filter(item => item.category === 'bottoms');
-    
-    console.log(`👔 [OUTFIT] Item breakdown: ${tops.length} tops, ${bottoms.length} bottoms`);
-    
-    if (tops.length === 0 || bottoms.length === 0) {
-      return res.json({
-        recommendations: [],
-        message: `Cannot create complete outfits: Need both tops and bottoms. You have ${tops.length} tops and ${bottoms.length} bottoms.`,
-        missing_categories: [
-          ...(tops.length === 0 ? ['tops'] : []),
-          ...(bottoms.length === 0 ? ['bottoms'] : [])
-        ]
-      });
-    }
-    
-    // Use hybrid approach: rule-based matching with AI attributes
-    const recommendations = hybridOutfitMatcher.generateRecommendations(items, {
-      occasion,
-      weather: weatherData,
-      formality_preference: userPreferences?.formality_preference,
-      color_preferences: userPreferences?.favoriteColors,
-      avoid_colors: userPreferences?.avoidColors
-    });
-
-    console.log('✅ Generated', recommendations.length, 'hybrid recommendations');
-
-    // Add weather context to response
-    const weatherContext = weatherData ? {
-      temperature: weatherData.temperature,
-      description: weatherData.description,
-      suggestion: getWeatherSuggestion(weatherData.temperature, weatherData.description)
-    } : null;
-
-    res.json({ 
-      recommendations: recommendations.map(rec => ({
-        top: { ...rec.top, image_data: undefined }, // Remove image data for response
-        bottom: { ...rec.bottom, image_data: undefined },
-        confidence: rec.confidence,
-        reasoning: rec.reasoning
-      })),
-      weather_context: weatherContext,
-      total_items: items.length,
-      ai_powered: process.env.OPENAI_API_KEY ? true : false
-    });
-    
+    const body = recommendationRequestSchema.parse(req.body ?? {});
+    const result = await getRecommendations(req.user!.id, body);
+    res.json(result);
   } catch (error) {
-    console.error('AI outfit recommendations error:', error);
+    if (error instanceof z.ZodError) {
+      return res.status(400).json({ error: 'Invalid input', details: error.errors });
+    }
+    console.error('Recommendations error:', error);
     res.status(500).json({ error: 'Failed to generate recommendations' });
   }
 });
-
-// Helper function for estimating formality score
-function estimateFormalityScore(formality: string): number {
-  const formalityMap: Record<string, number> = {
-    'athletic': 1,
-    'casual': 3,
-    'business': 7,
-    'formal': 9
-  };
-  
-  return formalityMap[formality] || 5; // Default to middle
-}
-
-// Helper function for weather-based clothing suggestions
-function getWeatherSuggestion(temperature: number, description: string): string {
-  const desc = description.toLowerCase();
-  
-  // Check for precipitation first
-  if (desc.includes('rain') || desc.includes('drizzle')) {
-    return getBaseTemperatureSuggestion(temperature) + " - don't forget waterproof layers!";
-  }
-  if (desc.includes('snow')) {
-    return "Snowy weather - waterproof boots and warm, layered clothing essential";
-  }
-  
-  // Temperature-based suggestions (Fahrenheit)
-  if (temperature >= 86) {  // 30°C = 86°F
-    return "Very hot weather - consider lightweight, breathable fabrics and light colors";
-  } else if (temperature >= 77) {  // 25°C = 77°F
-    return "Warm weather - perfect for t-shirts, shorts, and light materials";
-  } else if (temperature >= 68) {  // 20°C = 68°F
-    return "Pleasant weather - ideal for most clothing options";
-  } else if (temperature >= 59) {  // 15°C = 59°F
-    return "Mild weather - consider light layers or long sleeves";
-  } else if (temperature >= 50) {  // 10°C = 50°F
-    return "Cool weather - recommend layers and warmer materials";
-  } else if (temperature >= 32) {  // 0°C = 32°F
-    return "Cold weather - dress warmly with multiple layers";
-  } else {
-    return "Very cold weather - heavy coats and warm accessories recommended";
-  }
-}
-
-function getBaseTemperatureSuggestion(temperature: number): string {
-  if (temperature >= 77) return "Warm weather - light and breathable clothing";   // 25°C = 77°F
-  if (temperature >= 59) return "Mild weather - comfortable layering options";    // 15°C = 59°F
-  if (temperature >= 41) return "Cool weather - warm layers recommended";         // 5°C = 41°F
-  return "Cold weather - dress warmly with multiple layers";
-}
 
 export default router;

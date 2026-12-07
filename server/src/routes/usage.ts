@@ -1,49 +1,46 @@
 import express from 'express';
 import { z } from 'zod';
 import { verifyToken, AuthRequest } from '../middleware/auth';
+import { markItemsWorn, NotFoundError, recordFeedback } from '../services/recommendationService';
 
 const router = express.Router();
 
-// Apply authentication to all routes
 router.use(verifyToken);
 
-// Validation schema
 const wearConfirmationSchema = z.object({
-  itemIds: z.array(z.string().uuid()).min(1),
-  occasion: z.string().optional()
+  itemIds: z.array(z.string().uuid()).min(1).max(10),
+  occasion: z.string().max(40).optional(),
+  /** When the worn outfit came from a recommendation, also record `worn` feedback on it. */
+  recommendationId: z.string().uuid().optional(),
 });
 
-// Simple wear confirmation endpoint
 router.post('/wear-confirmation', async (req: AuthRequest, res) => {
   try {
-    const validatedData = wearConfirmationSchema.parse(req.body);
-    
-    // Simply update last worn date for each item
-    const { Pool } = await import('pg');
-    const pool = new Pool({
-      connectionString: process.env.DATABASE_URL,
-    });
-    
-    const updatePromises = validatedData.itemIds.map(async (itemId) => {
-      await pool.query(
-        'UPDATE clothing_items SET last_worn_date = CURRENT_TIMESTAMP, wear_count = COALESCE(wear_count, 0) + 1 WHERE id = $1 AND user_id = $2',
-        [itemId, req.user!.id]
-      );
-    });
-    
-    await Promise.all(updatePromises);
-    
+    const data = wearConfirmationSchema.parse(req.body);
+    // Uses the shared pool (previously this created a new Pool on every request).
+    await markItemsWorn(req.user!.id, data.itemIds);
+
+    let feedbackRecorded = false;
+    if (data.recommendationId) {
+      try {
+        await recordFeedback(req.user!.id, data.recommendationId, 'worn', { skipWearUpdate: true });
+        feedbackRecorded = true;
+      } catch (err) {
+        if (!(err instanceof NotFoundError)) throw err;
+      }
+    }
+
     res.json({
       success: true,
-      message: `Items marked as worn - won't be suggested for 3 days`,
-      itemsUpdated: validatedData.itemIds.length
+      message: 'Items marked as worn — they will rest in rotation for a few days',
+      itemsUpdated: data.itemIds.length,
+      feedbackRecorded,
     });
-    
   } catch (error) {
-    console.error('Wear confirmation error:', error);
     if (error instanceof z.ZodError) {
       return res.status(400).json({ error: 'Invalid input data', details: error.errors });
     }
+    console.error('Wear confirmation error:', error);
     res.status(500).json({ error: 'Failed to confirm wear' });
   }
 });

@@ -9,7 +9,10 @@
     "build": "tsc",
     "test": "jest",
     "eval:recs": "ts-node -P tsconfig.eval.json --transpile-only eval/run.ts",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.eval.json"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.eval.json",
+    "migrate": "node dist/db/migrate.js",
+    "migrate:dev": "ts-node --transpile-only src/db/migrate.ts",
+    "backfill:features": "ts-node -P tsconfig.eval.json --transpile-only scripts/backfill-features.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.400.0",

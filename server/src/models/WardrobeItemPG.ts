@@ -130,9 +130,9 @@ class WardrobeStore {
         brand, size, material, season, occasion, image_data, image_mime_type,
         image_filename, image_url, image_s3_key, thumbnail_url, image_optimized_size,
         storage_type, tags, is_favorite, purchase_date, purchase_price,
-        care_instructions, notes
+        care_instructions, notes, analysis_status
       ) VALUES (
-        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25
+        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26
       ) RETURNING *
     `;
 
@@ -161,7 +161,8 @@ class WardrobeStore {
       item.purchase_date || null,
       item.purchase_price || null,
       item.care_instructions || null,
-      item.notes || null
+      item.notes || null,
+      item.analysis_status || 'done'
     ];
 
     const result = await pool.query(query, values);
@@ -178,6 +179,15 @@ class WardrobeStore {
     const query = 'SELECT * FROM clothing_items WHERE user_id = $1 AND category = $2 ORDER BY created_at DESC';
     const result = await pool.query(query, [userId, category]);
     return result.rows.map(row => this.mapRowToItem(row));
+  }
+
+  async findStatusByIds(userId: string, ids: string[]): Promise<Array<{ id: string; analysis_status: string; analysis_error: string | null }>> {
+    const result = await pool.query(
+      `SELECT id, COALESCE(analysis_status, 'done') AS analysis_status, analysis_error
+         FROM clothing_items WHERE user_id = $1 AND id = ANY($2::uuid[])`,
+      [userId, ids],
+    );
+    return result.rows;
   }
 
   async findById(id: string): Promise<WardrobeItem | null> {
