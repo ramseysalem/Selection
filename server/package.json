@@ -7,7 +7,9 @@
     "start": "node dist/index.js",
     "dev": "ts-node-dev --respawn src/index.ts",
     "build": "tsc",
-    "test": "jest"
+    "test": "jest",
+    "eval:recs": "ts-node -P tsconfig.eval.json --transpile-only eval/run.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.eval.json"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.400.0",

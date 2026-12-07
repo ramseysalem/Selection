@@ -38,6 +38,16 @@ export interface WardrobeItem {
   ai_material_properties?: string[];  // breathable, warm, waterproof, etc.
   ai_description?: string;
   ai_analyzed_at?: Date;
+  // v2 vision features (nullable; see migrations/002_v2_features.sql)
+  warmth?: number | null;          // 1-5
+  pattern?: string | null;         // solid | striped | plaid | graphic | floral | other
+  layering_role?: string | null;   // base | mid | outer
+  // Async ingestion status: pending | processing | done | failed
+  analysis_status?: string | null;
+  analysis_error?: string | null;
+  // Usage tracking
+  wear_count?: number;
+  last_worn_date?: Date | null;
   created_at: Date;
   updated_at: Date;
 }
@@ -269,13 +279,20 @@ class WardrobeStore {
       care_instructions: row.care_instructions,
       notes: row.notes,
       ai_analyzed: row.ai_analyzed || false,
-      ai_confidence: row.ai_confidence,
+      ai_confidence: row.ai_confidence != null ? parseFloat(row.ai_confidence) : undefined,
       ai_style_tags: row.ai_style_tags || [],
       ai_formality_score: row.ai_formality_score,
       ai_color_palette: row.ai_color_palette || [],
       ai_material_properties: row.ai_material_properties || [],
       ai_description: row.ai_description,
       ai_analyzed_at: row.ai_analyzed_at,
+      warmth: row.warmth ?? null,
+      pattern: row.pattern ?? null,
+      layering_role: row.layering_role ?? null,
+      analysis_status: row.analysis_status ?? null,
+      analysis_error: row.analysis_error ?? null,
+      wear_count: row.wear_count ?? 0,
+      last_worn_date: row.last_worn_date ?? null,
       created_at: row.created_at,
       updated_at: row.updated_at
     };
