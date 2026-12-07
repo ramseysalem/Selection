@@ -1,0 +1,702 @@
+{
+  "id": "w1",
+  "description": "Minimalist neutral capsule wardrobe (whites, blacks, greys, navy, camel) with a few deliberately poor items.",
+  "items": [
+    {
+      "id": "w1-01",
+      "name": "White oxford shirt",
+      "category": "tops",
+      "subcategory": "button_ups",
+      "color_primary": "#FFFFFF",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 6,
+      "ai_color_palette": [
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 41,
+      "last_worn_days_ago": 44
+    },
+    {
+      "id": "w1-02",
+      "name": "White crew-neck tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#FFFFFF",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 48,
+      "last_worn_days_ago": 6
+    },
+    {
+      "id": "w1-03",
+      "name": "Black fitted tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 9,
+      "last_worn_days_ago": 1
+    },
+    {
+      "id": "w1-04",
+      "name": "Navy Breton striped tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#1F2A44",
+      "color_secondary": "#FFFFFF",
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 20,
+      "last_worn_days_ago": 56
+    },
+    {
+      "id": "w1-05",
+      "name": "Cream linen shirt",
+      "category": "tops",
+      "subcategory": "button_ups",
+      "color_primary": "#F5F0E1",
+      "color_secondary": null,
+      "material": "linen",
+      "season": [
+        "spring",
+        "summer"
+      ],
+      "occasion": [
+        "casual",
+        "date",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 5,
+      "ai_color_palette": [
+        "#F5F0E1"
+      ],
+      "ai_material_properties": [
+        "breathable",
+        "lightweight"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 7,
+      "last_worn_days_ago": 41
+    },
+    {
+      "id": "w1-06",
+      "name": "Black gym tank",
+      "category": "tops",
+      "subcategory": "tank_tops",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "athletic"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 1,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "lightweight",
+        "breathable"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 18,
+      "last_worn_days_ago": 27
+    },
+    {
+      "id": "w1-07",
+      "name": "Dark indigo jeans",
+      "category": "bottoms",
+      "subcategory": "jeans",
+      "color_primary": "#28385E",
+      "color_secondary": null,
+      "material": "denim",
+      "season": [
+        "all_seasons"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#28385E"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 44,
+      "last_worn_days_ago": 12
+    },
+    {
+      "id": "w1-08",
+      "name": "Charcoal wool trousers",
+      "category": "bottoms",
+      "subcategory": "dress_pants",
+      "color_primary": "#36454F",
+      "color_secondary": null,
+      "material": "wool",
+      "season": [
+        "all_seasons"
+      ],
+      "occasion": [
+        "business",
+        "formal",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 8,
+      "ai_color_palette": [
+        "#36454F"
+      ],
+      "ai_material_properties": [
+        "warm",
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 8,
+      "last_worn_days_ago": 9
+    },
+    {
+      "id": "w1-09",
+      "name": "Khaki chinos",
+      "category": "bottoms",
+      "subcategory": "pants",
+      "color_primary": "#C3B091",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "date",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 5,
+      "ai_color_palette": [
+        "#C3B091"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 19,
+      "last_worn_days_ago": 49
+    },
+    {
+      "id": "w1-10",
+      "name": "Khaki chino shorts",
+      "category": "bottoms",
+      "subcategory": "shorts",
+      "color_primary": "#C3B091",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 17,
+      "last_worn_days_ago": 4
+    },
+    {
+      "id": "w1-11",
+      "name": "Neon green running shorts",
+      "category": "bottoms",
+      "subcategory": "shorts",
+      "color_primary": "#39FF14",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "athletic"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 1,
+      "ai_color_palette": [
+        "#39FF14"
+      ],
+      "ai_material_properties": [
+        "lightweight",
+        "breathable"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 2,
+      "last_worn_days_ago": 18
+    },
+    {
+      "id": "w1-12",
+      "name": "Navy wool overcoat",
+      "category": "outerwear",
+      "subcategory": "coats",
+      "color_primary": "#1F2A44",
+      "color_secondary": null,
+      "material": "wool",
+      "season": [
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "business",
+        "formal",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 8,
+      "ai_color_palette": [
+        "#1F2A44"
+      ],
+      "ai_material_properties": [
+        "warm",
+        "durable"
+      ],
+      "warmth": 4,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 19,
+      "last_worn_days_ago": 32
+    },
+    {
+      "id": "w1-13",
+      "name": "Camel wool coat",
+      "category": "outerwear",
+      "subcategory": "coats",
+      "color_primary": "#C19A6B",
+      "color_secondary": null,
+      "material": "wool",
+      "season": [
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "business",
+        "date"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 8,
+      "last_worn_days_ago": 47
+    },
+    {
+      "id": "w1-14",
+      "name": "Olive field jacket",
+      "category": "outerwear",
+      "subcategory": "jackets",
+      "color_primary": "#556B2F",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#556B2F"
+      ],
+      "ai_material_properties": [
+        "durable",
+        "water_resistant"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 13,
+      "last_worn_days_ago": 56
+    },
+    {
+      "id": "w1-15",
+      "name": "Charcoal wool blazer",
+      "category": "outerwear",
+      "subcategory": "blazers",
+      "color_primary": "#36454F",
+      "color_secondary": null,
+      "material": "wool",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "business",
+        "formal",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 8,
+      "ai_color_palette": [
+        "#36454F"
+      ],
+      "ai_material_properties": [
+        "warm",
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 2,
+      "last_worn_days_ago": 15
+    },
+    {
+      "id": "w1-16",
+      "name": "Black waterproof shell jacket",
+      "category": "outerwear",
+      "subcategory": "jackets",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "gore-tex",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "waterproof",
+        "windproof"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 15,
+      "last_worn_days_ago": 30
+    },
+    {
+      "id": "w1-17",
+      "name": "Grey merino crewneck sweater",
+      "category": "outerwear",
+      "subcategory": "sweaters",
+      "color_primary": "#8A8D8F",
+      "color_secondary": null,
+      "material": "wool",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#8A8D8F"
+      ],
+      "ai_material_properties": [
+        "warm",
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "mid",
+      "wear_count": 4,
+      "last_worn_days_ago": 44
+    },
+    {
+      "id": "w1-18",
+      "name": "Cream cotton cardigan",
+      "category": "outerwear",
+      "subcategory": "cardigans",
+      "color_primary": "#F5F0E1",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "date",
+        "party"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 1,
+      "last_worn_days_ago": 9
+    },
+    {
+      "id": "w1-19",
+      "name": "White leather sneakers",
+      "category": "footwear",
+      "subcategory": "sneakers",
+      "color_primary": "#FFFFFF",
+      "color_secondary": null,
+      "material": "leather",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 47,
+      "last_worn_days_ago": 0
+    },
+    {
+      "id": "w1-20",
+      "name": "Black leather dress shoes",
+      "category": "footwear",
+      "subcategory": "dress_shoes",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "leather",
+      "season": [
+        "all_seasons"
+      ],
+      "occasion": [
+        "business",
+        "formal",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 8,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 10,
+      "last_worn_days_ago": 4
+    },
+    {
+      "id": "w1-21",
+      "name": "Brown leather chelsea boots",
+      "category": "footwear",
+      "subcategory": "boots",
+      "color_primary": "#5C4033",
+      "color_secondary": null,
+      "material": "leather",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 6,
+      "ai_color_palette": [
+        "#5C4033"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 21,
+      "last_worn_days_ago": 44
+    },
+    {
+      "id": "w1-22",
+      "name": "Black leather belt",
+      "category": "accessories",
+      "subcategory": "belts",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "leather",
+      "season": [
+        "all_seasons"
+      ],
+      "occasion": [
+        "casual",
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 6,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 12,
+      "last_worn_days_ago": 33
+    },
+    {
+      "id": "w1-23",
+      "name": "Silver minimalist watch",
+      "category": "accessories",
+      "subcategory": "watches",
+      "color_primary": "#C0C0C0",
+      "color_secondary": null,
+      "material": "metal",
+      "season": [
+        "all_seasons"
+      ],
+      "occasion": [
+        "casual",
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 6,
+      "ai_color_palette": [
+        "#C0C0C0"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 23,
+      "last_worn_days_ago": 18
+    }
+  ]
+}

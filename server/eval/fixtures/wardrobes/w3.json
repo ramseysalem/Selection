@@ -1,0 +1,1216 @@
+{
+  "id": "w3",
+  "description": "Streetwear and athleisure wardrobe: graphic tees, hoodies, joggers, technical outerwear, sneakers, with bold and neon pieces.",
+  "items": [
+    {
+      "id": "w3-01",
+      "name": "Black oversized graphic tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#111111",
+      "color_secondary": "#FFFFFF",
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#111111",
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "graphic",
+      "layering_role": "base",
+      "wear_count": 50,
+      "last_worn_days_ago": 27
+    },
+    {
+      "id": "w3-02",
+      "name": "White skate-logo graphic tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#FFFFFF",
+      "color_secondary": "#C62828",
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#FFFFFF",
+        "#C62828"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "graphic",
+      "layering_role": "base",
+      "wear_count": 8,
+      "last_worn_days_ago": 16
+    },
+    {
+      "id": "w3-03",
+      "name": "Plain white oversized tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#FFFFFF",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 19,
+      "last_worn_days_ago": 56
+    },
+    {
+      "id": "w3-04",
+      "name": "Grey heather tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#8A8D8F",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 2,
+      "last_worn_days_ago": 39
+    },
+    {
+      "id": "w3-05",
+      "name": "Red graphic band tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#E10600",
+      "color_secondary": "#111111",
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#E10600",
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "graphic",
+      "layering_role": "base",
+      "wear_count": 13,
+      "last_worn_days_ago": 2
+    },
+    {
+      "id": "w3-06",
+      "name": "Black performance tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "athletic"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 2,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "lightweight",
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 4,
+      "last_worn_days_ago": 13
+    },
+    {
+      "id": "w3-07",
+      "name": "Navy performance tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#1F2A44",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "athletic"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 2,
+      "ai_color_palette": [
+        "#1F2A44"
+      ],
+      "ai_material_properties": [
+        "lightweight",
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 15,
+      "last_worn_days_ago": 12
+    },
+    {
+      "id": "w3-08",
+      "name": "Neon yellow gym tank",
+      "category": "tops",
+      "subcategory": "tank_tops",
+      "color_primary": "#DFFF00",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "athletic"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 22,
+      "last_worn_days_ago": 36
+    },
+    {
+      "id": "w3-09",
+      "name": "Black gym tank",
+      "category": "tops",
+      "subcategory": "tank_tops",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "athletic"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 1,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "lightweight",
+        "breathable"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 9,
+      "last_worn_days_ago": 22
+    },
+    {
+      "id": "w3-10",
+      "name": "Grey crewneck sweatshirt",
+      "category": "tops",
+      "subcategory": "sweatshirts",
+      "color_primary": "#8A8D8F",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#8A8D8F"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 23,
+      "last_worn_days_ago": 50
+    },
+    {
+      "id": "w3-11",
+      "name": "Cream crewneck sweatshirt",
+      "category": "tops",
+      "subcategory": "sweatshirts",
+      "color_primary": "#F5F0E1",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#F5F0E1"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 42,
+      "last_worn_days_ago": 9
+    },
+    {
+      "id": "w3-12",
+      "name": "Black polo shirt",
+      "category": "tops",
+      "subcategory": "polo_shirts",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "date",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 5,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 21,
+      "last_worn_days_ago": 21
+    },
+    {
+      "id": "w3-13",
+      "name": "Black joggers",
+      "category": "bottoms",
+      "subcategory": "pants",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "athletic",
+        "loungewear",
+        "casual"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 2,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "stretchy"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 45,
+      "last_worn_days_ago": 36
+    },
+    {
+      "id": "w3-14",
+      "name": "Grey joggers",
+      "category": "bottoms",
+      "subcategory": "pants",
+      "color_primary": "#8A8D8F",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "athletic",
+        "loungewear",
+        "casual"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 3,
+      "last_worn_days_ago": 53
+    },
+    {
+      "id": "w3-15",
+      "name": "Light wash baggy jeans",
+      "category": "bottoms",
+      "subcategory": "jeans",
+      "color_primary": "#7A9CC6",
+      "color_secondary": null,
+      "material": "denim",
+      "season": [
+        "all_seasons"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#7A9CC6"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 16,
+      "last_worn_days_ago": 12
+    },
+    {
+      "id": "w3-16",
+      "name": "Black straight jeans",
+      "category": "bottoms",
+      "subcategory": "jeans",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "denim",
+      "season": [
+        "all_seasons"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 1,
+      "last_worn_days_ago": 24
+    },
+    {
+      "id": "w3-17",
+      "name": "Olive cargo pants",
+      "category": "bottoms",
+      "subcategory": "pants",
+      "color_primary": "#556B2F",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#556B2F"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 14,
+      "last_worn_days_ago": 38
+    },
+    {
+      "id": "w3-18",
+      "name": "Black athletic shorts",
+      "category": "bottoms",
+      "subcategory": "shorts",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "athletic"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 1,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "lightweight",
+        "breathable"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 15,
+      "last_worn_days_ago": 5
+    },
+    {
+      "id": "w3-19",
+      "name": "Red mesh basketball shorts",
+      "category": "bottoms",
+      "subcategory": "shorts",
+      "color_primary": "#E10600",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "athletic"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 1,
+      "ai_color_palette": [
+        "#E10600"
+      ],
+      "ai_material_properties": [
+        "lightweight",
+        "breathable"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 4,
+      "last_worn_days_ago": 4
+    },
+    {
+      "id": "w3-20",
+      "name": "Olive cargo shorts",
+      "category": "bottoms",
+      "subcategory": "shorts",
+      "color_primary": "#556B2F",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#556B2F"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 12,
+      "last_worn_days_ago": 20
+    },
+    {
+      "id": "w3-21",
+      "name": "Black compression leggings",
+      "category": "bottoms",
+      "subcategory": "leggings",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "spandex",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "athletic"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 2,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "stretchy"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 23,
+      "last_worn_days_ago": 6
+    },
+    {
+      "id": "w3-22",
+      "name": "Black pullover hoodie",
+      "category": "outerwear",
+      "subcategory": "hoodies",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "warm"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "mid",
+      "wear_count": 55,
+      "last_worn_days_ago": 46
+    },
+    {
+      "id": "w3-23",
+      "name": "Grey zip hoodie",
+      "category": "outerwear",
+      "subcategory": "hoodies",
+      "color_primary": "#8A8D8F",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#8A8D8F"
+      ],
+      "ai_material_properties": [
+        "warm"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "mid",
+      "wear_count": 21,
+      "last_worn_days_ago": 32
+    },
+    {
+      "id": "w3-24",
+      "name": "Navy chunky knit sweater",
+      "category": "outerwear",
+      "subcategory": "sweaters",
+      "color_primary": "#1F2A44",
+      "color_secondary": null,
+      "material": "knit",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#1F2A44"
+      ],
+      "ai_material_properties": [
+        "warm"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "mid",
+      "wear_count": 16,
+      "last_worn_days_ago": 23
+    },
+    {
+      "id": "w3-25",
+      "name": "Cream cardigan",
+      "category": "outerwear",
+      "subcategory": "cardigans",
+      "color_primary": "#F5F0E1",
+      "color_secondary": null,
+      "material": "knit",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 3,
+      "last_worn_days_ago": 8
+    },
+    {
+      "id": "w3-26",
+      "name": "Black puffer coat",
+      "category": "outerwear",
+      "subcategory": "coats",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "down",
+      "season": [
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "warm",
+        "insulated",
+        "water_resistant"
+      ],
+      "warmth": 5,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 14,
+      "last_worn_days_ago": 49
+    },
+    {
+      "id": "w3-27",
+      "name": "Olive bomber jacket",
+      "category": "outerwear",
+      "subcategory": "jackets",
+      "color_primary": "#556B2F",
+      "color_secondary": null,
+      "material": "nylon",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#556B2F"
+      ],
+      "ai_material_properties": [
+        "lightweight",
+        "windproof"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 1,
+      "last_worn_days_ago": 35
+    },
+    {
+      "id": "w3-28",
+      "name": "Navy and white track jacket",
+      "category": "outerwear",
+      "subcategory": "jackets",
+      "color_primary": "#1F2A44",
+      "color_secondary": "#FFFFFF",
+      "material": "polyester",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "athletic",
+        "casual"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 2,
+      "ai_color_palette": [
+        "#1F2A44",
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "lightweight"
+      ],
+      "warmth": 2,
+      "pattern": "striped",
+      "layering_role": "outer",
+      "wear_count": 20,
+      "last_worn_days_ago": 25
+    },
+    {
+      "id": "w3-29",
+      "name": "Neon yellow windbreaker",
+      "category": "outerwear",
+      "subcategory": "jackets",
+      "color_primary": "#DFFF00",
+      "color_secondary": null,
+      "material": "nylon",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "athletic"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 2,
+      "ai_color_palette": [
+        "#DFFF00"
+      ],
+      "ai_material_properties": [
+        "lightweight",
+        "windproof",
+        "water_resistant"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 7,
+      "last_worn_days_ago": 11
+    },
+    {
+      "id": "w3-30",
+      "name": "Light wash denim jacket",
+      "category": "outerwear",
+      "subcategory": "jackets",
+      "color_primary": "#7A9CC6",
+      "color_secondary": null,
+      "material": "denim",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#7A9CC6"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 5,
+      "last_worn_days_ago": 20
+    },
+    {
+      "id": "w3-31",
+      "name": "Black waterproof rain shell",
+      "category": "outerwear",
+      "subcategory": "jackets",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "gore-tex",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "waterproof",
+        "windproof"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 18,
+      "last_worn_days_ago": 35
+    },
+    {
+      "id": "w3-32",
+      "name": "White leather sneakers",
+      "category": "footwear",
+      "subcategory": "sneakers",
+      "color_primary": "#FFFFFF",
+      "color_secondary": null,
+      "material": "leather",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 47,
+      "last_worn_days_ago": 0
+    },
+    {
+      "id": "w3-33",
+      "name": "Black running sneakers",
+      "category": "footwear",
+      "subcategory": "sneakers",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "nylon",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "athletic",
+        "loungewear"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 20,
+      "last_worn_days_ago": 9
+    },
+    {
+      "id": "w3-34",
+      "name": "Neon orange running sneakers",
+      "category": "footwear",
+      "subcategory": "sneakers",
+      "color_primary": "#FF5F1F",
+      "color_secondary": null,
+      "material": "nylon",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "athletic",
+        "loungewear"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 9,
+      "last_worn_days_ago": 23
+    },
+    {
+      "id": "w3-35",
+      "name": "Red canvas high-top sneakers",
+      "category": "footwear",
+      "subcategory": "sneakers",
+      "color_primary": "#E10600",
+      "color_secondary": null,
+      "material": "canvas",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#E10600"
+      ],
+      "ai_material_properties": [
+        "durable",
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 22,
+      "last_worn_days_ago": 37
+    },
+    {
+      "id": "w3-36",
+      "name": "Black pool slides",
+      "category": "footwear",
+      "subcategory": "sandals",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "casual",
+        "loungewear"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 1,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "lightweight",
+        "water_resistant"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 11,
+      "last_worn_days_ago": 52
+    },
+    {
+      "id": "w3-37",
+      "name": "Black combat boots",
+      "category": "footwear",
+      "subcategory": "boots",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "leather",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 0,
+      "last_worn_days_ago": null
+    },
+    {
+      "id": "w3-38",
+      "name": "Tan waterproof work boots",
+      "category": "footwear",
+      "subcategory": "boots",
+      "color_primary": "#D2B48C",
+      "color_secondary": null,
+      "material": "leather",
+      "season": [
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#D2B48C"
+      ],
+      "ai_material_properties": [
+        "waterproof",
+        "durable",
+        "insulated"
+      ],
+      "warmth": 4,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 13,
+      "last_worn_days_ago": 26
+    },
+    {
+      "id": "w3-39",
+      "name": "Black beanie",
+      "category": "accessories",
+      "subcategory": "hats",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "knit",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "warm"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 2,
+      "last_worn_days_ago": 40
+    },
+    {
+      "id": "w3-40",
+      "name": "Black crossbody bag",
+      "category": "accessories",
+      "subcategory": "bags",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "nylon",
+      "season": [
+        "all_seasons"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "lightweight",
+        "water_resistant"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 10,
+      "last_worn_days_ago": 49
+    }
+  ]
+}

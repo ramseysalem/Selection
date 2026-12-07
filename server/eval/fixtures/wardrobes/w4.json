@@ -1,0 +1,1574 @@
+{
+  "id": "w4",
+  "description": "Colorful, eclectic wardrobe with florals, plaids, stripes and bold colors that clash if paired badly.",
+  "items": [
+    {
+      "id": "w4-01",
+      "name": "Pink and green floral blouse",
+      "category": "tops",
+      "subcategory": "blouses",
+      "color_primary": "#F2A0B5",
+      "color_secondary": "#0B8A5A",
+      "material": "silk",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 6,
+      "ai_color_palette": [
+        "#F2A0B5",
+        "#0B8A5A"
+      ],
+      "ai_material_properties": [
+        "lightweight"
+      ],
+      "warmth": 2,
+      "pattern": "floral",
+      "layering_role": "base",
+      "wear_count": 6,
+      "last_worn_days_ago": 21
+    },
+    {
+      "id": "w4-02",
+      "name": "Red plaid flannel shirt",
+      "category": "tops",
+      "subcategory": "button_ups",
+      "color_primary": "#C62828",
+      "color_secondary": "#111111",
+      "material": "cotton",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#C62828",
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 3,
+      "pattern": "plaid",
+      "layering_role": "base",
+      "wear_count": 19,
+      "last_worn_days_ago": 35
+    },
+    {
+      "id": "w4-03",
+      "name": "Yellow and white striped tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#F4D03F",
+      "color_secondary": "#FFFFFF",
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#F4D03F",
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "striped",
+      "layering_role": "base",
+      "wear_count": 8,
+      "last_worn_days_ago": 50
+    },
+    {
+      "id": "w4-04",
+      "name": "Mustard cotton tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#E1AD01",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 13,
+      "last_worn_days_ago": 4
+    },
+    {
+      "id": "w4-05",
+      "name": "Teal knit polo",
+      "category": "tops",
+      "subcategory": "polo_shirts",
+      "color_primary": "#1F8A8A",
+      "color_secondary": null,
+      "material": "knit",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "date",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 5,
+      "ai_color_palette": [
+        "#1F8A8A"
+      ],
+      "ai_material_properties": [
+        "warm"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 2,
+      "last_worn_days_ago": 18
+    },
+    {
+      "id": "w4-06",
+      "name": "Purple satin blouse",
+      "category": "tops",
+      "subcategory": "blouses",
+      "color_primary": "#6A3FA0",
+      "color_secondary": null,
+      "material": "silk",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 6,
+      "ai_color_palette": [
+        "#6A3FA0"
+      ],
+      "ai_material_properties": [
+        "lightweight"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 15,
+      "last_worn_days_ago": 32
+    },
+    {
+      "id": "w4-07",
+      "name": "Cobalt blue button-up shirt",
+      "category": "tops",
+      "subcategory": "button_ups",
+      "color_primary": "#0047AB",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "business",
+        "date"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 4,
+      "last_worn_days_ago": 47
+    },
+    {
+      "id": "w4-08",
+      "name": "Mint green tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#98D8B8",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#98D8B8"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 9,
+      "last_worn_days_ago": 56
+    },
+    {
+      "id": "w4-09",
+      "name": "Orange graphic sun tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#F26B21",
+      "color_secondary": "#FFFFFF",
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#F26B21",
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "graphic",
+      "layering_role": "base",
+      "wear_count": 22,
+      "last_worn_days_ago": 15
+    },
+    {
+      "id": "w4-10",
+      "name": "White cotton tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#FFFFFF",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 49,
+      "last_worn_days_ago": 6
+    },
+    {
+      "id": "w4-11",
+      "name": "Lavender blouse",
+      "category": "tops",
+      "subcategory": "blouses",
+      "color_primary": "#B7A6D9",
+      "color_secondary": null,
+      "material": "silk",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 6,
+      "ai_color_palette": [
+        "#B7A6D9"
+      ],
+      "ai_material_properties": [
+        "lightweight"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 11,
+      "last_worn_days_ago": 47
+    },
+    {
+      "id": "w4-12",
+      "name": "Emerald silk blouse",
+      "category": "tops",
+      "subcategory": "blouses",
+      "color_primary": "#0B8A5A",
+      "color_secondary": null,
+      "material": "silk",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 7,
+      "ai_color_palette": [
+        "#0B8A5A"
+      ],
+      "ai_material_properties": [
+        "lightweight"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 22,
+      "last_worn_days_ago": 32
+    },
+    {
+      "id": "w4-13",
+      "name": "Hot pink tank top",
+      "category": "tops",
+      "subcategory": "tank_tops",
+      "color_primary": "#FF1493",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "casual",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 2,
+      "ai_color_palette": [
+        "#FF1493"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 9,
+      "last_worn_days_ago": 1
+    },
+    {
+      "id": "w4-14",
+      "name": "Black and white striped long-sleeve tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#111111",
+      "color_secondary": "#FFFFFF",
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#111111",
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "striped",
+      "layering_role": "base",
+      "wear_count": 20,
+      "last_worn_days_ago": 3
+    },
+    {
+      "id": "w4-15",
+      "name": "Leopard print blouse",
+      "category": "tops",
+      "subcategory": "blouses",
+      "color_primary": "#D2B48C",
+      "color_secondary": "#5C4033",
+      "material": "silk",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "business",
+        "date"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 7,
+      "last_worn_days_ago": 44
+    },
+    {
+      "id": "w4-16",
+      "name": "Neon green graphic tee",
+      "category": "tops",
+      "subcategory": "tee_shirts",
+      "color_primary": "#39FF14",
+      "color_secondary": "#111111",
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#39FF14",
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "graphic",
+      "layering_role": "base",
+      "wear_count": 18,
+      "last_worn_days_ago": 30
+    },
+    {
+      "id": "w4-17",
+      "name": "Pink and green floral midi skirt",
+      "category": "bottoms",
+      "subcategory": "skirts",
+      "color_primary": "#F2A0B5",
+      "color_secondary": "#2E5A3C",
+      "material": "polyester",
+      "season": [
+        "spring",
+        "summer"
+      ],
+      "occasion": [
+        "casual",
+        "date",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 5,
+      "ai_color_palette": [
+        "#F2A0B5",
+        "#2E5A3C"
+      ],
+      "ai_material_properties": [
+        "lightweight"
+      ],
+      "warmth": 2,
+      "pattern": "floral",
+      "layering_role": "base",
+      "wear_count": 5,
+      "last_worn_days_ago": 15
+    },
+    {
+      "id": "w4-18",
+      "name": "Red and black plaid mini skirt",
+      "category": "bottoms",
+      "subcategory": "skirts",
+      "color_primary": "#C62828",
+      "color_secondary": "#111111",
+      "material": "wool",
+      "season": [
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#C62828",
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "warm",
+        "durable"
+      ],
+      "warmth": 2,
+      "pattern": "plaid",
+      "layering_role": "base",
+      "wear_count": 16,
+      "last_worn_days_ago": 56
+    },
+    {
+      "id": "w4-19",
+      "name": "Burgundy pleated midi skirt",
+      "category": "bottoms",
+      "subcategory": "skirts",
+      "color_primary": "#800020",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 6,
+      "ai_color_palette": [
+        "#800020"
+      ],
+      "ai_material_properties": [
+        "lightweight"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 3,
+      "last_worn_days_ago": 41
+    },
+    {
+      "id": "w4-20",
+      "name": "Scarlet skinny jeans",
+      "category": "bottoms",
+      "subcategory": "jeans",
+      "color_primary": "#E10600",
+      "color_secondary": null,
+      "material": "denim",
+      "season": [
+        "all_seasons"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#E10600"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 19,
+      "last_worn_days_ago": 33
+    },
+    {
+      "id": "w4-21",
+      "name": "Mustard straight pants",
+      "category": "bottoms",
+      "subcategory": "pants",
+      "color_primary": "#E1AD01",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "date",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 5,
+      "ai_color_palette": [
+        "#E1AD01"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 8,
+      "last_worn_days_ago": 47
+    },
+    {
+      "id": "w4-22",
+      "name": "Teal wide-leg pants",
+      "category": "bottoms",
+      "subcategory": "pants",
+      "color_primary": "#1F8A8A",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "business",
+        "date"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 17,
+      "last_worn_days_ago": 4
+    },
+    {
+      "id": "w4-23",
+      "name": "Light wash jeans",
+      "category": "bottoms",
+      "subcategory": "jeans",
+      "color_primary": "#7A9CC6",
+      "color_secondary": null,
+      "material": "denim",
+      "season": [
+        "all_seasons"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#7A9CC6"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 44,
+      "last_worn_days_ago": 18
+    },
+    {
+      "id": "w4-24",
+      "name": "White jeans",
+      "category": "bottoms",
+      "subcategory": "jeans",
+      "color_primary": "#FFFFFF",
+      "color_secondary": null,
+      "material": "denim",
+      "season": [
+        "spring",
+        "summer"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 15,
+      "last_worn_days_ago": 30
+    },
+    {
+      "id": "w4-25",
+      "name": "Black tailored pants",
+      "category": "bottoms",
+      "subcategory": "dress_pants",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "all_seasons"
+      ],
+      "occasion": [
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 7,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "lightweight"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 4,
+      "last_worn_days_ago": 45
+    },
+    {
+      "id": "w4-26",
+      "name": "Navy dress pants",
+      "category": "bottoms",
+      "subcategory": "dress_pants",
+      "color_primary": "#1F2A44",
+      "color_secondary": null,
+      "material": "wool",
+      "season": [
+        "all_seasons"
+      ],
+      "occasion": [
+        "business",
+        "formal",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 8,
+      "ai_color_palette": [
+        "#1F2A44"
+      ],
+      "ai_material_properties": [
+        "warm",
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 13,
+      "last_worn_days_ago": 56
+    },
+    {
+      "id": "w4-27",
+      "name": "Blue and white striped linen pants",
+      "category": "bottoms",
+      "subcategory": "pants",
+      "color_primary": "#A9C6E8",
+      "color_secondary": "#FFFFFF",
+      "material": "linen",
+      "season": [
+        "spring",
+        "summer"
+      ],
+      "occasion": [
+        "casual",
+        "date",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 5,
+      "ai_color_palette": [
+        "#A9C6E8",
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "breathable",
+        "lightweight"
+      ],
+      "warmth": 2,
+      "pattern": "striped",
+      "layering_role": "base",
+      "wear_count": 2,
+      "last_worn_days_ago": 16
+    },
+    {
+      "id": "w4-28",
+      "name": "Khaki chino shorts",
+      "category": "bottoms",
+      "subcategory": "shorts",
+      "color_primary": "#C3B091",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#C3B091"
+      ],
+      "ai_material_properties": [
+        "breathable"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 3,
+      "last_worn_days_ago": 38
+    },
+    {
+      "id": "w4-29",
+      "name": "Orange athletic shorts",
+      "category": "bottoms",
+      "subcategory": "shorts",
+      "color_primary": "#F26B21",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "athletic"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 1,
+      "ai_color_palette": [
+        "#F26B21"
+      ],
+      "ai_material_properties": [
+        "lightweight",
+        "breathable"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 16,
+      "last_worn_days_ago": 53
+    },
+    {
+      "id": "w4-30",
+      "name": "Red wool coat",
+      "category": "outerwear",
+      "subcategory": "coats",
+      "color_primary": "#C62828",
+      "color_secondary": null,
+      "material": "wool",
+      "season": [
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "business",
+        "date"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 2,
+      "last_worn_days_ago": 33
+    },
+    {
+      "id": "w4-31",
+      "name": "Camel wool coat",
+      "category": "outerwear",
+      "subcategory": "coats",
+      "color_primary": "#C19A6B",
+      "color_secondary": null,
+      "material": "wool",
+      "season": [
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 7,
+      "ai_color_palette": [
+        "#C19A6B"
+      ],
+      "ai_material_properties": [
+        "warm",
+        "durable"
+      ],
+      "warmth": 4,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 13,
+      "last_worn_days_ago": 18
+    },
+    {
+      "id": "w4-32",
+      "name": "Yellow rain jacket",
+      "category": "outerwear",
+      "subcategory": "jackets",
+      "color_primary": "#F4D03F",
+      "color_secondary": null,
+      "material": "nylon",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#F4D03F"
+      ],
+      "ai_material_properties": [
+        "waterproof",
+        "lightweight"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 4,
+      "last_worn_days_ago": 6
+    },
+    {
+      "id": "w4-33",
+      "name": "Floral bomber jacket",
+      "category": "outerwear",
+      "subcategory": "jackets",
+      "color_primary": "#2E5A3C",
+      "color_secondary": "#F2A0B5",
+      "material": "polyester",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 15,
+      "last_worn_days_ago": 47
+    },
+    {
+      "id": "w4-34",
+      "name": "Light wash denim jacket",
+      "category": "outerwear",
+      "subcategory": "jackets",
+      "color_primary": "#7A9CC6",
+      "color_secondary": null,
+      "material": "denim",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#7A9CC6"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 6,
+      "last_worn_days_ago": 35
+    },
+    {
+      "id": "w4-35",
+      "name": "Hot pink blazer",
+      "category": "outerwear",
+      "subcategory": "blazers",
+      "color_primary": "#FF1493",
+      "color_secondary": null,
+      "material": "polyester",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 7,
+      "ai_color_palette": [
+        "#FF1493"
+      ],
+      "ai_material_properties": [
+        "lightweight"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 17,
+      "last_worn_days_ago": 21
+    },
+    {
+      "id": "w4-36",
+      "name": "Navy blazer",
+      "category": "outerwear",
+      "subcategory": "blazers",
+      "color_primary": "#1F2A44",
+      "color_secondary": null,
+      "material": "wool",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "business",
+        "formal",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 8,
+      "ai_color_palette": [
+        "#1F2A44"
+      ],
+      "ai_material_properties": [
+        "warm",
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "outer",
+      "wear_count": 8,
+      "last_worn_days_ago": 9
+    },
+    {
+      "id": "w4-37",
+      "name": "Mustard cardigan",
+      "category": "outerwear",
+      "subcategory": "cardigans",
+      "color_primary": "#E1AD01",
+      "color_secondary": null,
+      "material": "knit",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "date",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 5,
+      "ai_color_palette": [
+        "#E1AD01"
+      ],
+      "ai_material_properties": [
+        "warm"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "mid",
+      "wear_count": 19,
+      "last_worn_days_ago": 50
+    },
+    {
+      "id": "w4-38",
+      "name": "Lavender cardigan",
+      "category": "outerwear",
+      "subcategory": "cardigans",
+      "color_primary": "#B7A6D9",
+      "color_secondary": null,
+      "material": "knit",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "date",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 5,
+      "ai_color_palette": [
+        "#B7A6D9"
+      ],
+      "ai_material_properties": [
+        "warm"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "mid",
+      "wear_count": 18,
+      "last_worn_days_ago": 27
+    },
+    {
+      "id": "w4-39",
+      "name": "Cobalt chunky sweater",
+      "category": "outerwear",
+      "subcategory": "sweaters",
+      "color_primary": "#0047AB",
+      "color_secondary": null,
+      "material": "knit",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#0047AB"
+      ],
+      "ai_material_properties": [
+        "warm"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "mid",
+      "wear_count": 5,
+      "last_worn_days_ago": 13
+    },
+    {
+      "id": "w4-40",
+      "name": "Red and cream striped sweater",
+      "category": "outerwear",
+      "subcategory": "sweaters",
+      "color_primary": "#C62828",
+      "color_secondary": "#F5F0E1",
+      "material": "knit",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 4,
+      "ai_color_palette": [
+        "#C62828",
+        "#F5F0E1"
+      ],
+      "ai_material_properties": [
+        "warm"
+      ],
+      "warmth": 3,
+      "pattern": "striped",
+      "layering_role": "mid",
+      "wear_count": 5,
+      "last_worn_days_ago": 33
+    },
+    {
+      "id": "w4-41",
+      "name": "Purple pullover hoodie",
+      "category": "outerwear",
+      "subcategory": "hoodies",
+      "color_primary": "#6A3FA0",
+      "color_secondary": null,
+      "material": "cotton",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#6A3FA0"
+      ],
+      "ai_material_properties": [
+        "warm"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "mid",
+      "wear_count": 18,
+      "last_worn_days_ago": 48
+    },
+    {
+      "id": "w4-42",
+      "name": "Red leather flats",
+      "category": "footwear",
+      "subcategory": "flats",
+      "color_primary": "#E10600",
+      "color_secondary": null,
+      "material": "leather",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 6,
+      "ai_color_palette": [
+        "#E10600"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 7,
+      "last_worn_days_ago": 7
+    },
+    {
+      "id": "w4-43",
+      "name": "White sneakers",
+      "category": "footwear",
+      "subcategory": "sneakers",
+      "color_primary": "#FFFFFF",
+      "color_secondary": null,
+      "material": "leather",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#FFFFFF"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 20,
+      "last_worn_days_ago": 22
+    },
+    {
+      "id": "w4-44",
+      "name": "Yellow canvas sneakers",
+      "category": "footwear",
+      "subcategory": "sneakers",
+      "color_primary": "#F4D03F",
+      "color_secondary": null,
+      "material": "canvas",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#F4D03F"
+      ],
+      "ai_material_properties": [
+        "durable",
+        "breathable"
+      ],
+      "warmth": 2,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 9,
+      "last_worn_days_ago": 36
+    },
+    {
+      "id": "w4-45",
+      "name": "Brown leather ankle boots",
+      "category": "footwear",
+      "subcategory": "boots",
+      "color_primary": "#5C4033",
+      "color_secondary": null,
+      "material": "leather",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "date",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 5,
+      "ai_color_palette": [
+        "#5C4033"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 22,
+      "last_worn_days_ago": 50
+    },
+    {
+      "id": "w4-46",
+      "name": "Black leather boots",
+      "category": "footwear",
+      "subcategory": "boots",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "leather",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "date",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 5,
+      "ai_color_palette": [
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 11,
+      "last_worn_days_ago": 10
+    },
+    {
+      "id": "w4-47",
+      "name": "Black heels",
+      "category": "footwear",
+      "subcategory": "heels",
+      "color_primary": "#111111",
+      "color_secondary": null,
+      "material": "leather",
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "occasion": [
+        "business",
+        "formal",
+        "party"
+      ],
+      "ai_analyzed": false,
+      "ai_formality_score": null,
+      "ai_color_palette": [],
+      "ai_material_properties": [],
+      "warmth": null,
+      "pattern": null,
+      "layering_role": null,
+      "wear_count": 0,
+      "last_worn_days_ago": null
+    },
+    {
+      "id": "w4-48",
+      "name": "Tan leather sandals",
+      "category": "footwear",
+      "subcategory": "sandals",
+      "color_primary": "#D2B48C",
+      "color_secondary": null,
+      "material": "leather",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#D2B48C"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 13,
+      "last_worn_days_ago": 39
+    },
+    {
+      "id": "w4-49",
+      "name": "Red plaid wool scarf",
+      "category": "accessories",
+      "subcategory": "scarves",
+      "color_primary": "#C62828",
+      "color_secondary": "#111111",
+      "material": "wool",
+      "season": [
+        "spring",
+        "fall",
+        "winter"
+      ],
+      "occasion": [
+        "casual",
+        "date",
+        "party"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 5,
+      "ai_color_palette": [
+        "#C62828",
+        "#111111"
+      ],
+      "ai_material_properties": [
+        "warm",
+        "durable"
+      ],
+      "warmth": 3,
+      "pattern": "plaid",
+      "layering_role": "base",
+      "wear_count": 2,
+      "last_worn_days_ago": 53
+    },
+    {
+      "id": "w4-50",
+      "name": "Straw sun hat",
+      "category": "accessories",
+      "subcategory": "hats",
+      "color_primary": "#D2B48C",
+      "color_secondary": null,
+      "material": "linen",
+      "season": [
+        "summer"
+      ],
+      "occasion": [
+        "casual",
+        "travel"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 3,
+      "ai_color_palette": [
+        "#D2B48C"
+      ],
+      "ai_material_properties": [
+        "breathable",
+        "lightweight"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 12,
+      "last_worn_days_ago": 33
+    },
+    {
+      "id": "w4-51",
+      "name": "Gold statement necklace",
+      "category": "accessories",
+      "subcategory": "jewelry",
+      "color_primary": "#C9A227",
+      "color_secondary": null,
+      "material": "metal",
+      "season": [
+        "all_seasons"
+      ],
+      "occasion": [
+        "casual",
+        "business",
+        "date"
+      ],
+      "ai_analyzed": true,
+      "ai_formality_score": 6,
+      "ai_color_palette": [
+        "#C9A227"
+      ],
+      "ai_material_properties": [
+        "durable"
+      ],
+      "warmth": 1,
+      "pattern": "solid",
+      "layering_role": "base",
+      "wear_count": 23,
+      "last_worn_days_ago": 19
+    }
+  ]
+}

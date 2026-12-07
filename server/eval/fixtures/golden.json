@@ -1,0 +1,5860 @@
+{
+  "pools": [
+    {
+      "pool_id": "w1-s01",
+      "wardrobe": "w1",
+      "scenario": "s01",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-10",
+            "footwear": "w1-20"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Cream cotton cardigan / Khaki chino shorts / Black leather dress shoes: formality 5.3 slightly off for casual (2-5); formality spread 5 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-11",
+            "footwear": "w1-21"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R3",
+            "R5",
+            "R6"
+          ],
+          "note": "Cream cotton cardigan / Neon green running shorts / Brown leather chelsea boots: formality 4.0 fits casual; formality spread 5 between pieces; single color accent on neutrals; neon Neon green running shorts is hard to wear outside athletic/party"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-09",
+            "outerwear": "w1-14",
+            "footwear": "w1-20"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "note": "White oxford shirt / Khaki chinos / Olive field jacket / Black leather dress shoes: formality 5.8 slightly off for casual (2-5); formality spread 4 between pieces; neutral palette; outer layer unnecessary at 96F"
+        },
+        {
+          "items": {
+            "top": "w1-06",
+            "bottom": "w1-11",
+            "outerwear": "w1-16",
+            "footwear": "w1-19"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R3",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "note": "Black gym tank / Neon green running shorts / Black waterproof shell jacket / White leather sneakers: formality 2.3 sits at the edge of casual range 2-5; formality spread 3 between pieces; single color accent on neutrals; neon Neon green running shorts is hard to wear outside athletic/party; outer layer unnecessary at 96F"
+        },
+        {
+          "items": {
+            "top": "w1-04",
+            "bottom": "w1-09",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Navy Breton striped tee / Khaki chinos / Brown leather chelsea boots: formality 4.7 sits at the edge of casual range 2-5; formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-07",
+            "footwear": "w1-19"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R13"
+          ],
+          "note": "Cream linen shirt / Dark indigo jeans / White leather sneakers: formality 4.3 fits casual; neutral palette; White leather sneakers worn 0d ago"
+        },
+        {
+          "items": {
+            "top": "w1-17",
+            "bottom": "w1-07",
+            "footwear": "w1-19"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R7"
+          ],
+          "note": "Grey merino crewneck sweater / Dark indigo jeans / White leather sneakers: formality 4.0 fits casual; neutral palette; Grey merino crewneck sweater too heavy for 96F"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-08",
+            "footwear": "w1-19"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "note": "Cream linen shirt / Charcoal wool trousers / White leather sneakers: formality 5.7 slightly off for casual (2-5); formality spread 4 between pieces; neutral palette; Charcoal wool trousers too heavy for 96F"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-07",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "White oxford shirt / Dark indigo jeans / Brown leather chelsea boots: formality 5.3 slightly off for casual (2-5); neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-02",
+            "bottom": "w1-09",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White crew-neck tee / Khaki chinos / Brown leather chelsea boots: formality 4.7 sits at the edge of casual range 2-5; formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-10",
+            "footwear": "w1-19"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R13"
+          ],
+          "note": "White oxford shirt / Khaki chino shorts / White leather sneakers: formality 4.3 fits casual; formality spread 3 between pieces; neutral palette; White leather sneakers worn 0d ago"
+        },
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-10",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Cream cotton cardigan / Khaki chino shorts / Brown leather chelsea boots: formality 4.7 sits at the edge of casual range 2-5; formality spread 3 between pieces; neutral palette"
+        }
+      ]
+    },
+    {
+      "pool_id": "w1-s06",
+      "wardrobe": "w1",
+      "scenario": "s06",
+      "split": "tune",
+      "candidates": [
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-07",
+            "outerwear": "w1-13",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White oxford shirt / Dark indigo jeans / Camel wool coat / Brown leather chelsea boots: formality 5.8 fits smart_casual; formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-17",
+            "bottom": "w1-07",
+            "footwear": "w1-20"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Grey merino crewneck sweater / Dark indigo jeans / Black leather dress shoes: formality 5.3 fits smart_casual; formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-11",
+            "footwear": "w1-21"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R3",
+            "R5",
+            "R6"
+          ],
+          "note": "Cream linen shirt / Neon green running shorts / Brown leather chelsea boots: formality 4.0 sits at the edge of smart_casual range 4-7; formality spread 5 between pieces; single color accent on neutrals; neon Neon green running shorts is hard to wear outside athletic/party"
+        },
+        {
+          "items": {
+            "top": "w1-02",
+            "bottom": "w1-08",
+            "outerwear": "w1-15",
+            "footwear": "w1-20"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White crew-neck tee / Charcoal wool trousers / Charcoal wool blazer / Black leather dress shoes: formality 6.8 sits at the edge of smart_casual range 4-7; formality spread 5 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-09",
+            "footwear": "w1-21"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Cream linen shirt / Khaki chinos / Brown leather chelsea boots: formality 5.3 fits smart_casual; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-17",
+            "bottom": "w1-07",
+            "footwear": "w1-21"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Grey merino crewneck sweater / Dark indigo jeans / Brown leather chelsea boots: formality 4.7 fits smart_casual; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-08",
+            "footwear": "w1-20"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "White oxford shirt / Charcoal wool trousers / Black leather dress shoes: formality 7.3 slightly off for smart_casual (4-7); neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-09",
+            "footwear": "w1-21"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Cream cotton cardigan / Khaki chinos / Brown leather chelsea boots: formality 5.3 fits smart_casual; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-03",
+            "bottom": "w1-09",
+            "footwear": "w1-21"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R13"
+          ],
+          "note": "Black fitted tee / Khaki chinos / Brown leather chelsea boots: formality 4.7 fits smart_casual; formality spread 3 between pieces; neutral palette; Black fitted tee worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w1-17",
+            "bottom": "w1-07",
+            "footwear": "w1-19"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R13"
+          ],
+          "note": "Grey merino crewneck sweater / Dark indigo jeans / White leather sneakers: formality 4.0 sits at the edge of smart_casual range 4-7; neutral palette; White leather sneakers worn 0d ago"
+        },
+        {
+          "items": {
+            "top": "w1-06",
+            "bottom": "w1-10",
+            "outerwear": "w1-16",
+            "footwear": "w1-20"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Black gym tank / Khaki chino shorts / Black waterproof shell jacket / Black leather dress shoes: formality 3.8 slightly off for smart_casual (4-7); formality spread 7 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-09",
+            "outerwear": "w1-14",
+            "footwear": "w1-19"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R13"
+          ],
+          "note": "Cream cotton cardigan / Khaki chinos / Olive field jacket / White leather sneakers: formality 4.5 fits smart_casual; neutral palette; White leather sneakers worn 0d ago"
+        }
+      ]
+    },
+    {
+      "pool_id": "w1-s09",
+      "wardrobe": "w1",
+      "scenario": "s09",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w1-17",
+            "bottom": "w1-10",
+            "footwear": "w1-20"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9"
+          ],
+          "note": "Grey merino crewneck sweater / Khaki chino shorts / Black leather dress shoes: formality 5.0 sits at the edge of casual range 2-5; formality spread 5 between pieces; neutral palette; Khaki chino shorts too light for 28F; no coat/jacket at 28F"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-07",
+            "outerwear": "w1-16",
+            "footwear": "w1-20"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "White oxford shirt / Dark indigo jeans / Black waterproof shell jacket / Black leather dress shoes: formality 5.3 slightly off for casual (2-5); formality spread 5 between pieces; neutral palette; Black waterproof shell jacket not warm enough for 28F"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-11",
+            "outerwear": "w1-16",
+            "footwear": "w1-21"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R3",
+            "R5",
+            "R6",
+            "R8",
+            "R9"
+          ],
+          "note": "White oxford shirt / Neon green running shorts / Black waterproof shell jacket / Brown leather chelsea boots: formality 4.0 fits casual; formality spread 5 between pieces; single color accent on neutrals; neon Neon green running shorts is hard to wear outside athletic/party; Neon green running shorts too light for 28F; Black waterproof shell jacket not warm enough for 28F"
+        },
+        {
+          "items": {
+            "top": "w1-06",
+            "bottom": "w1-08",
+            "footwear": "w1-19"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9"
+          ],
+          "note": "Black gym tank / Charcoal wool trousers / White leather sneakers: formality 4.3 fits casual; formality spread 7 between pieces; neutral palette; Black gym tank too light for 28F; no coat/jacket at 28F"
+        },
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-07",
+            "outerwear": "w1-14",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Cream cotton cardigan / Dark indigo jeans / Olive field jacket / Brown leather chelsea boots: formality 4.8 sits at the edge of casual range 2-5; neutral palette; Olive field jacket not warm enough for 28F"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-07",
+            "outerwear": "w1-16",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "White oxford shirt / Dark indigo jeans / Black waterproof shell jacket / Brown leather chelsea boots: formality 4.8 sits at the edge of casual range 2-5; formality spread 3 between pieces; neutral palette; Black waterproof shell jacket not warm enough for 28F"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-09",
+            "footwear": "w1-21"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Cream linen shirt / Khaki chinos / Brown leather chelsea boots: formality 5.3 slightly off for casual (2-5); neutral palette; no coat/jacket at 28F"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-10",
+            "outerwear": "w1-13",
+            "footwear": "w1-21"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9"
+          ],
+          "note": "Cream linen shirt / Khaki chino shorts / Camel wool coat / Brown leather chelsea boots: formality 5.3 slightly off for casual (2-5); formality spread 4 between pieces; neutral palette; Khaki chino shorts too light for 28F"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-09",
+            "outerwear": "w1-13",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Cream linen shirt / Khaki chinos / Camel wool coat / Brown leather chelsea boots: formality 5.8 slightly off for casual (2-5); neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-02",
+            "bottom": "w1-07",
+            "outerwear": "w1-16",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "White crew-neck tee / Dark indigo jeans / Black waterproof shell jacket / Brown leather chelsea boots: formality 4.0 fits casual; formality spread 3 between pieces; neutral palette; Black waterproof shell jacket not warm enough for 28F"
+        },
+        {
+          "items": {
+            "top": "w1-04",
+            "bottom": "w1-09",
+            "outerwear": "w1-14",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Navy Breton striped tee / Khaki chinos / Olive field jacket / Brown leather chelsea boots: formality 4.5 fits casual; formality spread 3 between pieces; neutral palette; Olive field jacket not warm enough for 28F"
+        },
+        {
+          "items": {
+            "top": "w1-03",
+            "bottom": "w1-09",
+            "outerwear": "w1-14",
+            "footwear": "w1-21"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R13"
+          ],
+          "note": "Black fitted tee / Khaki chinos / Olive field jacket / Brown leather chelsea boots: formality 4.5 fits casual; formality spread 3 between pieces; neutral palette; Olive field jacket not warm enough for 28F; Black fitted tee worn 1d ago"
+        }
+      ]
+    },
+    {
+      "pool_id": "w1-s13",
+      "wardrobe": "w1",
+      "scenario": "s13",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w1-17",
+            "bottom": "w1-08",
+            "footwear": "w1-19"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Grey merino crewneck sweater / Charcoal wool trousers / White leather sneakers: formality 5.3 slightly off for business (6-9); formality spread 4 between pieces; neutral palette; no coat/jacket at 49F; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-07",
+            "outerwear": "w1-13",
+            "footwear": "w1-19"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10",
+            "R13"
+          ],
+          "note": "White oxford shirt / Dark indigo jeans / Camel wool coat / White leather sneakers: formality 5.3 slightly off for business (6-9); formality spread 3 between pieces; neutral palette; Camel wool coat is not water-resistant; White leather sneakers worn 0d ago"
+        },
+        {
+          "items": {
+            "top": "w1-17",
+            "bottom": "w1-07",
+            "outerwear": "w1-13",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Grey merino crewneck sweater / Dark indigo jeans / Camel wool coat / Brown leather chelsea boots: formality 5.3 slightly off for business (6-9); formality spread 3 between pieces; neutral palette; Camel wool coat is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-08",
+            "outerwear": "w1-12",
+            "footwear": "w1-20"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream linen shirt / Charcoal wool trousers / Navy wool overcoat / Black leather dress shoes: formality 7.3 fits business; formality spread 3 between pieces; neutral palette; Navy wool overcoat is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-11",
+            "outerwear": "w1-14",
+            "footwear": "w1-21"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R3",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10",
+            "R12"
+          ],
+          "note": "White oxford shirt / Neon green running shorts / Olive field jacket / Brown leather chelsea boots: formality 4.3 far from business range 6-9; formality spread 5 between pieces; single color accent on neutrals; neon Neon green running shorts is hard to wear outside athletic/party; Neon green running shorts too light for 49F; Olive field jacket suits rain; athletic piece Neon green running shorts for business"
+        },
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-10",
+            "outerwear": "w1-13",
+            "footwear": "w1-20"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10",
+            "R12"
+          ],
+          "note": "Cream cotton cardigan / Khaki chino shorts / Camel wool coat / Black leather dress shoes: formality 5.8 slightly off for business (6-9); formality spread 5 between pieces; neutral palette; Khaki chino shorts too light for 49F; Camel wool coat is not water-resistant; shorts for business"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-09",
+            "outerwear": "w1-14",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "White oxford shirt / Khaki chinos / Olive field jacket / Brown leather chelsea boots: formality 5.3 slightly off for business (6-9); neutral palette; Olive field jacket suits rain"
+        },
+        {
+          "items": {
+            "top": "w1-06",
+            "bottom": "w1-11",
+            "footwear": "w1-19"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R3",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10",
+            "R12"
+          ],
+          "note": "Black gym tank / Neon green running shorts / White leather sneakers: formality 2.0 far from business range 6-9; formality spread 3 between pieces; single color accent on neutrals; neon Neon green running shorts is hard to wear outside athletic/party; Black gym tank too light for 49F; Neon green running shorts too light for 49F; no coat/jacket at 49F; no outer layer in rain; athletic piece Black gym tank for business; athletic piece Neon green running shorts for business"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-08",
+            "outerwear": "w1-12",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream linen shirt / Charcoal wool trousers / Navy wool overcoat / Brown leather chelsea boots: formality 6.8 fits business; formality spread 3 between pieces; neutral palette; Navy wool overcoat is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w1-03",
+            "bottom": "w1-10",
+            "footwear": "w1-19"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R8",
+            "R9",
+            "R10",
+            "R12"
+          ],
+          "note": "Black fitted tee / Khaki chino shorts / White leather sneakers: formality 3.3 far from business range 6-9; neutral palette; Khaki chino shorts too light for 49F; no coat/jacket at 49F; no outer layer in rain; shorts for business"
+        },
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-09",
+            "outerwear": "w1-13",
+            "footwear": "w1-20"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream cotton cardigan / Khaki chinos / Camel wool coat / Black leather dress shoes: formality 6.3 sits at the edge of business range 6-9; formality spread 3 between pieces; neutral palette; Camel wool coat is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w1-06",
+            "bottom": "w1-09",
+            "outerwear": "w1-14",
+            "footwear": "w1-21"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10",
+            "R12"
+          ],
+          "note": "Black gym tank / Khaki chinos / Olive field jacket / Brown leather chelsea boots: formality 4.0 far from business range 6-9; formality spread 5 between pieces; neutral palette; Black gym tank too light for 49F; Olive field jacket suits rain; athletic piece Black gym tank for business"
+        },
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-09",
+            "outerwear": "w1-16",
+            "footwear": "w1-20"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream cotton cardigan / Khaki chinos / Black waterproof shell jacket / Black leather dress shoes: formality 5.3 slightly off for business (6-9); formality spread 5 between pieces; neutral palette; Black waterproof shell jacket suits rain"
+        }
+      ]
+    },
+    {
+      "pool_id": "w1-s16",
+      "wardrobe": "w1",
+      "scenario": "s16",
+      "split": "tune",
+      "candidates": [
+        {
+          "items": {
+            "top": "w1-03",
+            "bottom": "w1-09",
+            "outerwear": "w1-14",
+            "footwear": "w1-21"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10",
+            "R13"
+          ],
+          "note": "Black fitted tee / Khaki chinos / Olive field jacket / Brown leather chelsea boots: formality 4.5 fits casual; formality spread 3 between pieces; neutral palette; Olive field jacket not warm enough for 19F; Olive field jacket suits snow; boots for snow; Black fitted tee worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w1-06",
+            "bottom": "w1-11",
+            "footwear": "w1-20"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R3",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Black gym tank / Neon green running shorts / Black leather dress shoes: formality 3.3 fits casual; formality spread 7 between pieces; single color accent on neutrals; neon Neon green running shorts is hard to wear outside athletic/party; Black gym tank too light for 19F; Neon green running shorts too light for 19F; no coat/jacket at 19F; no outer layer in snow; Black leather dress shoes is not boots for snow"
+        },
+        {
+          "items": {
+            "top": "w1-04",
+            "bottom": "w1-08",
+            "footwear": "w1-19"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy Breton striped tee / Charcoal wool trousers / White leather sneakers: formality 5.0 sits at the edge of casual range 2-5; formality spread 5 between pieces; neutral palette; no coat/jacket at 19F; no outer layer in snow; White leather sneakers is not boots for snow"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-11",
+            "outerwear": "w1-13",
+            "footwear": "w1-21"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R3",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream linen shirt / Neon green running shorts / Camel wool coat / Brown leather chelsea boots: formality 4.8 sits at the edge of casual range 2-5; formality spread 6 between pieces; single color accent on neutrals; neon Neon green running shorts is hard to wear outside athletic/party; Neon green running shorts too light for 19F; Camel wool coat is not water-resistant; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-09",
+            "outerwear": "w1-16",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "White oxford shirt / Khaki chinos / Black waterproof shell jacket / Brown leather chelsea boots: formality 5.0 sits at the edge of casual range 2-5; formality spread 3 between pieces; neutral palette; Black waterproof shell jacket not warm enough for 19F; Black waterproof shell jacket suits snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w1-17",
+            "bottom": "w1-07",
+            "outerwear": "w1-16",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Grey merino crewneck sweater / Dark indigo jeans / Black waterproof shell jacket / Brown leather chelsea boots: formality 4.3 fits casual; formality spread 3 between pieces; neutral palette; Black waterproof shell jacket not warm enough for 19F; Black waterproof shell jacket suits snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-09",
+            "outerwear": "w1-16",
+            "footwear": "w1-20"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "White oxford shirt / Khaki chinos / Black waterproof shell jacket / Black leather dress shoes: formality 5.5 slightly off for casual (2-5); formality spread 5 between pieces; neutral palette; Black waterproof shell jacket not warm enough for 19F; Black waterproof shell jacket suits snow; Black leather dress shoes is not boots for snow"
+        },
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-09",
+            "outerwear": "w1-14",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream cotton cardigan / Khaki chinos / Olive field jacket / Brown leather chelsea boots: formality 5.0 sits at the edge of casual range 2-5; neutral palette; Olive field jacket not warm enough for 19F; Olive field jacket suits snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-07",
+            "outerwear": "w1-13",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream linen shirt / Dark indigo jeans / Camel wool coat / Brown leather chelsea boots: formality 5.5 slightly off for casual (2-5); formality spread 3 between pieces; neutral palette; Camel wool coat is not water-resistant; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-07",
+            "footwear": "w1-21"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream linen shirt / Dark indigo jeans / Brown leather chelsea boots: formality 5.0 sits at the edge of casual range 2-5; neutral palette; no coat/jacket at 19F; no outer layer in snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-10",
+            "outerwear": "w1-16",
+            "footwear": "w1-21"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "White oxford shirt / Khaki chino shorts / Black waterproof shell jacket / Brown leather chelsea boots: formality 4.5 fits casual; formality spread 3 between pieces; neutral palette; Khaki chino shorts too light for 19F; Black waterproof shell jacket not warm enough for 19F; Black waterproof shell jacket suits snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w1-02",
+            "bottom": "w1-07",
+            "outerwear": "w1-14",
+            "footwear": "w1-21"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "White crew-neck tee / Dark indigo jeans / Olive field jacket / Brown leather chelsea boots: formality 4.3 fits casual; formality spread 3 between pieces; neutral palette; Olive field jacket not warm enough for 19F; Olive field jacket suits snow; boots for snow"
+        }
+      ]
+    },
+    {
+      "pool_id": "w1-s19",
+      "wardrobe": "w1",
+      "scenario": "s19",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-08",
+            "outerwear": "w1-15",
+            "footwear": "w1-20"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Cream linen shirt / Charcoal wool trousers / Charcoal wool blazer / Black leather dress shoes: formality 7.3 slightly off for formal (8-10); formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-08",
+            "outerwear": "w1-12",
+            "footwear": "w1-20"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Cream cotton cardigan / Charcoal wool trousers / Navy wool overcoat / Black leather dress shoes: formality 7.3 slightly off for formal (8-10); formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-08",
+            "footwear": "w1-20"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "White oxford shirt / Charcoal wool trousers / Black leather dress shoes: formality 7.3 slightly off for formal (8-10); neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-10",
+            "outerwear": "w1-15",
+            "footwear": "w1-20"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R12"
+          ],
+          "note": "Cream linen shirt / Khaki chino shorts / Charcoal wool blazer / Black leather dress shoes: formality 6.0 far from formal range 8-10; formality spread 5 between pieces; neutral palette; shorts for formal"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-08",
+            "footwear": "w1-19"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White oxford shirt / Charcoal wool trousers / White leather sneakers: formality 6.0 far from formal range 8-10; formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-08",
+            "outerwear": "w1-13",
+            "footwear": "w1-20"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "White oxford shirt / Charcoal wool trousers / Camel wool coat / Black leather dress shoes: formality 7.3 slightly off for formal (8-10); neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-01",
+            "bottom": "w1-09",
+            "footwear": "w1-20"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White oxford shirt / Khaki chinos / Black leather dress shoes: formality 6.3 far from formal range 8-10; formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-08",
+            "outerwear": "w1-13",
+            "footwear": "w1-21"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Cream cotton cardigan / Charcoal wool trousers / Camel wool coat / Brown leather chelsea boots: formality 6.5 off for formal (8-10); formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-08",
+            "outerwear": "w1-15",
+            "footwear": "w1-20"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Cream cotton cardigan / Charcoal wool trousers / Charcoal wool blazer / Black leather dress shoes: formality 7.3 slightly off for formal (8-10); formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-18",
+            "bottom": "w1-09",
+            "outerwear": "w1-12",
+            "footwear": "w1-20"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Cream cotton cardigan / Khaki chinos / Navy wool overcoat / Black leather dress shoes: formality 6.5 off for formal (8-10); formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-17",
+            "bottom": "w1-08",
+            "outerwear": "w1-12",
+            "footwear": "w1-21"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Grey merino crewneck sweater / Charcoal wool trousers / Navy wool overcoat / Brown leather chelsea boots: formality 6.5 off for formal (8-10); formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w1-05",
+            "bottom": "w1-08",
+            "outerwear": "w1-15",
+            "footwear": "w1-19"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Cream linen shirt / Charcoal wool trousers / Charcoal wool blazer / White leather sneakers: formality 6.3 far from formal range 8-10; formality spread 4 between pieces; neutral palette"
+        }
+      ]
+    },
+    {
+      "pool_id": "w2-s02",
+      "wardrobe": "w2",
+      "scenario": "s02",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w2-02",
+            "bottom": "w2-10",
+            "footwear": "w2-28"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R7"
+          ],
+          "note": "Light blue dress shirt / Charcoal dress pants / Black leather oxfords: formality 8.0 fits business; single color accent on neutrals; Charcoal dress pants too heavy for 93F"
+        },
+        {
+          "items": {
+            "top": "w2-04",
+            "bottom": "w2-14",
+            "footwear": "w2-29"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Blue and white striped shirt / Khaki chinos / Brown leather loafers: formality 6.0 sits at the edge of business range 6-9; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w2-08",
+            "bottom": "w2-12",
+            "footwear": "w2-32"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White cotton tee / Black dress pants / Nude leather flats: formality 5.7 slightly off for business (6-9); formality spread 5 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-03",
+            "bottom": "w2-14",
+            "footwear": "w2-31"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R13"
+          ],
+          "note": "Pale pink dress shirt / Khaki chinos / Black pointed heels: formality 6.7 fits business; formality spread 3 between pieces; single color accent on neutrals; Pale pink dress shirt worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w2-07",
+            "bottom": "w2-15",
+            "footwear": "w2-30"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Navy knit polo / Dark indigo jeans / Brown suede loafers: formality 5.3 slightly off for business (6-9); formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-02",
+            "bottom": "w2-16",
+            "footwear": "w2-28"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Light blue dress shirt / Navy pencil skirt / Black leather oxfords: formality 7.7 fits business; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w2-26",
+            "bottom": "w2-16",
+            "footwear": "w2-28"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "note": "Grey merino sweater / Navy pencil skirt / Black leather oxfords: formality 7.3 fits business; formality spread 3 between pieces; neutral palette; Grey merino sweater too heavy for 93F"
+        },
+        {
+          "items": {
+            "top": "w2-01",
+            "bottom": "w2-15",
+            "footwear": "w2-30"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White dress shirt / Dark indigo jeans / Brown suede loafers: formality 6.0 sits at the edge of business range 6-9; formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-06",
+            "bottom": "w2-12",
+            "footwear": "w2-31"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Burgundy silk blouse / Black dress pants / Black pointed heels: formality 7.7 fits business; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w2-05",
+            "bottom": "w2-12",
+            "footwear": "w2-32"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Cream silk blouse / Black dress pants / Nude leather flats: formality 7.0 fits business; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-05",
+            "bottom": "w2-11",
+            "footwear": "w2-32"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R7"
+          ],
+          "note": "Cream silk blouse / Navy dress pants / Nude leather flats: formality 7.0 fits business; neutral palette; Navy dress pants too heavy for 93F"
+        },
+        {
+          "items": {
+            "top": "w2-07",
+            "bottom": "w2-14",
+            "outerwear": "w2-23",
+            "footwear": "w2-33"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "note": "Navy knit polo / Khaki chinos / Tan trench coat / White leather sneakers: formality 5.3 slightly off for business (6-9); formality spread 3 between pieces; neutral palette; outer layer unnecessary at 93F"
+        }
+      ]
+    },
+    {
+      "pool_id": "w2-s07",
+      "wardrobe": "w2",
+      "scenario": "s07",
+      "split": "tune",
+      "candidates": [
+        {
+          "items": {
+            "top": "w2-01",
+            "bottom": "w2-12",
+            "footwear": "w2-31"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "White dress shirt / Black dress pants / Black pointed heels: formality 7.7 fits business; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-26",
+            "bottom": "w2-18",
+            "outerwear": "w2-20",
+            "footwear": "w2-32"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R12"
+          ],
+          "note": "Grey merino sweater / Black athletic shorts / Charcoal wool blazer / Nude leather flats: formality 5.3 slightly off for business (6-9); formality spread 7 between pieces; neutral palette; athletic piece Black athletic shorts for business"
+        },
+        {
+          "items": {
+            "top": "w2-07",
+            "bottom": "w2-15",
+            "outerwear": "w2-24",
+            "footwear": "w2-30"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Navy knit polo / Dark indigo jeans / Navy quilted puffer jacket / Brown suede loafers: formality 5.0 off for business (6-9); formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-09",
+            "bottom": "w2-12",
+            "footwear": "w2-31"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R12"
+          ],
+          "note": "Grey gym tank / Black dress pants / Black pointed heels: formality 5.7 slightly off for business (6-9); formality spread 7 between pieces; neutral palette; athletic piece Grey gym tank for business"
+        },
+        {
+          "items": {
+            "top": "w2-01",
+            "bottom": "w2-12",
+            "footwear": "w2-33"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White dress shirt / Black dress pants / White leather sneakers: formality 6.3 sits at the edge of business range 6-9; formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-25",
+            "bottom": "w2-11",
+            "outerwear": "w2-22",
+            "footwear": "w2-30"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "note": "Navy merino cardigan / Navy dress pants / Black wool overcoat / Brown suede loafers: formality 7.5 fits business; formality spread 3 between pieces; neutral palette; top and bottom nearly the same shade, no lightness contrast"
+        },
+        {
+          "items": {
+            "top": "w2-05",
+            "bottom": "w2-14",
+            "outerwear": "w2-21",
+            "footwear": "w2-28"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Cream silk blouse / Khaki chinos / Camel wool overcoat / Black leather oxfords: formality 7.3 fits business; formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-08",
+            "bottom": "w2-13",
+            "outerwear": "w2-21",
+            "footwear": "w2-28"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White cotton tee / Charcoal glen plaid trousers / Camel wool overcoat / Black leather oxfords: formality 6.8 fits business; formality spread 6 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-02",
+            "bottom": "w2-16",
+            "footwear": "w2-33"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Light blue dress shirt / Navy pencil skirt / White leather sneakers: formality 6.0 sits at the edge of business range 6-9; formality spread 3 between pieces; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w2-05",
+            "bottom": "w2-13",
+            "outerwear": "w2-21",
+            "footwear": "w2-28"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Cream silk blouse / Charcoal glen plaid trousers / Camel wool overcoat / Black leather oxfords: formality 7.8 fits business; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-06",
+            "bottom": "w2-11",
+            "outerwear": "w2-23",
+            "footwear": "w2-32"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Burgundy silk blouse / Navy dress pants / Tan trench coat / Nude leather flats: formality 7.0 fits business; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w2-03",
+            "bottom": "w2-10",
+            "outerwear": "w2-19",
+            "footwear": "w2-29"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R13"
+          ],
+          "note": "Pale pink dress shirt / Charcoal dress pants / Navy wool blazer / Brown leather loafers: formality 7.5 fits business; single color accent on neutrals; Pale pink dress shirt worn 1d ago"
+        }
+      ]
+    },
+    {
+      "pool_id": "w2-s10",
+      "wardrobe": "w2",
+      "scenario": "s10",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w2-05",
+            "bottom": "w2-13",
+            "outerwear": "w2-22",
+            "footwear": "w2-33"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Cream silk blouse / Charcoal glen plaid trousers / Black wool overcoat / White leather sneakers: formality 6.8 fits business; formality spread 5 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-01",
+            "bottom": "w2-14",
+            "outerwear": "w2-24",
+            "footwear": "w2-30"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "White dress shirt / Khaki chinos / Navy quilted puffer jacket / Brown suede loafers: formality 5.8 slightly off for business (6-9); formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-02",
+            "bottom": "w2-15",
+            "footwear": "w2-29"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Light blue dress shirt / Dark indigo jeans / Brown leather loafers: formality 6.0 sits at the edge of business range 6-9; formality spread 3 between pieces; single color accent on neutrals; no coat/jacket at 31F"
+        },
+        {
+          "items": {
+            "top": "w2-27",
+            "bottom": "w2-16",
+            "outerwear": "w2-23",
+            "footwear": "w2-28"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Burgundy cashmere sweater / Navy pencil skirt / Tan trench coat / Black leather oxfords: formality 7.3 fits business; formality spread 3 between pieces; single color accent on neutrals; Tan trench coat not warm enough for 31F"
+        },
+        {
+          "items": {
+            "top": "w2-06",
+            "bottom": "w2-12",
+            "outerwear": "w2-19",
+            "footwear": "w2-32"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Burgundy silk blouse / Black dress pants / Navy wool blazer / Nude leather flats: formality 7.3 fits business; single color accent on neutrals; no coat/jacket at 31F"
+        },
+        {
+          "items": {
+            "top": "w2-26",
+            "bottom": "w2-18",
+            "footwear": "w2-33"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R12"
+          ],
+          "note": "Grey merino sweater / Black athletic shorts / White leather sneakers: formality 3.7 far from business range 6-9; formality spread 5 between pieces; neutral palette; Black athletic shorts too light for 31F; no coat/jacket at 31F; athletic piece Black athletic shorts for business"
+        },
+        {
+          "items": {
+            "top": "w2-06",
+            "bottom": "w2-12",
+            "outerwear": "w2-24",
+            "footwear": "w2-32"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Burgundy silk blouse / Black dress pants / Navy quilted puffer jacket / Nude leather flats: formality 6.3 sits at the edge of business range 6-9; formality spread 4 between pieces; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w2-07",
+            "bottom": "w2-11",
+            "outerwear": "w2-21",
+            "footwear": "w2-30"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R4",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Navy knit polo / Navy dress pants / Camel wool overcoat / Brown suede loafers: formality 7.0 fits business; formality spread 3 between pieces; neutral palette; top and bottom nearly the same shade, no lightness contrast"
+        },
+        {
+          "items": {
+            "top": "w2-03",
+            "bottom": "w2-10",
+            "outerwear": "w2-23",
+            "footwear": "w2-29"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R13"
+          ],
+          "note": "Pale pink dress shirt / Charcoal dress pants / Tan trench coat / Brown leather loafers: formality 7.3 fits business; single color accent on neutrals; Tan trench coat not warm enough for 31F; Pale pink dress shirt worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w2-06",
+            "bottom": "w2-12",
+            "outerwear": "w2-21",
+            "footwear": "w2-32"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Burgundy silk blouse / Black dress pants / Camel wool overcoat / Nude leather flats: formality 7.3 fits business; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w2-05",
+            "bottom": "w2-13",
+            "outerwear": "w2-22",
+            "footwear": "w2-31"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Cream silk blouse / Charcoal glen plaid trousers / Black wool overcoat / Black pointed heels: formality 7.8 fits business; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-05",
+            "bottom": "w2-13",
+            "footwear": "w2-31"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Cream silk blouse / Charcoal glen plaid trousers / Black pointed heels: formality 7.3 fits business; neutral palette; no coat/jacket at 31F"
+        }
+      ]
+    },
+    {
+      "pool_id": "w2-s11",
+      "wardrobe": "w2",
+      "scenario": "s11",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w2-26",
+            "bottom": "w2-10",
+            "outerwear": "w2-24",
+            "footwear": "w2-30"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Grey merino sweater / Charcoal dress pants / Navy quilted puffer jacket / Brown suede loafers: formality 6.3 far from formal range 8-10; formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-09",
+            "bottom": "w2-14",
+            "footwear": "w2-28"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R12"
+          ],
+          "note": "Grey gym tank / Khaki chinos / Black leather oxfords: formality 5.0 far from formal range 8-10; formality spread 8 between pieces; neutral palette; Grey gym tank too light for 25F; no coat/jacket at 25F; athletic piece Grey gym tank for formal"
+        },
+        {
+          "items": {
+            "top": "w2-26",
+            "bottom": "w2-10",
+            "outerwear": "w2-21",
+            "footwear": "w2-30"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Grey merino sweater / Charcoal dress pants / Camel wool overcoat / Brown suede loafers: formality 7.3 slightly off for formal (8-10); neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-26",
+            "bottom": "w2-15",
+            "outerwear": "w2-21",
+            "footwear": "w2-30"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Grey merino sweater / Dark indigo jeans / Camel wool overcoat / Brown suede loafers: formality 6.3 far from formal range 8-10; formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-05",
+            "bottom": "w2-11",
+            "outerwear": "w2-22",
+            "footwear": "w2-28"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Cream silk blouse / Navy dress pants / Black wool overcoat / Black leather oxfords: formality 8.3 sits at the edge of formal range 8-10; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-03",
+            "bottom": "w2-12",
+            "outerwear": "w2-23",
+            "footwear": "w2-31"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R13"
+          ],
+          "note": "Pale pink dress shirt / Black dress pants / Tan trench coat / Black pointed heels: formality 7.5 slightly off for formal (8-10); single color accent on neutrals; Tan trench coat not warm enough for 25F; Pale pink dress shirt worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w2-02",
+            "bottom": "w2-16",
+            "outerwear": "w2-22",
+            "footwear": "w2-29"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Light blue dress shirt / Navy pencil skirt / Black wool overcoat / Brown leather loafers: formality 7.5 slightly off for formal (8-10); single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w2-02",
+            "bottom": "w2-16",
+            "outerwear": "w2-20",
+            "footwear": "w2-29"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Light blue dress shirt / Navy pencil skirt / Charcoal wool blazer / Brown leather loafers: formality 7.3 slightly off for formal (8-10); single color accent on neutrals; no coat/jacket at 25F"
+        },
+        {
+          "items": {
+            "top": "w2-06",
+            "bottom": "w2-13",
+            "outerwear": "w2-23",
+            "footwear": "w2-31"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Burgundy silk blouse / Charcoal glen plaid trousers / Tan trench coat / Black pointed heels: formality 7.3 slightly off for formal (8-10); single color accent on neutrals; Tan trench coat not warm enough for 25F"
+        },
+        {
+          "items": {
+            "top": "w2-04",
+            "bottom": "w2-17",
+            "footwear": "w2-33"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R12"
+          ],
+          "note": "Blue and white striped shirt / Khaki shorts / White leather sneakers: formality 4.3 far from formal range 8-10; formality spread 3 between pieces; single color accent on neutrals; Khaki shorts too light for 25F; no coat/jacket at 25F; shorts for formal"
+        },
+        {
+          "items": {
+            "top": "w2-02",
+            "bottom": "w2-16",
+            "outerwear": "w2-22",
+            "footwear": "w2-33"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Light blue dress shirt / Navy pencil skirt / Black wool overcoat / White leather sneakers: formality 6.8 off for formal (8-10); formality spread 5 between pieces; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w2-01",
+            "bottom": "w2-12",
+            "outerwear": "w2-21",
+            "footwear": "w2-32"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "White dress shirt / Black dress pants / Camel wool overcoat / Nude leather flats: formality 7.3 slightly off for formal (8-10); neutral palette"
+        }
+      ]
+    },
+    {
+      "pool_id": "w2-s15",
+      "wardrobe": "w2",
+      "scenario": "s15",
+      "split": "tune",
+      "candidates": [
+        {
+          "items": {
+            "top": "w2-25",
+            "bottom": "w2-15",
+            "outerwear": "w2-22",
+            "footwear": "w2-33"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R10"
+          ],
+          "note": "Navy merino cardigan / Dark indigo jeans / Black wool overcoat / White leather sneakers: formality 5.8 fits smart_casual; formality spread 5 between pieces; neutral palette; Black wool overcoat is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w2-03",
+            "bottom": "w2-14",
+            "outerwear": "w2-23",
+            "footwear": "w2-31"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R10",
+            "R13"
+          ],
+          "note": "Pale pink dress shirt / Khaki chinos / Tan trench coat / Black pointed heels: formality 6.8 sits at the edge of smart_casual range 4-7; formality spread 3 between pieces; single color accent on neutrals; Tan trench coat suits rain; Pale pink dress shirt worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w2-08",
+            "bottom": "w2-17",
+            "footwear": "w2-28"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R10"
+          ],
+          "note": "White cotton tee / Khaki shorts / Black leather oxfords: formality 5.0 fits smart_casual; formality spread 6 between pieces; neutral palette; Khaki shorts too light for 56F; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w2-07",
+            "bottom": "w2-15",
+            "outerwear": "w2-24",
+            "footwear": "w2-33"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R10"
+          ],
+          "note": "Navy knit polo / Dark indigo jeans / Navy quilted puffer jacket / White leather sneakers: formality 4.3 sits at the edge of smart_casual range 4-7; neutral palette; Navy quilted puffer jacket suits rain"
+        },
+        {
+          "items": {
+            "top": "w2-04",
+            "bottom": "w2-16",
+            "outerwear": "w2-23",
+            "footwear": "w2-32"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6",
+            "R10"
+          ],
+          "note": "Blue and white striped shirt / Navy pencil skirt / Tan trench coat / Nude leather flats: formality 6.5 fits smart_casual; single color accent on neutrals; Tan trench coat suits rain"
+        },
+        {
+          "items": {
+            "top": "w2-02",
+            "bottom": "w2-18",
+            "footwear": "w2-31"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R10"
+          ],
+          "note": "Light blue dress shirt / Black athletic shorts / Black pointed heels: formality 5.3 fits smart_casual; formality spread 7 between pieces; single color accent on neutrals; Black athletic shorts too light for 56F; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w2-04",
+            "bottom": "w2-13",
+            "outerwear": "w2-23",
+            "footwear": "w2-32"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R10",
+            "R11"
+          ],
+          "note": "Blue and white striped shirt / Charcoal glen plaid trousers / Tan trench coat / Nude leather flats: formality 6.5 fits smart_casual; single color accent on neutrals; Tan trench coat suits rain; two different bold patterns (striped + plaid)"
+        },
+        {
+          "items": {
+            "top": "w2-04",
+            "bottom": "w2-16",
+            "outerwear": "w2-23",
+            "footwear": "w2-30"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R10"
+          ],
+          "note": "Blue and white striped shirt / Navy pencil skirt / Tan trench coat / Brown suede loafers: formality 6.8 sits at the edge of smart_casual range 4-7; single color accent on neutrals; suede Brown suede loafers in rain; Tan trench coat suits rain"
+        },
+        {
+          "items": {
+            "top": "w2-05",
+            "bottom": "w2-12",
+            "footwear": "w2-29"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R10"
+          ],
+          "note": "Cream silk blouse / Black dress pants / Brown leather loafers: formality 7.3 slightly off for smart_casual (4-7); neutral palette; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w2-25",
+            "bottom": "w2-15",
+            "outerwear": "w2-24",
+            "footwear": "w2-33"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6",
+            "R10"
+          ],
+          "note": "Navy merino cardigan / Dark indigo jeans / Navy quilted puffer jacket / White leather sneakers: formality 4.5 fits smart_casual; neutral palette; Navy quilted puffer jacket suits rain"
+        },
+        {
+          "items": {
+            "top": "w2-26",
+            "bottom": "w2-12",
+            "outerwear": "w2-21",
+            "footwear": "w2-28"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R10"
+          ],
+          "note": "Grey merino sweater / Black dress pants / Camel wool overcoat / Black leather oxfords: formality 7.8 slightly off for smart_casual (4-7); formality spread 3 between pieces; neutral palette; Camel wool overcoat is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w2-01",
+            "bottom": "w2-11",
+            "outerwear": "w2-20",
+            "footwear": "w2-29"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R10"
+          ],
+          "note": "White dress shirt / Navy dress pants / Charcoal wool blazer / Brown leather loafers: formality 7.5 slightly off for smart_casual (4-7); neutral palette; Charcoal wool blazer is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w2-25",
+            "bottom": "w2-10",
+            "outerwear": "w2-24",
+            "footwear": "w2-33"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R10"
+          ],
+          "note": "Navy merino cardigan / Charcoal dress pants / Navy quilted puffer jacket / White leather sneakers: formality 5.5 fits smart_casual; formality spread 4 between pieces; neutral palette; Navy quilted puffer jacket suits rain"
+        }
+      ]
+    },
+    {
+      "pool_id": "w2-s20",
+      "wardrobe": "w2",
+      "scenario": "s20",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w2-07",
+            "bottom": "w2-14",
+            "outerwear": "w2-24",
+            "footwear": "w2-31"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Navy knit polo / Khaki chinos / Navy quilted puffer jacket / Black pointed heels: formality 5.5 slightly off for casual (2-5); formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-08",
+            "bottom": "w2-15",
+            "footwear": "w2-30"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White cotton tee / Dark indigo jeans / Brown suede loafers: formality 4.7 sits at the edge of casual range 2-5; formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-27",
+            "bottom": "w2-17",
+            "footwear": "w2-32"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Burgundy cashmere sweater / Khaki shorts / Nude leather flats: formality 5.0 sits at the edge of casual range 2-5; formality spread 3 between pieces; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w2-03",
+            "bottom": "w2-15",
+            "footwear": "w2-33"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R13"
+          ],
+          "note": "Pale pink dress shirt / Dark indigo jeans / White leather sneakers: formality 5.0 sits at the edge of casual range 2-5; formality spread 3 between pieces; single color accent on neutrals; Pale pink dress shirt worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w2-07",
+            "bottom": "w2-14",
+            "outerwear": "w2-21",
+            "footwear": "w2-33"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Navy knit polo / Khaki chinos / Camel wool overcoat / White leather sneakers: formality 5.5 slightly off for casual (2-5); formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-01",
+            "bottom": "w2-16",
+            "footwear": "w2-28"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "White dress shirt / Navy pencil skirt / Black leather oxfords: formality 7.7 far from casual range 2-5; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-07",
+            "bottom": "w2-14",
+            "outerwear": "w2-24",
+            "footwear": "w2-33"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Navy knit polo / Khaki chinos / Navy quilted puffer jacket / White leather sneakers: formality 4.5 fits casual; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-08",
+            "bottom": "w2-17",
+            "footwear": "w2-32"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White cotton tee / Khaki shorts / Nude leather flats: formality 4.0 fits casual; formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-04",
+            "bottom": "w2-18",
+            "footwear": "w2-28"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Blue and white striped shirt / Black athletic shorts / Black leather oxfords: formality 5.3 slightly off for casual (2-5); formality spread 8 between pieces; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w2-08",
+            "bottom": "w2-15",
+            "footwear": "w2-29"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White cotton tee / Dark indigo jeans / Brown leather loafers: formality 4.7 sits at the edge of casual range 2-5; formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-09",
+            "bottom": "w2-13",
+            "footwear": "w2-32"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Grey gym tank / Charcoal glen plaid trousers / Nude leather flats: formality 4.7 sits at the edge of casual range 2-5; formality spread 6 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w2-08",
+            "bottom": "w2-15",
+            "footwear": "w2-33"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "White cotton tee / Dark indigo jeans / White leather sneakers: formality 3.7 fits casual; neutral palette"
+        }
+      ]
+    },
+    {
+      "pool_id": "w3-s03",
+      "wardrobe": "w3",
+      "scenario": "s03",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w3-02",
+            "bottom": "w3-16",
+            "outerwear": "w3-26",
+            "footwear": "w3-33"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R7"
+          ],
+          "note": "White skate-logo graphic tee / Black straight jeans / Black puffer coat / Black running sneakers: formality 3.3 off for athletic (1-2); neutral palette; Black puffer coat too heavy for 90F; outer layer unnecessary at 90F"
+        },
+        {
+          "items": {
+            "top": "w3-11",
+            "bottom": "w3-18",
+            "footwear": "w3-37"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Cream crewneck sweatshirt / Black athletic shorts / Black combat boots: formality 2.7 slightly off for athletic (1-2); formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-08",
+            "bottom": "w3-21",
+            "footwear": "w3-32"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R13"
+          ],
+          "note": "Neon yellow gym tank / Black compression leggings / White leather sneakers: formality 2.0 fits athletic; single color accent on neutrals; White leather sneakers worn 0d ago"
+        },
+        {
+          "items": {
+            "top": "w3-09",
+            "bottom": "w3-14",
+            "footwear": "w3-38"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "note": "Black gym tank / Grey joggers / Tan waterproof work boots: formality 2.3 slightly off for athletic (1-2); formality spread 3 between pieces; neutral palette; Tan waterproof work boots too heavy for 90F"
+        },
+        {
+          "items": {
+            "top": "w3-12",
+            "bottom": "w3-20",
+            "footwear": "w3-36"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Black polo shirt / Olive cargo shorts / Black pool slides: formality 3.0 off for athletic (1-2); formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-03",
+            "bottom": "w3-19",
+            "footwear": "w3-34"
+          },
+          "grade": 3,
+          "rules": [
+            "R2",
+            "R6"
+          ],
+          "note": "Plain white oversized tee / Red mesh basketball shorts / Neon orange running sneakers: formality 2.0 fits athletic; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w3-22",
+            "bottom": "w3-15",
+            "outerwear": "w3-29",
+            "footwear": "w3-32"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R7"
+          ],
+          "note": "Black pullover hoodie / Light wash baggy jeans / Neon yellow windbreaker / White leather sneakers: formality 3.0 off for athletic (1-2); single color accent on neutrals; outer layer unnecessary at 90F"
+        },
+        {
+          "items": {
+            "top": "w3-07",
+            "bottom": "w3-20",
+            "footwear": "w3-36"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Navy performance tee / Olive cargo shorts / Black pool slides: formality 2.0 fits athletic; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-04",
+            "bottom": "w3-13",
+            "footwear": "w3-33"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Grey heather tee / Black joggers / Black running sneakers: formality 2.3 slightly off for athletic (1-2); neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-07",
+            "bottom": "w3-20",
+            "footwear": "w3-38"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R7"
+          ],
+          "note": "Navy performance tee / Olive cargo shorts / Tan waterproof work boots: formality 3.0 off for athletic (1-2); neutral palette; Tan waterproof work boots too heavy for 90F"
+        },
+        {
+          "items": {
+            "top": "w3-09",
+            "bottom": "w3-14",
+            "footwear": "w3-35"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Black gym tank / Grey joggers / Red canvas high-top sneakers: formality 2.0 fits athletic; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w3-24",
+            "bottom": "w3-14",
+            "footwear": "w3-35"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Navy chunky knit sweater / Grey joggers / Red canvas high-top sneakers: formality 3.0 off for athletic (1-2); single color accent on neutrals"
+        }
+      ]
+    },
+    {
+      "pool_id": "w3-s06",
+      "wardrobe": "w3",
+      "scenario": "s06",
+      "split": "tune",
+      "candidates": [
+        {
+          "items": {
+            "top": "w3-06",
+            "bottom": "w3-18",
+            "outerwear": "w3-28",
+            "footwear": "w3-36"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R4",
+            "R6"
+          ],
+          "note": "Black performance tee / Black athletic shorts / Navy and white track jacket / Black pool slides: formality 1.5 far from smart_casual range 4-7; neutral palette; top and bottom nearly the same shade, no lightness contrast"
+        },
+        {
+          "items": {
+            "top": "w3-03",
+            "bottom": "w3-16",
+            "footwear": "w3-35"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Plain white oversized tee / Black straight jeans / Red canvas high-top sneakers: formality 3.3 slightly off for smart_casual (4-7); single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w3-05",
+            "bottom": "w3-16",
+            "footwear": "w3-35"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R6"
+          ],
+          "note": "Red graphic band tee / Black straight jeans / Red canvas high-top sneakers: formality 3.3 slightly off for smart_casual (4-7); harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w3-04",
+            "bottom": "w3-21",
+            "outerwear": "w3-31",
+            "footwear": "w3-34"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R3",
+            "R6"
+          ],
+          "note": "Grey heather tee / Black compression leggings / Black waterproof rain shell / Neon orange running sneakers: formality 2.5 off for smart_casual (4-7); single color accent on neutrals; neon Neon orange running sneakers is hard to wear outside athletic/party"
+        },
+        {
+          "items": {
+            "top": "w3-24",
+            "bottom": "w3-20",
+            "footwear": "w3-38"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Navy chunky knit sweater / Olive cargo shorts / Tan waterproof work boots: formality 3.7 slightly off for smart_casual (4-7); neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-12",
+            "bottom": "w3-14",
+            "outerwear": "w3-26",
+            "footwear": "w3-33"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Black polo shirt / Grey joggers / Black puffer coat / Black running sneakers: formality 3.3 slightly off for smart_casual (4-7); formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-23",
+            "bottom": "w3-17",
+            "footwear": "w3-38"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Grey zip hoodie / Olive cargo pants / Tan waterproof work boots: formality 3.3 slightly off for smart_casual (4-7); neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-08",
+            "bottom": "w3-14",
+            "outerwear": "w3-26",
+            "footwear": "w3-33"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R3",
+            "R5",
+            "R6"
+          ],
+          "note": "Neon yellow gym tank / Grey joggers / Black puffer coat / Black running sneakers: formality 2.3 far from smart_casual range 4-7; formality spread 3 between pieces; single color accent on neutrals; neon Neon yellow gym tank is hard to wear outside athletic/party"
+        },
+        {
+          "items": {
+            "top": "w3-01",
+            "bottom": "w3-15",
+            "footwear": "w3-32"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R13"
+          ],
+          "note": "Black oversized graphic tee / Light wash baggy jeans / White leather sneakers: formality 3.3 slightly off for smart_casual (4-7); neutral palette; White leather sneakers worn 0d ago"
+        },
+        {
+          "items": {
+            "top": "w3-02",
+            "bottom": "w3-13",
+            "footwear": "w3-32"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "White skate-logo graphic tee / Black joggers / White leather sneakers: formality 2.7 off for smart_casual (4-7); neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-22",
+            "bottom": "w3-20",
+            "outerwear": "w3-30",
+            "footwear": "w3-37"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Black pullover hoodie / Olive cargo shorts / Light wash denim jacket / Black combat boots: formality 3.3 slightly off for smart_casual (4-7); neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-09",
+            "bottom": "w3-14",
+            "outerwear": "w3-26",
+            "footwear": "w3-33"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Black gym tank / Grey joggers / Black puffer coat / Black running sneakers: formality 2.3 far from smart_casual range 4-7; formality spread 3 between pieces; neutral palette"
+        }
+      ]
+    },
+    {
+      "pool_id": "w3-s09",
+      "wardrobe": "w3",
+      "scenario": "s09",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w3-06",
+            "bottom": "w3-15",
+            "footwear": "w3-37"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Black performance tee / Light wash baggy jeans / Black combat boots: formality 3.3 fits casual; neutral palette; no coat/jacket at 28F"
+        },
+        {
+          "items": {
+            "top": "w3-25",
+            "bottom": "w3-21",
+            "outerwear": "w3-27",
+            "footwear": "w3-38"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Cream cardigan / Black compression leggings / Olive bomber jacket / Tan waterproof work boots: formality 3.3 fits casual; neutral palette; Olive bomber jacket not warm enough for 28F"
+        },
+        {
+          "items": {
+            "top": "w3-07",
+            "bottom": "w3-16",
+            "outerwear": "w3-26",
+            "footwear": "w3-33"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Navy performance tee / Black straight jeans / Black puffer coat / Black running sneakers: formality 3.0 fits casual; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-09",
+            "bottom": "w3-15",
+            "outerwear": "w3-26",
+            "footwear": "w3-37"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9"
+          ],
+          "note": "Black gym tank / Light wash baggy jeans / Black puffer coat / Black combat boots: formality 3.3 fits casual; formality spread 3 between pieces; neutral palette; Black gym tank too light for 28F"
+        },
+        {
+          "items": {
+            "top": "w3-06",
+            "bottom": "w3-15",
+            "outerwear": "w3-26",
+            "footwear": "w3-37"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Black performance tee / Light wash baggy jeans / Black puffer coat / Black combat boots: formality 3.5 fits casual; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-05",
+            "bottom": "w3-13",
+            "outerwear": "w3-31",
+            "footwear": "w3-35"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R6",
+            "R9"
+          ],
+          "note": "Red graphic band tee / Black joggers / Black waterproof rain shell / Red canvas high-top sneakers: formality 2.8 fits casual; harmonious color pairing; Black waterproof rain shell not warm enough for 28F"
+        },
+        {
+          "items": {
+            "top": "w3-07",
+            "bottom": "w3-16",
+            "footwear": "w3-33"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Navy performance tee / Black straight jeans / Black running sneakers: formality 2.7 fits casual; neutral palette; no coat/jacket at 28F"
+        },
+        {
+          "items": {
+            "top": "w3-07",
+            "bottom": "w3-18",
+            "outerwear": "w3-26",
+            "footwear": "w3-33"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9"
+          ],
+          "note": "Navy performance tee / Black athletic shorts / Black puffer coat / Black running sneakers: formality 2.3 sits at the edge of casual range 2-5; formality spread 3 between pieces; neutral palette; Black athletic shorts too light for 28F"
+        },
+        {
+          "items": {
+            "top": "w3-12",
+            "bottom": "w3-14",
+            "outerwear": "w3-29",
+            "footwear": "w3-38"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R3",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Black polo shirt / Grey joggers / Neon yellow windbreaker / Tan waterproof work boots: formality 3.3 fits casual; formality spread 3 between pieces; single color accent on neutrals; neon Neon yellow windbreaker is hard to wear outside athletic/party; Neon yellow windbreaker not warm enough for 28F"
+        },
+        {
+          "items": {
+            "top": "w3-11",
+            "bottom": "w3-14",
+            "outerwear": "w3-30",
+            "footwear": "w3-32"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R13"
+          ],
+          "note": "Cream crewneck sweatshirt / Grey joggers / Light wash denim jacket / White leather sneakers: formality 2.8 fits casual; neutral palette; Light wash denim jacket not warm enough for 28F; White leather sneakers worn 0d ago"
+        },
+        {
+          "items": {
+            "top": "w3-10",
+            "bottom": "w3-19",
+            "footwear": "w3-36"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R8",
+            "R9"
+          ],
+          "note": "Grey crewneck sweatshirt / Red mesh basketball shorts / Black pool slides: formality 1.7 slightly off for casual (2-5); single color accent on neutrals; Red mesh basketball shorts too light for 28F; Black pool slides too light for 28F; no coat/jacket at 28F"
+        },
+        {
+          "items": {
+            "top": "w3-01",
+            "bottom": "w3-20",
+            "footwear": "w3-35"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R8",
+            "R9"
+          ],
+          "note": "Black oversized graphic tee / Olive cargo shorts / Red canvas high-top sneakers: formality 3.0 fits casual; single color accent on neutrals; Olive cargo shorts too light for 28F; no coat/jacket at 28F"
+        },
+        {
+          "items": {
+            "top": "w3-04",
+            "bottom": "w3-17",
+            "outerwear": "w3-28",
+            "footwear": "w3-34"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R3",
+            "R6",
+            "R9"
+          ],
+          "note": "Grey heather tee / Olive cargo pants / Navy and white track jacket / Neon orange running sneakers: formality 2.5 fits casual; single color accent on neutrals; neon Neon orange running sneakers is hard to wear outside athletic/party; Navy and white track jacket not warm enough for 28F"
+        }
+      ]
+    },
+    {
+      "pool_id": "w3-s14",
+      "wardrobe": "w3",
+      "scenario": "s14",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w3-01",
+            "bottom": "w3-14",
+            "outerwear": "w3-30",
+            "footwear": "w3-37"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Black oversized graphic tee / Grey joggers / Light wash denim jacket / Black combat boots: formality 3.0 fits casual; neutral palette; Light wash denim jacket is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w3-24",
+            "bottom": "w3-15",
+            "outerwear": "w3-31",
+            "footwear": "w3-33"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy chunky knit sweater / Light wash baggy jeans / Black waterproof rain shell / Black running sneakers: formality 3.3 fits casual; neutral palette; Black waterproof rain shell suits rain"
+        },
+        {
+          "items": {
+            "top": "w3-02",
+            "bottom": "w3-16",
+            "outerwear": "w3-27",
+            "footwear": "w3-34"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R3",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "White skate-logo graphic tee / Black straight jeans / Olive bomber jacket / Neon orange running sneakers: formality 3.0 fits casual; single color accent on neutrals; neon Neon orange running sneakers is hard to wear outside athletic/party; Olive bomber jacket is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w3-04",
+            "bottom": "w3-16",
+            "outerwear": "w3-29",
+            "footwear": "w3-37"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R3",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Grey heather tee / Black straight jeans / Neon yellow windbreaker / Black combat boots: formality 3.3 fits casual; single color accent on neutrals; neon Neon yellow windbreaker is hard to wear outside athletic/party; Neon yellow windbreaker suits rain"
+        },
+        {
+          "items": {
+            "top": "w3-22",
+            "bottom": "w3-21",
+            "footwear": "w3-32"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R4",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Black pullover hoodie / Black compression leggings / White leather sneakers: formality 2.7 fits casual; neutral palette; top and bottom nearly the same shade, no lightness contrast; no coat/jacket at 43F; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w3-24",
+            "bottom": "w3-15",
+            "footwear": "w3-33"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy chunky knit sweater / Light wash baggy jeans / Black running sneakers: formality 3.3 fits casual; neutral palette; no coat/jacket at 43F; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w3-11",
+            "bottom": "w3-17",
+            "footwear": "w3-38"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream crewneck sweatshirt / Olive cargo pants / Tan waterproof work boots: formality 3.3 fits casual; neutral palette; no coat/jacket at 43F; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w3-08",
+            "bottom": "w3-13",
+            "footwear": "w3-35"
+          },
+          "grade": 0,
+          "rules": [
+            "R3",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Neon yellow gym tank / Black joggers / Red canvas high-top sneakers: formality 2.0 sits at the edge of casual range 2-5; competing saturated colors clash; Neon yellow gym tank too light for 43F; no coat/jacket at 43F; canvas Red canvas high-top sneakers in rain; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w3-05",
+            "bottom": "w3-21",
+            "outerwear": "w3-31",
+            "footwear": "w3-34"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R3",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Red graphic band tee / Black compression leggings / Black waterproof rain shell / Neon orange running sneakers: formality 2.5 fits casual; harmonious color pairing; neon Neon orange running sneakers is hard to wear outside athletic/party; Black waterproof rain shell suits rain"
+        },
+        {
+          "items": {
+            "top": "w3-03",
+            "bottom": "w3-20",
+            "footwear": "w3-36"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Plain white oversized tee / Olive cargo shorts / Black pool slides: formality 2.3 sits at the edge of casual range 2-5; neutral palette; Olive cargo shorts too light for 43F; Black pool slides too light for 43F; no coat/jacket at 43F; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w3-07",
+            "bottom": "w3-13",
+            "outerwear": "w3-26",
+            "footwear": "w3-32"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10",
+            "R13"
+          ],
+          "note": "Navy performance tee / Black joggers / Black puffer coat / White leather sneakers: formality 2.8 fits casual; neutral palette; Black puffer coat suits rain; White leather sneakers worn 0d ago"
+        },
+        {
+          "items": {
+            "top": "w3-11",
+            "bottom": "w3-17",
+            "outerwear": "w3-26",
+            "footwear": "w3-38"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream crewneck sweatshirt / Olive cargo pants / Black puffer coat / Tan waterproof work boots: formality 3.5 fits casual; neutral palette; Black puffer coat suits rain"
+        },
+        {
+          "items": {
+            "top": "w3-24",
+            "bottom": "w3-19",
+            "outerwear": "w3-31",
+            "footwear": "w3-33"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy chunky knit sweater / Red mesh basketball shorts / Black waterproof rain shell / Black running sneakers: formality 2.5 fits casual; formality spread 3 between pieces; single color accent on neutrals; Red mesh basketball shorts too light for 43F; Black waterproof rain shell suits rain"
+        },
+        {
+          "items": {
+            "top": "w3-11",
+            "bottom": "w3-18",
+            "outerwear": "w3-26",
+            "footwear": "w3-38"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream crewneck sweatshirt / Black athletic shorts / Black puffer coat / Tan waterproof work boots: formality 3.0 fits casual; formality spread 3 between pieces; neutral palette; Black athletic shorts too light for 43F; Black puffer coat suits rain"
+        }
+      ]
+    },
+    {
+      "pool_id": "w3-s17",
+      "wardrobe": "w3",
+      "scenario": "s17",
+      "split": "tune",
+      "candidates": [
+        {
+          "items": {
+            "top": "w3-24",
+            "bottom": "w3-20",
+            "outerwear": "w3-30",
+            "footwear": "w3-37"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy chunky knit sweater / Olive cargo shorts / Light wash denim jacket / Black combat boots: formality 3.5 slightly off for party (4-8); neutral palette; Olive cargo shorts too light for 24F; Light wash denim jacket not warm enough for 24F; Light wash denim jacket is not water-resistant; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w3-24",
+            "bottom": "w3-16",
+            "outerwear": "w3-30",
+            "footwear": "w3-37"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy chunky knit sweater / Black straight jeans / Light wash denim jacket / Black combat boots: formality 3.8 slightly off for party (4-8); neutral palette; Light wash denim jacket not warm enough for 24F; Light wash denim jacket is not water-resistant; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w3-11",
+            "bottom": "w3-17",
+            "outerwear": "w3-27",
+            "footwear": "w3-37"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream crewneck sweatshirt / Olive cargo pants / Olive bomber jacket / Black combat boots: formality 3.3 slightly off for party (4-8); neutral palette; Olive bomber jacket not warm enough for 24F; Olive bomber jacket is not water-resistant; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w3-23",
+            "bottom": "w3-15",
+            "outerwear": "w3-31",
+            "footwear": "w3-38"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Grey zip hoodie / Light wash baggy jeans / Black waterproof rain shell / Tan waterproof work boots: formality 3.5 slightly off for party (4-8); neutral palette; Black waterproof rain shell not warm enough for 24F; Black waterproof rain shell suits snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w3-07",
+            "bottom": "w3-18",
+            "footwear": "w3-33"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy performance tee / Black athletic shorts / Black running sneakers: formality 1.7 far from party range 4-8; neutral palette; Black athletic shorts too light for 24F; no coat/jacket at 24F; no outer layer in snow; Black running sneakers is not boots for snow"
+        },
+        {
+          "items": {
+            "top": "w3-23",
+            "bottom": "w3-19",
+            "outerwear": "w3-31",
+            "footwear": "w3-38"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Grey zip hoodie / Red mesh basketball shorts / Black waterproof rain shell / Tan waterproof work boots: formality 2.8 off for party (4-8); formality spread 3 between pieces; single color accent on neutrals; Red mesh basketball shorts too light for 24F; Black waterproof rain shell not warm enough for 24F; Black waterproof rain shell suits snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w3-04",
+            "bottom": "w3-17",
+            "outerwear": "w3-28",
+            "footwear": "w3-35"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Grey heather tee / Olive cargo pants / Navy and white track jacket / Red canvas high-top sneakers: formality 2.8 off for party (4-8); single color accent on neutrals; Navy and white track jacket not warm enough for 24F; canvas Red canvas high-top sneakers in snow; Navy and white track jacket is not water-resistant; Red canvas high-top sneakers is not boots for snow"
+        },
+        {
+          "items": {
+            "top": "w3-24",
+            "bottom": "w3-16",
+            "footwear": "w3-37"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy chunky knit sweater / Black straight jeans / Black combat boots: formality 4.0 sits at the edge of party range 4-8; neutral palette; no coat/jacket at 24F; no outer layer in snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w3-23",
+            "bottom": "w3-15",
+            "outerwear": "w3-31",
+            "footwear": "w3-36"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Grey zip hoodie / Light wash baggy jeans / Black waterproof rain shell / Black pool slides: formality 2.8 off for party (4-8); formality spread 3 between pieces; neutral palette; Black pool slides too light for 24F; Black waterproof rain shell not warm enough for 24F; Black waterproof rain shell suits snow; Black pool slides is not boots for snow"
+        },
+        {
+          "items": {
+            "top": "w3-12",
+            "bottom": "w3-14",
+            "outerwear": "w3-29",
+            "footwear": "w3-38"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Black polo shirt / Grey joggers / Neon yellow windbreaker / Tan waterproof work boots: formality 3.3 slightly off for party (4-8); formality spread 3 between pieces; single color accent on neutrals; Neon yellow windbreaker not warm enough for 24F; Neon yellow windbreaker suits snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w3-12",
+            "bottom": "w3-13",
+            "outerwear": "w3-26",
+            "footwear": "w3-38"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R4",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Black polo shirt / Black joggers / Black puffer coat / Tan waterproof work boots: formality 3.8 slightly off for party (4-8); formality spread 3 between pieces; neutral palette; top and bottom nearly the same shade, no lightness contrast; Black puffer coat suits snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w3-02",
+            "bottom": "w3-21",
+            "footwear": "w3-32"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "White skate-logo graphic tee / Black compression leggings / White leather sneakers: formality 2.7 off for party (4-8); neutral palette; no coat/jacket at 24F; no outer layer in snow; White leather sneakers is not boots for snow"
+        }
+      ]
+    },
+    {
+      "pool_id": "w3-s18",
+      "wardrobe": "w3",
+      "scenario": "s18",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w3-12",
+            "bottom": "w3-18",
+            "footwear": "w3-33"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "note": "Black polo shirt / Black athletic shorts / Black running sneakers: formality 2.7 slightly off for athletic (1-2); formality spread 4 between pieces; neutral palette; top and bottom nearly the same shade, no lightness contrast"
+        },
+        {
+          "items": {
+            "top": "w3-22",
+            "bottom": "w3-15",
+            "outerwear": "w3-28",
+            "footwear": "w3-36"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Black pullover hoodie / Light wash baggy jeans / Navy and white track jacket / Black pool slides: formality 2.5 slightly off for athletic (1-2); formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-08",
+            "bottom": "w3-14",
+            "outerwear": "w3-29",
+            "footwear": "w3-38"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R5",
+            "R6"
+          ],
+          "note": "Neon yellow gym tank / Grey joggers / Neon yellow windbreaker / Tan waterproof work boots: formality 2.3 slightly off for athletic (1-2); formality spread 3 between pieces; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w3-09",
+            "bottom": "w3-19",
+            "outerwear": "w3-30",
+            "footwear": "w3-34"
+          },
+          "grade": 3,
+          "rules": [
+            "R2",
+            "R6"
+          ],
+          "note": "Black gym tank / Red mesh basketball shorts / Light wash denim jacket / Neon orange running sneakers: formality 1.8 fits athletic; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w3-01",
+            "bottom": "w3-15",
+            "outerwear": "w3-26",
+            "footwear": "w3-37"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Black oversized graphic tee / Light wash baggy jeans / Black puffer coat / Black combat boots: formality 3.8 far from athletic range 1-2; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-09",
+            "bottom": "w3-19",
+            "outerwear": "w3-29",
+            "footwear": "w3-34"
+          },
+          "grade": 1,
+          "rules": [
+            "R3",
+            "R6"
+          ],
+          "note": "Black gym tank / Red mesh basketball shorts / Neon yellow windbreaker / Neon orange running sneakers: formality 1.5 fits athletic; competing saturated colors clash"
+        },
+        {
+          "items": {
+            "top": "w3-11",
+            "bottom": "w3-18",
+            "footwear": "w3-33"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Cream crewneck sweatshirt / Black athletic shorts / Black running sneakers: formality 2.0 fits athletic; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-12",
+            "bottom": "w3-19",
+            "outerwear": "w3-30",
+            "footwear": "w3-34"
+          },
+          "grade": 1,
+          "rules": [
+            "R2",
+            "R5",
+            "R6"
+          ],
+          "note": "Black polo shirt / Red mesh basketball shorts / Light wash denim jacket / Neon orange running sneakers: formality 2.8 slightly off for athletic (1-2); formality spread 4 between pieces; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w3-25",
+            "bottom": "w3-20",
+            "footwear": "w3-37"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Cream cardigan / Olive cargo shorts / Black combat boots: formality 3.7 far from athletic range 1-2; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-11",
+            "bottom": "w3-16",
+            "footwear": "w3-33"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Cream crewneck sweatshirt / Black straight jeans / Black running sneakers: formality 3.0 off for athletic (1-2); neutral palette"
+        },
+        {
+          "items": {
+            "top": "w3-24",
+            "bottom": "w3-16",
+            "footwear": "w3-35"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Navy chunky knit sweater / Black straight jeans / Red canvas high-top sneakers: formality 3.7 far from athletic range 1-2; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w3-03",
+            "bottom": "w3-21",
+            "outerwear": "w3-31",
+            "footwear": "w3-32"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R13"
+          ],
+          "note": "Plain white oversized tee / Black compression leggings / Black waterproof rain shell / White leather sneakers: formality 2.8 slightly off for athletic (1-2); neutral palette; White leather sneakers worn 0d ago"
+        }
+      ]
+    },
+    {
+      "pool_id": "w4-s01",
+      "wardrobe": "w4",
+      "scenario": "s01",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w4-02",
+            "bottom": "w4-20",
+            "outerwear": "w4-30",
+            "footwear": "w4-42"
+          },
+          "grade": 0,
+          "rules": [
+            "R2",
+            "R4",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "note": "Red plaid flannel shirt / Scarlet skinny jeans / Red wool coat / Red leather flats: formality 5.3 slightly off for casual (2-5); formality spread 3 between pieces; harmonious color pairing; top and bottom nearly the same shade, no lightness contrast; Red wool coat too heavy for 96F; outer layer unnecessary at 96F"
+        },
+        {
+          "items": {
+            "top": "w4-13",
+            "bottom": "w4-17",
+            "footwear": "w4-45"
+          },
+          "grade": 1,
+          "rules": [
+            "R2",
+            "R5",
+            "R6",
+            "R13"
+          ],
+          "note": "Hot pink tank top / Pink and green floral midi skirt / Brown leather ankle boots: formality 4.0 fits casual; formality spread 3 between pieces; harmonious color pairing; Hot pink tank top worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w4-37",
+            "bottom": "w4-27",
+            "footwear": "w4-43"
+          },
+          "grade": 3,
+          "rules": [
+            "R2",
+            "R6"
+          ],
+          "note": "Mustard cardigan / Blue and white striped linen pants / White sneakers: formality 4.3 fits casual; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w4-39",
+            "bottom": "w4-26",
+            "footwear": "w4-48"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "note": "Cobalt chunky sweater / Navy dress pants / Tan leather sandals: formality 5.0 sits at the edge of casual range 2-5; formality spread 5 between pieces; single color accent on neutrals; Navy dress pants too heavy for 96F"
+        },
+        {
+          "items": {
+            "top": "w4-09",
+            "bottom": "w4-18",
+            "footwear": "w4-44"
+          },
+          "grade": 1,
+          "rules": [
+            "R3",
+            "R6",
+            "R11"
+          ],
+          "note": "Orange graphic sun tee / Red and black plaid mini skirt / Yellow canvas sneakers: formality 3.3 fits casual; competing saturated colors clash; two different bold patterns (graphic + plaid)"
+        },
+        {
+          "items": {
+            "top": "w4-04",
+            "bottom": "w4-19",
+            "outerwear": "w4-36",
+            "footwear": "w4-42"
+          },
+          "grade": 0,
+          "rules": [
+            "R3",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "note": "Mustard cotton tee / Burgundy pleated midi skirt / Navy blazer / Red leather flats: formality 5.8 slightly off for casual (2-5); formality spread 5 between pieces; competing saturated colors clash; Navy blazer too heavy for 96F; outer layer unnecessary at 96F"
+        },
+        {
+          "items": {
+            "top": "w4-01",
+            "bottom": "w4-21",
+            "footwear": "w4-44"
+          },
+          "grade": 1,
+          "rules": [
+            "R3",
+            "R5",
+            "R6"
+          ],
+          "note": "Pink and green floral blouse / Mustard straight pants / Yellow canvas sneakers: formality 4.7 sits at the edge of casual range 2-5; formality spread 3 between pieces; competing saturated colors clash"
+        },
+        {
+          "items": {
+            "top": "w4-09",
+            "bottom": "w4-21",
+            "footwear": "w4-44"
+          },
+          "grade": 3,
+          "rules": [
+            "R2",
+            "R6"
+          ],
+          "note": "Orange graphic sun tee / Mustard straight pants / Yellow canvas sneakers: formality 3.7 fits casual; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w4-39",
+            "bottom": "w4-24",
+            "footwear": "w4-47"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Cobalt chunky sweater / White jeans / Black heels: formality 5.3 slightly off for casual (2-5); formality spread 4 between pieces; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w4-10",
+            "bottom": "w4-23",
+            "footwear": "w4-46"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "White cotton tee / Light wash jeans / Black leather boots: formality 4.0 fits casual; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w4-39",
+            "bottom": "w4-24",
+            "footwear": "w4-48"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Cobalt chunky sweater / White jeans / Tan leather sandals: formality 3.7 fits casual; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w4-11",
+            "bottom": "w4-22",
+            "footwear": "w4-45"
+          },
+          "grade": 2,
+          "rules": [
+            "R6"
+          ],
+          "note": "Lavender blouse / Teal wide-leg pants / Brown leather ankle boots: formality 5.7 slightly off for casual (2-5)"
+        }
+      ]
+    },
+    {
+      "pool_id": "w4-s04",
+      "wardrobe": "w4",
+      "scenario": "s04",
+      "split": "tune",
+      "candidates": [
+        {
+          "items": {
+            "top": "w4-13",
+            "bottom": "w4-28",
+            "footwear": "w4-46"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R13"
+          ],
+          "note": "Hot pink tank top / Khaki chino shorts / Black leather boots: formality 3.3 slightly off for date (4-8); formality spread 3 between pieces; single color accent on neutrals; Hot pink tank top worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w4-11",
+            "bottom": "w4-26",
+            "footwear": "w4-46"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "note": "Lavender blouse / Navy dress pants / Black leather boots: formality 6.3 fits date; formality spread 3 between pieces; single color accent on neutrals; Navy dress pants too heavy for 94F"
+        },
+        {
+          "items": {
+            "top": "w4-13",
+            "bottom": "w4-23",
+            "footwear": "w4-46"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R13"
+          ],
+          "note": "Hot pink tank top / Light wash jeans / Black leather boots: formality 3.7 slightly off for date (4-8); formality spread 3 between pieces; single color accent on neutrals; Hot pink tank top worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w4-40",
+            "bottom": "w4-22",
+            "footwear": "w4-42"
+          },
+          "grade": 3,
+          "rules": [
+            "R2",
+            "R6"
+          ],
+          "note": "Red and cream striped sweater / Teal wide-leg pants / Red leather flats: formality 5.3 fits date; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w4-05",
+            "bottom": "w4-18",
+            "outerwear": "w4-36",
+            "footwear": "w4-44"
+          },
+          "grade": 0,
+          "rules": [
+            "R3",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "note": "Teal knit polo / Red and black plaid mini skirt / Navy blazer / Yellow canvas sneakers: formality 5.0 fits date; formality spread 5 between pieces; competing saturated colors clash; Navy blazer too heavy for 94F; outer layer unnecessary at 94F"
+        },
+        {
+          "items": {
+            "top": "w4-15",
+            "bottom": "w4-24",
+            "footwear": "w4-45"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Leopard print blouse / White jeans / Brown leather ankle boots: formality 5.0 fits date; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w4-38",
+            "bottom": "w4-17",
+            "footwear": "w4-43"
+          },
+          "grade": 2,
+          "rules": [
+            "R6"
+          ],
+          "note": "Lavender cardigan / Pink and green floral midi skirt / White sneakers: formality 4.3 sits at the edge of date range 4-8"
+        },
+        {
+          "items": {
+            "top": "w4-12",
+            "bottom": "w4-19",
+            "footwear": "w4-47"
+          },
+          "grade": 3,
+          "rules": [
+            "R2",
+            "R6"
+          ],
+          "note": "Emerald silk blouse / Burgundy pleated midi skirt / Black heels: formality 7.0 fits date; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w4-07",
+            "bottom": "w4-19",
+            "footwear": "w4-47"
+          },
+          "grade": 1,
+          "rules": [
+            "R3",
+            "R6"
+          ],
+          "note": "Cobalt blue button-up shirt / Burgundy pleated midi skirt / Black heels: formality 6.7 fits date; competing saturated colors clash"
+        },
+        {
+          "items": {
+            "top": "w4-12",
+            "bottom": "w4-29",
+            "footwear": "w4-47"
+          },
+          "grade": 0,
+          "rules": [
+            "R3",
+            "R5",
+            "R6"
+          ],
+          "note": "Emerald silk blouse / Orange athletic shorts / Black heels: formality 5.3 fits date; formality spread 7 between pieces; competing saturated colors clash"
+        },
+        {
+          "items": {
+            "top": "w4-11",
+            "bottom": "w4-23",
+            "footwear": "w4-46"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Lavender blouse / Light wash jeans / Black leather boots: formality 5.0 fits date; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w4-10",
+            "bottom": "w4-20",
+            "footwear": "w4-48"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "White cotton tee / Scarlet skinny jeans / Tan leather sandals: formality 3.3 slightly off for date (4-8); single color accent on neutrals"
+        }
+      ]
+    },
+    {
+      "pool_id": "w4-s08",
+      "wardrobe": "w4",
+      "scenario": "s08",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w4-09",
+            "bottom": "w4-17",
+            "outerwear": "w4-35",
+            "footwear": "w4-46"
+          },
+          "grade": 1,
+          "rules": [
+            "R3",
+            "R5",
+            "R6",
+            "R11"
+          ],
+          "note": "Orange graphic sun tee / Pink and green floral midi skirt / Hot pink blazer / Black leather boots: formality 5.0 fits party; formality spread 4 between pieces; competing saturated colors clash; two different bold patterns (graphic + floral)"
+        },
+        {
+          "items": {
+            "top": "w4-38",
+            "bottom": "w4-17",
+            "outerwear": "w4-35",
+            "footwear": "w4-43"
+          },
+          "grade": 1,
+          "rules": [
+            "R2",
+            "R5",
+            "R6"
+          ],
+          "note": "Lavender cardigan / Pink and green floral midi skirt / Hot pink blazer / White sneakers: formality 5.0 fits party; formality spread 4 between pieces; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w4-12",
+            "bottom": "w4-26",
+            "outerwear": "w4-30",
+            "footwear": "w4-43"
+          },
+          "grade": 0,
+          "rules": [
+            "R2",
+            "R5",
+            "R6"
+          ],
+          "note": "Emerald silk blouse / Navy dress pants / Red wool coat / White sneakers: formality 6.3 fits party; formality spread 5 between pieces; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w4-06",
+            "bottom": "w4-20",
+            "outerwear": "w4-31",
+            "footwear": "w4-42"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R5",
+            "R6"
+          ],
+          "note": "Purple satin blouse / Scarlet skinny jeans / Camel wool coat / Red leather flats: formality 5.8 fits party; formality spread 3 between pieces; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w4-11",
+            "bottom": "w4-22",
+            "footwear": "w4-47"
+          },
+          "grade": 3,
+          "rules": [
+            "R6"
+          ],
+          "note": "Lavender blouse / Teal wide-leg pants / Black heels: formality 6.7 fits party"
+        },
+        {
+          "items": {
+            "top": "w4-38",
+            "bottom": "w4-17",
+            "outerwear": "w4-35",
+            "footwear": "w4-46"
+          },
+          "grade": 3,
+          "rules": [
+            "R2",
+            "R6"
+          ],
+          "note": "Lavender cardigan / Pink and green floral midi skirt / Hot pink blazer / Black leather boots: formality 5.5 fits party; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w4-03",
+            "bottom": "w4-22",
+            "footwear": "w4-47"
+          },
+          "grade": 0,
+          "rules": [
+            "R3",
+            "R5",
+            "R6"
+          ],
+          "note": "Yellow and white striped tee / Teal wide-leg pants / Black heels: formality 5.7 fits party; formality spread 5 between pieces; competing saturated colors clash"
+        },
+        {
+          "items": {
+            "top": "w4-13",
+            "bottom": "w4-24",
+            "outerwear": "w4-34",
+            "footwear": "w4-45"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R13"
+          ],
+          "note": "Hot pink tank top / White jeans / Light wash denim jacket / Brown leather ankle boots: formality 3.5 slightly off for party (4-8); formality spread 3 between pieces; single color accent on neutrals; Hot pink tank top worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w4-14",
+            "bottom": "w4-29",
+            "outerwear": "w4-36",
+            "footwear": "w4-45"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Black and white striped long-sleeve tee / Orange athletic shorts / Navy blazer / Brown leather ankle boots: formality 4.3 sits at the edge of party range 4-8; formality spread 7 between pieces; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w4-15",
+            "bottom": "w4-23",
+            "footwear": "w4-48"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Leopard print blouse / Light wash jeans / Tan leather sandals: formality 4.3 sits at the edge of party range 4-8; formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w4-11",
+            "bottom": "w4-22",
+            "footwear": "w4-44"
+          },
+          "grade": 1,
+          "rules": [
+            "R3",
+            "R5",
+            "R6"
+          ],
+          "note": "Lavender blouse / Teal wide-leg pants / Yellow canvas sneakers: formality 5.0 fits party; formality spread 3 between pieces; competing saturated colors clash"
+        },
+        {
+          "items": {
+            "top": "w4-37",
+            "bottom": "w4-21",
+            "outerwear": "w4-32",
+            "footwear": "w4-44"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R4",
+            "R6"
+          ],
+          "note": "Mustard cardigan / Mustard straight pants / Yellow rain jacket / Yellow canvas sneakers: formality 4.0 sits at the edge of party range 4-8; harmonious color pairing; top and bottom nearly the same shade, no lightness contrast"
+        }
+      ]
+    },
+    {
+      "pool_id": "w4-s12",
+      "wardrobe": "w4",
+      "scenario": "s12",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w4-05",
+            "bottom": "w4-23",
+            "outerwear": "w4-33",
+            "footwear": "w4-42"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R6",
+            "R9"
+          ],
+          "note": "Teal knit polo / Light wash jeans / Floral bomber jacket / Red leather flats: formality 4.8 fits date; harmonious color pairing; Floral bomber jacket not warm enough for 34F"
+        },
+        {
+          "items": {
+            "top": "w4-38",
+            "bottom": "w4-22",
+            "outerwear": "w4-30",
+            "footwear": "w4-47"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Lavender cardigan / Teal wide-leg pants / Red wool coat / Black heels: formality 6.5 fits date; formality spread 3 between pieces; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w4-10",
+            "bottom": "w4-24",
+            "outerwear": "w4-34",
+            "footwear": "w4-43"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R4",
+            "R6",
+            "R9"
+          ],
+          "note": "White cotton tee / White jeans / Light wash denim jacket / White sneakers: formality 3.3 slightly off for date (4-8); neutral palette; top and bottom nearly the same shade, no lightness contrast; Light wash denim jacket not warm enough for 34F"
+        },
+        {
+          "items": {
+            "top": "w4-12",
+            "bottom": "w4-17",
+            "outerwear": "w4-31",
+            "footwear": "w4-46"
+          },
+          "grade": 3,
+          "rules": [
+            "R2",
+            "R6",
+            "R9"
+          ],
+          "note": "Emerald silk blouse / Pink and green floral midi skirt / Camel wool coat / Black leather boots: formality 6.0 fits date; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w4-08",
+            "bottom": "w4-19",
+            "outerwear": "w4-30",
+            "footwear": "w4-45"
+          },
+          "grade": 1,
+          "rules": [
+            "R2",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Mint green tee / Burgundy pleated midi skirt / Red wool coat / Brown leather ankle boots: formality 5.3 fits date; formality spread 4 between pieces; harmonious color pairing"
+        },
+        {
+          "items": {
+            "top": "w4-03",
+            "bottom": "w4-20",
+            "footwear": "w4-42"
+          },
+          "grade": 0,
+          "rules": [
+            "R3",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Yellow and white striped tee / Scarlet skinny jeans / Red leather flats: formality 4.3 sits at the edge of date range 4-8; formality spread 3 between pieces; competing saturated colors clash; no coat/jacket at 34F"
+        },
+        {
+          "items": {
+            "top": "w4-01",
+            "bottom": "w4-19",
+            "footwear": "w4-45"
+          },
+          "grade": 0,
+          "rules": [
+            "R2",
+            "R6",
+            "R9"
+          ],
+          "note": "Pink and green floral blouse / Burgundy pleated midi skirt / Brown leather ankle boots: formality 5.7 fits date; harmonious color pairing; no coat/jacket at 34F"
+        },
+        {
+          "items": {
+            "top": "w4-13",
+            "bottom": "w4-17",
+            "outerwear": "w4-31",
+            "footwear": "w4-46"
+          },
+          "grade": 0,
+          "rules": [
+            "R2",
+            "R5",
+            "R6",
+            "R8",
+            "R9"
+          ],
+          "note": "Hot pink tank top / Pink and green floral midi skirt / Camel wool coat / Black leather boots: formality 4.8 fits date; formality spread 5 between pieces; harmonious color pairing; Hot pink tank top too light for 34F"
+        },
+        {
+          "items": {
+            "top": "w4-41",
+            "bottom": "w4-28",
+            "footwear": "w4-48"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R8",
+            "R9"
+          ],
+          "note": "Purple pullover hoodie / Khaki chino shorts / Tan leather sandals: formality 3.0 off for date (4-8); single color accent on neutrals; Khaki chino shorts too light for 34F; Tan leather sandals too light for 34F; no coat/jacket at 34F"
+        },
+        {
+          "items": {
+            "top": "w4-37",
+            "bottom": "w4-21",
+            "outerwear": "w4-34",
+            "footwear": "w4-44"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R4",
+            "R6",
+            "R9"
+          ],
+          "note": "Mustard cardigan / Mustard straight pants / Light wash denim jacket / Yellow canvas sneakers: formality 4.0 sits at the edge of date range 4-8; harmonious color pairing; top and bottom nearly the same shade, no lightness contrast; Light wash denim jacket not warm enough for 34F"
+        },
+        {
+          "items": {
+            "top": "w4-12",
+            "bottom": "w4-17",
+            "outerwear": "w4-32",
+            "footwear": "w4-46"
+          },
+          "grade": 1,
+          "rules": [
+            "R3",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Emerald silk blouse / Pink and green floral midi skirt / Yellow rain jacket / Black leather boots: formality 5.0 fits date; formality spread 4 between pieces; competing saturated colors clash; Yellow rain jacket not warm enough for 34F"
+        },
+        {
+          "items": {
+            "top": "w4-01",
+            "bottom": "w4-19",
+            "outerwear": "w4-30",
+            "footwear": "w4-45"
+          },
+          "grade": 3,
+          "rules": [
+            "R2",
+            "R6",
+            "R9"
+          ],
+          "note": "Pink and green floral blouse / Burgundy pleated midi skirt / Red wool coat / Brown leather ankle boots: formality 6.0 fits date; harmonious color pairing"
+        }
+      ]
+    },
+    {
+      "pool_id": "w4-s13",
+      "wardrobe": "w4",
+      "scenario": "s13",
+      "split": "tune",
+      "candidates": [
+        {
+          "items": {
+            "top": "w4-06",
+            "bottom": "w4-17",
+            "outerwear": "w4-33",
+            "footwear": "w4-42"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R6",
+            "R9",
+            "R10",
+            "R11"
+          ],
+          "note": "Purple satin blouse / Pink and green floral midi skirt / Floral bomber jacket / Red leather flats: formality 5.3 slightly off for business (6-9); harmonious color pairing; Floral bomber jacket is not water-resistant; two floral pieces together"
+        },
+        {
+          "items": {
+            "top": "w4-40",
+            "bottom": "w4-19",
+            "outerwear": "w4-30",
+            "footwear": "w4-46"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Red and cream striped sweater / Burgundy pleated midi skirt / Red wool coat / Black leather boots: formality 5.5 slightly off for business (6-9); formality spread 3 between pieces; harmonious color pairing; Red wool coat is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w4-13",
+            "bottom": "w4-19",
+            "outerwear": "w4-30",
+            "footwear": "w4-46"
+          },
+          "grade": 0,
+          "rules": [
+            "R2",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10",
+            "R12"
+          ],
+          "note": "Hot pink tank top / Burgundy pleated midi skirt / Red wool coat / Black leather boots: formality 5.0 off for business (6-9); formality spread 5 between pieces; harmonious color pairing; Hot pink tank top too light for 49F; Red wool coat is not water-resistant; athletic piece Hot pink tank top for business"
+        },
+        {
+          "items": {
+            "top": "w4-40",
+            "bottom": "w4-29",
+            "outerwear": "w4-30",
+            "footwear": "w4-46"
+          },
+          "grade": 0,
+          "rules": [
+            "R2",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10",
+            "R12"
+          ],
+          "note": "Red and cream striped sweater / Orange athletic shorts / Red wool coat / Black leather boots: formality 4.3 far from business range 6-9; formality spread 6 between pieces; harmonious color pairing; Orange athletic shorts too light for 49F; Red wool coat is not water-resistant; athletic piece Orange athletic shorts for business"
+        },
+        {
+          "items": {
+            "top": "w4-16",
+            "bottom": "w4-24",
+            "footwear": "w4-43"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R3",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Neon green graphic tee / White jeans / White sneakers: formality 3.3 far from business range 6-9; single color accent on neutrals; neon Neon green graphic tee is hard to wear outside athletic/party; no coat/jacket at 49F; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w4-12",
+            "bottom": "w4-26",
+            "outerwear": "w4-31",
+            "footwear": "w4-42"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Emerald silk blouse / Navy dress pants / Camel wool coat / Red leather flats: formality 7.0 fits business; harmonious color pairing; Camel wool coat is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w4-37",
+            "bottom": "w4-18",
+            "footwear": "w4-45"
+          },
+          "grade": 1,
+          "rules": [
+            "R3",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Mustard cardigan / Red and black plaid mini skirt / Brown leather ankle boots: formality 4.7 off for business (6-9); competing saturated colors clash; no coat/jacket at 49F; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w4-14",
+            "bottom": "w4-28",
+            "footwear": "w4-44"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R8",
+            "R9",
+            "R10",
+            "R12"
+          ],
+          "note": "Black and white striped long-sleeve tee / Khaki chino shorts / Yellow canvas sneakers: formality 3.0 far from business range 6-9; single color accent on neutrals; Khaki chino shorts too light for 49F; no coat/jacket at 49F; canvas Yellow canvas sneakers in rain; no outer layer in rain; shorts for business"
+        },
+        {
+          "items": {
+            "top": "w4-13",
+            "bottom": "w4-17",
+            "outerwear": "w4-33",
+            "footwear": "w4-42"
+          },
+          "grade": 0,
+          "rules": [
+            "R2",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10",
+            "R11",
+            "R12"
+          ],
+          "note": "Hot pink tank top / Pink and green floral midi skirt / Floral bomber jacket / Red leather flats: formality 4.3 far from business range 6-9; formality spread 4 between pieces; harmonious color pairing; Hot pink tank top too light for 49F; Floral bomber jacket is not water-resistant; two floral pieces together; athletic piece Hot pink tank top for business"
+        },
+        {
+          "items": {
+            "top": "w4-11",
+            "bottom": "w4-25",
+            "outerwear": "w4-31",
+            "footwear": "w4-47"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Lavender blouse / Black tailored pants / Camel wool coat / Black heels: formality 7.0 fits business; single color accent on neutrals; Camel wool coat is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w4-01",
+            "bottom": "w4-22",
+            "outerwear": "w4-34",
+            "footwear": "w4-42"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Pink and green floral blouse / Teal wide-leg pants / Light wash denim jacket / Red leather flats: formality 5.3 slightly off for business (6-9); formality spread 3 between pieces; harmonious color pairing; Light wash denim jacket is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w4-15",
+            "bottom": "w4-23",
+            "outerwear": "w4-31",
+            "footwear": "w4-45"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Leopard print blouse / Light wash jeans / Camel wool coat / Brown leather ankle boots: formality 5.5 slightly off for business (6-9); formality spread 3 between pieces; neutral palette; Camel wool coat is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w4-06",
+            "bottom": "w4-17",
+            "outerwear": "w4-33",
+            "footwear": "w4-48"
+          },
+          "grade": 0,
+          "rules": [
+            "R2",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10",
+            "R11"
+          ],
+          "note": "Purple satin blouse / Pink and green floral midi skirt / Floral bomber jacket / Tan leather sandals: formality 4.5 off for business (6-9); formality spread 3 between pieces; harmonious color pairing; Tan leather sandals too light for 49F; Floral bomber jacket is not water-resistant; two floral pieces together"
+        }
+      ]
+    },
+    {
+      "pool_id": "w4-s16",
+      "wardrobe": "w4",
+      "scenario": "s16",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w4-01",
+            "bottom": "w4-17",
+            "outerwear": "w4-33",
+            "footwear": "w4-46"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R4",
+            "R6",
+            "R9",
+            "R10",
+            "R11"
+          ],
+          "note": "Pink and green floral blouse / Pink and green floral midi skirt / Floral bomber jacket / Black leather boots: formality 5.0 sits at the edge of casual range 2-5; harmonious color pairing; top and bottom nearly the same shade, no lightness contrast; Floral bomber jacket not warm enough for 19F; Floral bomber jacket is not water-resistant; boots for snow; two floral pieces together"
+        },
+        {
+          "items": {
+            "top": "w4-38",
+            "bottom": "w4-23",
+            "outerwear": "w4-32",
+            "footwear": "w4-48"
+          },
+          "grade": 0,
+          "rules": [
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Lavender cardigan / Light wash jeans / Yellow rain jacket / Tan leather sandals: formality 3.8 fits casual; Tan leather sandals too light for 19F; Yellow rain jacket not warm enough for 19F; Yellow rain jacket suits snow; Tan leather sandals is not boots for snow"
+        },
+        {
+          "items": {
+            "top": "w4-10",
+            "bottom": "w4-18",
+            "outerwear": "w4-34",
+            "footwear": "w4-45"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "White cotton tee / Red and black plaid mini skirt / Light wash denim jacket / Brown leather ankle boots: formality 3.8 fits casual; single color accent on neutrals; Light wash denim jacket not warm enough for 19F; Light wash denim jacket is not water-resistant; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w4-01",
+            "bottom": "w4-28",
+            "outerwear": "w4-33",
+            "footwear": "w4-46"
+          },
+          "grade": 0,
+          "rules": [
+            "R2",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10",
+            "R11"
+          ],
+          "note": "Pink and green floral blouse / Khaki chino shorts / Floral bomber jacket / Black leather boots: formality 4.5 fits casual; formality spread 3 between pieces; harmonious color pairing; Khaki chino shorts too light for 19F; Floral bomber jacket not warm enough for 19F; Floral bomber jacket is not water-resistant; boots for snow; two floral pieces together"
+        },
+        {
+          "items": {
+            "top": "w4-02",
+            "bottom": "w4-26",
+            "footwear": "w4-44"
+          },
+          "grade": 0,
+          "rules": [
+            "R3",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Red plaid flannel shirt / Navy dress pants / Yellow canvas sneakers: formality 5.0 sits at the edge of casual range 2-5; formality spread 5 between pieces; competing saturated colors clash; no coat/jacket at 19F; canvas Yellow canvas sneakers in snow; no outer layer in snow; Yellow canvas sneakers is not boots for snow"
+        },
+        {
+          "items": {
+            "top": "w4-39",
+            "bottom": "w4-21",
+            "outerwear": "w4-34",
+            "footwear": "w4-46"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Cobalt chunky sweater / Mustard straight pants / Light wash denim jacket / Black leather boots: formality 4.3 fits casual; harmonious color pairing; Light wash denim jacket not warm enough for 19F; Light wash denim jacket is not water-resistant; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w4-38",
+            "bottom": "w4-23",
+            "outerwear": "w4-36",
+            "footwear": "w4-45"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Lavender cardigan / Light wash jeans / Navy blazer / Brown leather ankle boots: formality 5.5 slightly off for casual (2-5); formality spread 4 between pieces; single color accent on neutrals; no coat/jacket at 19F; Navy blazer is not water-resistant; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w4-15",
+            "bottom": "w4-24",
+            "outerwear": "w4-31",
+            "footwear": "w4-45"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Leopard print blouse / White jeans / Camel wool coat / Brown leather ankle boots: formality 5.5 slightly off for casual (2-5); formality spread 3 between pieces; neutral palette; Camel wool coat is not water-resistant; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w4-38",
+            "bottom": "w4-23",
+            "outerwear": "w4-32",
+            "footwear": "w4-45"
+          },
+          "grade": 2,
+          "rules": [
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Lavender cardigan / Light wash jeans / Yellow rain jacket / Brown leather ankle boots: formality 4.3 fits casual; Yellow rain jacket not warm enough for 19F; Yellow rain jacket suits snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w4-04",
+            "bottom": "w4-29",
+            "footwear": "w4-43"
+          },
+          "grade": 0,
+          "rules": [
+            "R2",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Mustard cotton tee / Orange athletic shorts / White sneakers: formality 2.3 sits at the edge of casual range 2-5; harmonious color pairing; Orange athletic shorts too light for 19F; no coat/jacket at 19F; no outer layer in snow; White sneakers is not boots for snow"
+        },
+        {
+          "items": {
+            "top": "w4-40",
+            "bottom": "w4-25",
+            "outerwear": "w4-30",
+            "footwear": "w4-45"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Red and cream striped sweater / Black tailored pants / Red wool coat / Brown leather ankle boots: formality 5.8 slightly off for casual (2-5); formality spread 3 between pieces; harmonious color pairing; Red wool coat is not water-resistant; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w4-01",
+            "bottom": "w4-17",
+            "outerwear": "w4-35",
+            "footwear": "w4-46"
+          },
+          "grade": 0,
+          "rules": [
+            "R2",
+            "R4",
+            "R6",
+            "R9",
+            "R10",
+            "R11"
+          ],
+          "note": "Pink and green floral blouse / Pink and green floral midi skirt / Hot pink blazer / Black leather boots: formality 5.8 slightly off for casual (2-5); harmonious color pairing; top and bottom nearly the same shade, no lightness contrast; no coat/jacket at 19F; Hot pink blazer is not water-resistant; boots for snow; two floral pieces together"
+        }
+      ]
+    },
+    {
+      "pool_id": "w5-s02",
+      "wardrobe": "w5",
+      "scenario": "s02",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w5-07",
+            "bottom": "w5-26",
+            "footwear": "w5-50"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Ivory satin blouse / Black pleated midi skirt / Black leather oxfords: formality 8.0 fits business; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-13",
+            "bottom": "w5-21",
+            "footwear": "w5-52"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Navy polo shirt / Indigo straight jeans / Brown suede loafers: formality 5.3 slightly off for business (6-9); formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-07",
+            "bottom": "w5-19",
+            "footwear": "w5-50"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R7"
+          ],
+          "note": "Ivory satin blouse / Charcoal wool dress pants / Black leather oxfords: formality 8.3 fits business; neutral palette; Charcoal wool dress pants too heavy for 93F"
+        },
+        {
+          "items": {
+            "top": "w5-02",
+            "bottom": "w5-26",
+            "footwear": "w5-55"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Light blue dress shirt / Black pleated midi skirt / Grey canvas sneakers: formality 5.7 slightly off for business (6-9); formality spread 4 between pieces; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w5-02",
+            "bottom": "w5-26",
+            "footwear": "w5-51"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Light blue dress shirt / Black pleated midi skirt / Brown leather loafers: formality 7.0 fits business; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w5-01",
+            "bottom": "w5-23",
+            "footwear": "w5-58"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "White oxford shirt / Light wash jeans / Brown leather chelsea boots: formality 5.3 slightly off for business (6-9); neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-02",
+            "bottom": "w5-25",
+            "footwear": "w5-51"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Light blue dress shirt / Olive cargo pants / Brown leather loafers: formality 5.7 slightly off for business (6-9); formality spread 4 between pieces; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w5-06",
+            "bottom": "w5-24",
+            "footwear": "w5-59"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Black silk blouse / Khaki chinos / Tan suede desert boots: formality 6.0 sits at the edge of business range 6-9; formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-07",
+            "bottom": "w5-28",
+            "footwear": "w5-50"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R12"
+          ],
+          "note": "Ivory satin blouse / Khaki chino shorts / Black leather oxfords: formality 6.7 fits business; formality spread 6 between pieces; neutral palette; shorts for business"
+        },
+        {
+          "items": {
+            "top": "w5-45",
+            "bottom": "w5-24",
+            "outerwear": "w5-42",
+            "footwear": "w5-60"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "note": "Cream fisherman sweater / Khaki chinos / Grey tweed blazer / Tan leather sandals: formality 4.8 off for business (6-9); formality spread 4 between pieces; neutral palette; Cream fisherman sweater too heavy for 93F; Grey tweed blazer too heavy for 93F; outer layer unnecessary at 93F"
+        },
+        {
+          "items": {
+            "top": "w5-01",
+            "bottom": "w5-26",
+            "footwear": "w5-52"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "White oxford shirt / Black pleated midi skirt / Brown suede loafers: formality 6.7 fits business; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-08",
+            "bottom": "w5-22",
+            "outerwear": "w5-35",
+            "footwear": "w5-54"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "note": "White cotton tee / Black skinny jeans / Tan trench coat / White leather sneakers: formality 4.5 off for business (6-9); formality spread 4 between pieces; neutral palette; outer layer unnecessary at 93F"
+        }
+      ]
+    },
+    {
+      "pool_id": "w5-s06",
+      "wardrobe": "w5",
+      "scenario": "s06",
+      "split": "tune",
+      "candidates": [
+        {
+          "items": {
+            "top": "w5-47",
+            "bottom": "w5-23",
+            "outerwear": "w5-36",
+            "footwear": "w5-54"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R13"
+          ],
+          "note": "Black pullover hoodie / Light wash jeans / Yellow waterproof rain jacket / White leather sneakers: formality 3.5 slightly off for smart_casual (4-7); single color accent on neutrals; Black pullover hoodie worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w5-43",
+            "bottom": "w5-29",
+            "footwear": "w5-51"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Grey cable-knit sweater / Navy linen shorts / Brown leather loafers: formality 5.0 fits smart_casual; formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-07",
+            "bottom": "w5-21",
+            "footwear": "w5-59"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Ivory satin blouse / Indigo straight jeans / Tan suede desert boots: formality 5.7 fits smart_casual; formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-02",
+            "bottom": "w5-20",
+            "outerwear": "w5-33",
+            "footwear": "w5-58"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Light blue dress shirt / Navy dress pants / Charcoal wool overcoat / Brown leather chelsea boots: formality 7.3 slightly off for smart_casual (4-7); single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w5-12",
+            "bottom": "w5-24",
+            "outerwear": "w5-38",
+            "footwear": "w5-60"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Teal polo shirt / Khaki chinos / Brown leather jacket / Tan leather sandals: formality 4.5 fits smart_casual; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w5-01",
+            "bottom": "w5-22",
+            "footwear": "w5-54"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "White oxford shirt / Black skinny jeans / White leather sneakers: formality 4.7 fits smart_casual; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-10",
+            "bottom": "w5-19",
+            "footwear": "w5-52"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Heather grey tee / Charcoal wool dress pants / Brown suede loafers: formality 6.0 fits smart_casual; formality spread 5 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-03",
+            "bottom": "w5-24",
+            "outerwear": "w5-38",
+            "footwear": "w5-60"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White tuxedo dress shirt / Khaki chinos / Brown leather jacket / Tan leather sandals: formality 5.8 fits smart_casual; formality spread 7 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-13",
+            "bottom": "w5-21",
+            "footwear": "w5-59"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Navy polo shirt / Indigo straight jeans / Tan suede desert boots: formality 4.7 fits smart_casual; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-12",
+            "bottom": "w5-18",
+            "outerwear": "w5-38",
+            "footwear": "w5-60"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Teal polo shirt / Black tuxedo trousers / Brown leather jacket / Tan leather sandals: formality 5.8 fits smart_casual; formality spread 7 between pieces; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w5-13",
+            "bottom": "w5-30",
+            "footwear": "w5-59"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Navy polo shirt / Grey athletic shorts / Tan suede desert boots: formality 3.7 slightly off for smart_casual (4-7); formality spread 4 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-05",
+            "bottom": "w5-26",
+            "footwear": "w5-57"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Green plaid flannel shirt / Black pleated midi skirt / Black waterproof snow boots: formality 5.0 fits smart_casual; formality spread 3 between pieces; single color accent on neutrals"
+        }
+      ]
+    },
+    {
+      "pool_id": "w5-s11",
+      "wardrobe": "w5",
+      "scenario": "s11",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w5-03",
+            "bottom": "w5-26",
+            "outerwear": "w5-32",
+            "footwear": "w5-51"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "White tuxedo dress shirt / Black pleated midi skirt / Camel wool coat / Brown leather loafers: formality 7.8 slightly off for formal (8-10); formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-06",
+            "bottom": "w5-19",
+            "outerwear": "w5-33",
+            "footwear": "w5-49"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Black silk blouse / Charcoal wool dress pants / Charcoal wool overcoat / Black patent dress shoes: formality 8.5 fits formal; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-07",
+            "bottom": "w5-18",
+            "outerwear": "w5-41",
+            "footwear": "w5-50"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Ivory satin blouse / Black tuxedo trousers / Navy wool blazer / Black leather oxfords: formality 8.8 fits formal; neutral palette; no coat/jacket at 25F"
+        },
+        {
+          "items": {
+            "top": "w5-06",
+            "bottom": "w5-25",
+            "outerwear": "w5-33",
+            "footwear": "w5-49"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Black silk blouse / Olive cargo pants / Charcoal wool overcoat / Black patent dress shoes: formality 7.3 slightly off for formal (8-10); formality spread 7 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-01",
+            "bottom": "w5-26",
+            "outerwear": "w5-35",
+            "footwear": "w5-53"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "White oxford shirt / Black pleated midi skirt / Tan trench coat / Black stiletto heels: formality 7.3 slightly off for formal (8-10); formality spread 3 between pieces; neutral palette; Tan trench coat not warm enough for 25F"
+        },
+        {
+          "items": {
+            "top": "w5-07",
+            "bottom": "w5-30",
+            "outerwear": "w5-31",
+            "footwear": "w5-50"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R12"
+          ],
+          "note": "Ivory satin blouse / Grey athletic shorts / Black wool formal overcoat / Black leather oxfords: formality 6.8 off for formal (8-10); formality spread 8 between pieces; neutral palette; Grey athletic shorts too light for 25F; athletic piece Grey athletic shorts for formal"
+        },
+        {
+          "items": {
+            "top": "w5-06",
+            "bottom": "w5-19",
+            "outerwear": "w5-34",
+            "footwear": "w5-49"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "Black silk blouse / Charcoal wool dress pants / Navy down parka / Black patent dress shoes: formality 7.3 slightly off for formal (8-10); formality spread 7 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-05",
+            "bottom": "w5-28",
+            "footwear": "w5-56"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R8",
+            "R9",
+            "R12"
+          ],
+          "note": "Green plaid flannel shirt / Khaki chino shorts / Black running sneakers: formality 3.0 far from formal range 8-10; single color accent on neutrals; Khaki chino shorts too light for 25F; no coat/jacket at 25F; shorts for formal; athletic piece Black running sneakers for formal"
+        },
+        {
+          "items": {
+            "top": "w5-07",
+            "bottom": "w5-18",
+            "outerwear": "w5-31",
+            "footwear": "w5-50"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "Ivory satin blouse / Black tuxedo trousers / Black wool formal overcoat / Black leather oxfords: formality 9.0 fits formal; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-14",
+            "bottom": "w5-27",
+            "footwear": "w5-57"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R12"
+          ],
+          "note": "Grey crewneck sweatshirt / Black yoga leggings / Black waterproof snow boots: formality 3.0 far from formal range 8-10; neutral palette; no coat/jacket at 25F; athletic piece Black yoga leggings for formal"
+        },
+        {
+          "items": {
+            "top": "w5-03",
+            "bottom": "w5-20",
+            "outerwear": "w5-33",
+            "footwear": "w5-52"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9"
+          ],
+          "note": "White tuxedo dress shirt / Navy dress pants / Charcoal wool overcoat / Brown suede loafers: formality 8.3 sits at the edge of formal range 8-10; formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-03",
+            "bottom": "w5-20",
+            "outerwear": "w5-31",
+            "footwear": "w5-53"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6",
+            "R9"
+          ],
+          "note": "White tuxedo dress shirt / Navy dress pants / Black wool formal overcoat / Black stiletto heels: formality 9.0 fits formal; neutral palette"
+        }
+      ]
+    },
+    {
+      "pool_id": "w5-s14",
+      "wardrobe": "w5",
+      "scenario": "s14",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w5-45",
+            "bottom": "w5-28",
+            "outerwear": "w5-37",
+            "footwear": "w5-58"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream fisherman sweater / Khaki chino shorts / Black Gore-Tex shell jacket / Brown leather chelsea boots: formality 4.3 fits casual; formality spread 3 between pieces; neutral palette; Khaki chino shorts too light for 43F; Black Gore-Tex shell jacket suits rain"
+        },
+        {
+          "items": {
+            "top": "w5-47",
+            "bottom": "w5-25",
+            "outerwear": "w5-38",
+            "footwear": "w5-56"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10",
+            "R13"
+          ],
+          "note": "Black pullover hoodie / Olive cargo pants / Brown leather jacket / Black running sneakers: formality 3.3 fits casual; formality spread 3 between pieces; neutral palette; Brown leather jacket is not water-resistant; Black pullover hoodie worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w5-17",
+            "bottom": "w5-27",
+            "outerwear": "w5-39",
+            "footwear": "w5-56"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Burgundy cotton henley tee / Black yoga leggings / Light wash denim jacket / Black running sneakers: formality 2.8 fits casual; single color accent on neutrals; Light wash denim jacket is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w5-46",
+            "bottom": "w5-22",
+            "outerwear": "w5-32",
+            "footwear": "w5-57"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy cardigan / Black skinny jeans / Camel wool coat / Black waterproof snow boots: formality 5.3 slightly off for casual (2-5); formality spread 3 between pieces; neutral palette; Camel wool coat is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w5-43",
+            "bottom": "w5-24",
+            "outerwear": "w5-35",
+            "footwear": "w5-51"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Grey cable-knit sweater / Khaki chinos / Tan trench coat / Brown leather loafers: formality 5.8 slightly off for casual (2-5); formality spread 3 between pieces; neutral palette; Tan trench coat suits rain"
+        },
+        {
+          "items": {
+            "top": "w5-16",
+            "bottom": "w5-29",
+            "footwear": "w5-59"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Black dry-fit athletic tee / Navy linen shorts / Tan suede desert boots: formality 3.7 fits casual; formality spread 3 between pieces; neutral palette; Navy linen shorts too light for 43F; no coat/jacket at 43F; suede Tan suede desert boots in rain; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w5-05",
+            "bottom": "w5-26",
+            "footwear": "w5-55"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Green plaid flannel shirt / Black pleated midi skirt / Grey canvas sneakers: formality 4.7 sits at the edge of casual range 2-5; formality spread 4 between pieces; single color accent on neutrals; no coat/jacket at 43F; canvas Grey canvas sneakers in rain; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w5-10",
+            "bottom": "w5-23",
+            "outerwear": "w5-34",
+            "footwear": "w5-54"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Heather grey tee / Light wash jeans / Navy down parka / White leather sneakers: formality 3.5 fits casual; neutral palette; Navy down parka suits rain"
+        },
+        {
+          "items": {
+            "top": "w5-10",
+            "bottom": "w5-23",
+            "outerwear": "w5-33",
+            "footwear": "w5-54"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Heather grey tee / Light wash jeans / Charcoal wool overcoat / White leather sneakers: formality 4.8 sits at the edge of casual range 2-5; formality spread 5 between pieces; neutral palette; Charcoal wool overcoat is not water-resistant"
+        },
+        {
+          "items": {
+            "top": "w5-10",
+            "bottom": "w5-23",
+            "outerwear": "w5-34",
+            "footwear": "w5-53"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Heather grey tee / Light wash jeans / Navy down parka / Black stiletto heels: formality 4.8 sits at the edge of casual range 2-5; formality spread 6 between pieces; neutral palette; Navy down parka suits rain"
+        },
+        {
+          "items": {
+            "top": "w5-44",
+            "bottom": "w5-30",
+            "footwear": "w5-50"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Burgundy cashmere sweater / Grey athletic shorts / Black leather oxfords: formality 5.3 slightly off for casual (2-5); formality spread 8 between pieces; single color accent on neutrals; Grey athletic shorts too light for 43F; no coat/jacket at 43F; no outer layer in rain"
+        },
+        {
+          "items": {
+            "top": "w5-45",
+            "bottom": "w5-21",
+            "outerwear": "w5-37",
+            "footwear": "w5-58"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream fisherman sweater / Indigo straight jeans / Black Gore-Tex shell jacket / Brown leather chelsea boots: formality 4.5 fits casual; neutral palette; Black Gore-Tex shell jacket suits rain"
+        },
+        {
+          "items": {
+            "top": "w5-45",
+            "bottom": "w5-21",
+            "footwear": "w5-58"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Cream fisherman sweater / Indigo straight jeans / Brown leather chelsea boots: formality 4.7 sits at the edge of casual range 2-5; neutral palette; no coat/jacket at 43F; no outer layer in rain"
+        }
+      ]
+    },
+    {
+      "pool_id": "w5-s17",
+      "wardrobe": "w5",
+      "scenario": "s17",
+      "split": "tune",
+      "candidates": [
+        {
+          "items": {
+            "top": "w5-13",
+            "bottom": "w5-24",
+            "outerwear": "w5-34",
+            "footwear": "w5-58"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy polo shirt / Khaki chinos / Navy down parka / Brown leather chelsea boots: formality 4.8 fits party; formality spread 3 between pieces; neutral palette; Navy down parka suits snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w5-46",
+            "bottom": "w5-21",
+            "outerwear": "w5-32",
+            "footwear": "w5-57"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy cardigan / Indigo straight jeans / Camel wool coat / Black waterproof snow boots: formality 5.3 fits party; formality spread 3 between pieces; neutral palette; Camel wool coat is not water-resistant; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w5-07",
+            "bottom": "w5-19",
+            "outerwear": "w5-35",
+            "footwear": "w5-58"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Ivory satin blouse / Charcoal wool dress pants / Tan trench coat / Brown leather chelsea boots: formality 7.3 fits party; neutral palette; Tan trench coat not warm enough for 24F; Tan trench coat suits snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w5-11",
+            "bottom": "w5-20",
+            "footwear": "w5-56"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Red graphic concert tee / Navy dress pants / Black running sneakers: formality 4.3 sits at the edge of party range 4-8; formality spread 6 between pieces; single color accent on neutrals; no coat/jacket at 24F; no outer layer in snow; Black running sneakers is not boots for snow"
+        },
+        {
+          "items": {
+            "top": "w5-46",
+            "bottom": "w5-21",
+            "outerwear": "w5-32",
+            "footwear": "w5-60"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy cardigan / Indigo straight jeans / Camel wool coat / Tan leather sandals: formality 5.0 fits party; formality spread 4 between pieces; neutral palette; Tan leather sandals too light for 24F; Camel wool coat is not water-resistant; Tan leather sandals is not boots for snow"
+        },
+        {
+          "items": {
+            "top": "w5-10",
+            "bottom": "w5-25",
+            "outerwear": "w5-37",
+            "footwear": "w5-58"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Heather grey tee / Olive cargo pants / Black Gore-Tex shell jacket / Brown leather chelsea boots: formality 4.0 sits at the edge of party range 4-8; formality spread 3 between pieces; neutral palette; Black Gore-Tex shell jacket not warm enough for 24F; Black Gore-Tex shell jacket suits snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w5-46",
+            "bottom": "w5-29",
+            "outerwear": "w5-32",
+            "footwear": "w5-57"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R4",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy cardigan / Navy linen shorts / Camel wool coat / Black waterproof snow boots: formality 5.3 fits party; formality spread 3 between pieces; neutral palette; top and bottom nearly the same shade, no lightness contrast; Navy linen shorts too light for 24F; Camel wool coat is not water-resistant; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w5-13",
+            "bottom": "w5-24",
+            "outerwear": "w5-34",
+            "footwear": "w5-49"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy polo shirt / Khaki chinos / Navy down parka / Black patent dress shoes: formality 5.8 fits party; formality spread 7 between pieces; neutral palette; Navy down parka suits snow; Black patent dress shoes is not boots for snow"
+        },
+        {
+          "items": {
+            "top": "w5-09",
+            "bottom": "w5-22",
+            "outerwear": "w5-38",
+            "footwear": "w5-57"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R4",
+            "R6",
+            "R9",
+            "R10",
+            "R13"
+          ],
+          "note": "Black tee / Black skinny jeans / Brown leather jacket / Black waterproof snow boots: formality 4.0 sits at the edge of party range 4-8; neutral palette; top and bottom nearly the same shade, no lightness contrast; Brown leather jacket not warm enough for 24F; Brown leather jacket is not water-resistant; boots for snow; Black tee worn 0d ago"
+        },
+        {
+          "items": {
+            "top": "w5-08",
+            "bottom": "w5-23",
+            "outerwear": "w5-39",
+            "footwear": "w5-57"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "White cotton tee / Light wash jeans / Light wash denim jacket / Black waterproof snow boots: formality 3.5 slightly off for party (4-8); neutral palette; Light wash denim jacket not warm enough for 24F; Light wash denim jacket is not water-resistant; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w5-13",
+            "bottom": "w5-30",
+            "outerwear": "w5-34",
+            "footwear": "w5-58"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R8",
+            "R9",
+            "R10"
+          ],
+          "note": "Navy polo shirt / Grey athletic shorts / Navy down parka / Brown leather chelsea boots: formality 3.8 slightly off for party (4-8); formality spread 5 between pieces; neutral palette; Grey athletic shorts too light for 24F; Navy down parka suits snow; boots for snow"
+        },
+        {
+          "items": {
+            "top": "w5-44",
+            "bottom": "w5-18",
+            "footwear": "w5-55"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6",
+            "R9",
+            "R10"
+          ],
+          "note": "Burgundy cashmere sweater / Black tuxedo trousers / Grey canvas sneakers: formality 6.3 fits party; formality spread 7 between pieces; single color accent on neutrals; no coat/jacket at 24F; canvas Grey canvas sneakers in snow; no outer layer in snow; Grey canvas sneakers is not boots for snow"
+        }
+      ]
+    },
+    {
+      "pool_id": "w5-s20",
+      "wardrobe": "w5",
+      "scenario": "s20",
+      "split": "holdout",
+      "candidates": [
+        {
+          "items": {
+            "top": "w5-17",
+            "bottom": "w5-19",
+            "outerwear": "w5-32",
+            "footwear": "w5-51"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Burgundy cotton henley tee / Charcoal wool dress pants / Camel wool coat / Brown leather loafers: formality 6.5 off for casual (2-5); formality spread 4 between pieces; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w5-43",
+            "bottom": "w5-27",
+            "outerwear": "w5-42",
+            "footwear": "w5-56"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Grey cable-knit sweater / Black yoga leggings / Grey tweed blazer / Black running sneakers: formality 3.8 fits casual; formality spread 5 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-04",
+            "bottom": "w5-28",
+            "outerwear": "w5-37",
+            "footwear": "w5-55"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Navy and white striped shirt / Khaki chino shorts / Black Gore-Tex shell jacket / Grey canvas sneakers: formality 3.8 fits casual; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-10",
+            "bottom": "w5-23",
+            "footwear": "w5-58"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Heather grey tee / Light wash jeans / Brown leather chelsea boots: formality 4.3 fits casual; formality spread 3 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-14",
+            "bottom": "w5-22",
+            "footwear": "w5-57"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Grey crewneck sweatshirt / Black skinny jeans / Black waterproof snow boots: formality 3.7 fits casual; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-14",
+            "bottom": "w5-22",
+            "footwear": "w5-49"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Grey crewneck sweatshirt / Black skinny jeans / Black patent dress shoes: formality 5.7 slightly off for casual (2-5); formality spread 7 between pieces; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-15",
+            "bottom": "w5-30",
+            "outerwear": "w5-36",
+            "footwear": "w5-54"
+          },
+          "grade": 2,
+          "rules": [
+            "R2",
+            "R3",
+            "R5",
+            "R6"
+          ],
+          "note": "Neon orange gym tank / Grey athletic shorts / Yellow waterproof rain jacket / White leather sneakers: formality 2.3 sits at the edge of casual range 2-5; formality spread 3 between pieces; harmonious color pairing; neon Neon orange gym tank is hard to wear outside athletic/party"
+        },
+        {
+          "items": {
+            "top": "w5-47",
+            "bottom": "w5-29",
+            "outerwear": "w5-34",
+            "footwear": "w5-60"
+          },
+          "grade": 2,
+          "rules": [
+            "R1",
+            "R6",
+            "R13"
+          ],
+          "note": "Black pullover hoodie / Navy linen shorts / Navy down parka / Tan leather sandals: formality 3.3 fits casual; neutral palette; Black pullover hoodie worn 1d ago"
+        },
+        {
+          "items": {
+            "top": "w5-06",
+            "bottom": "w5-27",
+            "outerwear": "w5-39",
+            "footwear": "w5-56"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "note": "Black silk blouse / Black yoga leggings / Light wash denim jacket / Black running sneakers: formality 3.8 fits casual; formality spread 6 between pieces; neutral palette; top and bottom nearly the same shade, no lightness contrast"
+        },
+        {
+          "items": {
+            "top": "w5-43",
+            "bottom": "w5-27",
+            "outerwear": "w5-39",
+            "footwear": "w5-56"
+          },
+          "grade": 3,
+          "rules": [
+            "R1",
+            "R6"
+          ],
+          "note": "Grey cable-knit sweater / Black yoga leggings / Light wash denim jacket / Black running sneakers: formality 2.8 fits casual; neutral palette"
+        },
+        {
+          "items": {
+            "top": "w5-12",
+            "bottom": "w5-26",
+            "outerwear": "w5-33",
+            "footwear": "w5-59"
+          },
+          "grade": 1,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "Teal polo shirt / Black pleated midi skirt / Charcoal wool overcoat / Tan suede desert boots: formality 6.3 off for casual (2-5); formality spread 3 between pieces; single color accent on neutrals"
+        },
+        {
+          "items": {
+            "top": "w5-03",
+            "bottom": "w5-22",
+            "footwear": "w5-57"
+          },
+          "grade": 0,
+          "rules": [
+            "R1",
+            "R5",
+            "R6"
+          ],
+          "note": "White tuxedo dress shirt / Black skinny jeans / Black waterproof snow boots: formality 6.0 off for casual (2-5); formality spread 6 between pieces; neutral palette"
+        }
+      ]
+    }
+  ]
+}
